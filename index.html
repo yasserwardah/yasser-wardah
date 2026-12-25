@@ -126,6 +126,14 @@
                 </nav>
 
                 <div class="flex items-center gap-3">
+                    <span id="admin-badge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-accentRed/20 text-accentRed border border-accentRed/50">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span data-i18n="adminBadge">وضع الأدمن</span>
+                    </span>
+                    <button id="admin-studio-btn" onclick="openStudio()" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white text-black hover:bg-gray-200 transition">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span data-i18n="openStudioBtn">الاستوديو</span>
+                    </button>
                     <div class="flex items-center gap-0.5 border border-white/20 rounded-full p-0.5 bg-black/50">
                         <button onclick="setLanguage('ar')" id="btn-ar" class="lang-btn px-2 py-0.5 rounded-full text-[10px] font-bold bg-white text-black transition">عربي</button>
                         <button onclick="setLanguage('fr')" id="btn-fr" class="lang-btn px-2 py-0.5 rounded-full text-[10px] font-bold text-gray-300 hover:text-white transition">FR</button>
@@ -137,10 +145,14 @@
     </header>
 
     <section id="top" class="relative w-full h-[80vh] sm:h-[88vh] bg-editorialBg overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85" alt="Hero Photograph" class="w-full h-full object-cover object-center opacity-85" onerror="this.onerror=null;this.src='https://placehold.co/1800x1000/060d1a/c9a84c?text=Yasser+Wardah';">
+        <img id="hero-img" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85" alt="Hero Photograph" class="w-full h-full object-cover object-center opacity-85 transition duration-700" onerror="this.onerror=null;this.src='https://placehold.co/1800x1000/060d1a/c9a84c?text=Yasser+Wardah';">
         <div class="absolute inset-0 bg-gradient-to-t from-[#060d1a] via-transparent to-[#060d1a]/60"></div>
+        <div id="hero-empty-notice" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-6 bg-[#060d1a]/75 backdrop-blur-sm">
+            <p class="font-serif text-2xl sm:text-3xl text-white mb-2" data-i18n="heroEmptyTitle">الأرشيف فارغ حالياً</p>
+            <p class="text-xs sm:text-sm text-gray-400 max-w-md" data-i18n="heroEmptyDesc">تم حذف الصور التجريبية. افتح وضع الأدمن لإضافة أول صورة رئيسية.</p>
+        </div>
         <div class="absolute bottom-6 inset-x-0 text-center px-6">
-            <span class="inline-block bg-[#060d1a]/80 backdrop-blur-sm border border-editorialBorder px-4 py-1.5 text-[11px] sm:text-xs text-gray-200 tracking-wide" data-i18n="heroCaption">
+            <span id="hero-caption" class="inline-block bg-[#060d1a]/80 backdrop-blur-sm border border-editorialBorder px-4 py-1.5 text-[11px] sm:text-xs text-gray-200 tracking-wide" data-i18n="heroCaption">
                 ريف الحولة، حمص — توثيق ميداني لحركة النزوح الإنساني
             </span>
         </div>
@@ -216,7 +228,7 @@
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white" data-i18n="secPortfolioTitle">الأرشيف الكامل</h2>
             </div>
             <div class="flex items-center gap-3">
-                <button onclick="clearDemoArchive()" class="px-3 py-1.5 border border-editorialBorder text-gray-300 hover:text-white text-[11px] rounded transition" data-i18n="clearDemo">حذف الصور التجريبية</button>
+                <button id="clear-demo-btn" onclick="clearDemoArchive()" class="hidden px-3 py-1.5 border border-editorialBorder text-gray-300 hover:text-white text-[11px] rounded transition" data-i18n="clearDemo">حذف الصور التجريبية</button>
                 <span id="photo-count" class="text-xs text-gray-500 font-mono">0 صور</span>
             </div>
         </div>
@@ -262,9 +274,9 @@
                         <li><a href="tel:+33651553076" class="hover:text-white transition">+33 6 51 55 30 76</a></li>
                     </ul>
                 </div>
-            </div>
-            <div class="pt-8 text-center text-xs text-gray-600">
+            <div class="pt-8 text-center text-xs text-gray-600 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <p id="copyright-trigger" ondblclick="promptAdminAccess()" class="cursor-default select-none" data-i18n="copyright">© 2026 Yasser Wardah — جميع الحقوق محفوظة.</p>
+                <button id="visitor-admin-link" onclick="promptAdminAccess()" class="text-[11px] text-gray-500 hover:text-accentRed underline transition" data-i18n="adminLoginLink">دخول الأدمن</button>
             </div>
         </div>
     </footer>
@@ -453,6 +465,11 @@
                 brandName: "ياسر وردة", brandSub: "مصور فوتوغرافي ومخرج وثائقي",
                 navHome: "الرئيسية", navPortfolio: "الأعمال", navFilm: "الأفلام", navPress: "فلسفة", navAbout: "عني", navContact: "تواصل",
                 heroCaption: "ريف الحولة، حمص — توثيق ميداني لحركة النزوح الإنساني",
+                heroEmptyTitle: "الأرشيف فارغ حالياً",
+                heroEmptyDesc: "تم حذف الصور التجريبية. افتح وضع الأدمن لإضافة أول صورة رئيسية.",
+                adminBadge: "وضع الأدمن",
+                openStudioBtn: "الاستوديو",
+                adminLoginLink: "دخول الأدمن",
                 philosophyQuote: "«الصورة لا تحفظ الماضي فحسب، بل تحرس الحقيقة من التزوير.»",
                 bioLabel: "السيرة الذاتية",
                 aboutText1: "مصور فوتوغرافي ومخرج وثائقي. بدأت مسيرته الميدانية في تغطية الثورة والحرب في سوريا، ووثّق خلال أكثر من عشر سنوات تفاصيل الإنسان والمكان لعدد من المؤسسات الإعلامية والمنظمات الإنسانية الدولية.",
@@ -473,6 +490,11 @@
                 brandName: "YASSER WARDAH", brandSub: "Photographer & Documentary Director",
                 navHome: "Home", navPortfolio: "Portfolio", navFilm: "Filmmaking", navPress: "Philosophy", navAbout: "About", navContact: "Contact",
                 heroCaption: "Al-Houla Countryside, Homs — Field documentation of displacement",
+                heroEmptyTitle: "Archive is currently empty",
+                heroEmptyDesc: "Demo photos were removed. Sign in as admin to add your first hero photograph.",
+                adminBadge: "Admin Mode",
+                openStudioBtn: "Studio",
+                adminLoginLink: "Admin Login",
                 philosophyQuote: "“A photograph does not merely preserve the past; it guards the truth against distortion.”",
                 bioLabel: "Biography",
                 aboutText1: "Photographer and documentary director. His field career began covering the revolution and war in Syria, documenting human stories and places for over a decade for international media outlets and humanitarian organizations.",
@@ -493,35 +515,48 @@
                 brandName: "YASSER WARDAH", brandSub: "Photographe & Réalisateur Documentaire",
                 navHome: "Accueil", navPortfolio: "Portfolio", navFilm: "Films", navPress: "Philosophie", navAbout: "À propos", navContact: "Contact",
                 heroCaption: "Campagne d'Al-Houla, Homs — Documentation du déplacement humain",
+                heroEmptyTitle: "L'archive est vide pour le moment",
+                heroEmptyDesc: "Les photos démo ont été supprimées. Connectez-vous en admin pour ajouter la première photo.",
+                adminBadge: "Mode Admin",
+                openStudioBtn: "Studio",
+                adminLoginLink: "Connexion Admin",
                 philosophyQuote: "« Une photographie ne se contente pas de préserver le passé ; elle protège la vérité contre la falsification. »",
                 bioLabel: "Biographie",
-                aboutText1: "Photographe et réalisateur documentaire. Son parcours sur le terrain a débuté en couvrant la révolution et la guerre en Syrie, documentant depuis plus de dix ans l'humain et les lieux pour des médias internationaux et des organisations humanitaires.",
-                aboutText2: "En parallèle du journalisme et des films documentaires, il photographie la nature, les événements et des commandes privées. Formé en relations internationales et affaires diplomatiques, il décrypte ainsi le contexte des événements qu'il documente.",
+                aboutText1: "Photographe et réalisateur documentaire. Sa carrière de terrain a débuté en couvrant la révolution et la guerre en Syrie, documentant des parcours humains et des lieux pendant plus de dix ans pour des médias internationaux et des organisations humanitaires.",
+                aboutText2: "Au-delà du journalisme et du cinéma documentaire, il photographie la nature, les événements et les commandes privées. Il est formé aux relations internationales et aux affaires diplomatiques, ce qui l'aide à lire le contexte derrière les événements qu'il documente.",
                 btnLearnMore: "En savoir plus →",
                 uploadPortrait: "Cliquez pour prévisualiser votre portrait",
                 proj1Label: "Projet au long cours", proj1Title: "Al-Houla — Archive Syrie.",
-                proj2Label: "Films & Reportages", proj2Title: "France & Commercial.", viewFull: "Voir tout le portfolio →",
-                secPortfolioSub: "Travaux sélectionnés", secPortfolioTitle: "Archive complète",
+                proj2Label: "Films & Commandes", proj2Title: "France & Commercial.", viewFull: "Voir l'archive complète →",
+                secPortfolioSub: "Selected Works", secPortfolioTitle: "Archive complète",
                 clearDemo: "Supprimer les photos démo",
-                fAll: "Tout", fSyria: "Al-Houla — Syrie", fFrance: "France & Commercial",
-                emptyTitle: "Aucune photo dans cette section", emptyDesc: "Vous pouvez ajouter de nouvelles photos via le panneau éditeur.",
-                footerBio: "Photographe et réalisateur documentaire. Disponible pour reportages, missions et commandes privées dans le monde entier.",
+                fAll: "Tout", fSyria: "Al-Houla — Archive Syrie", fFrance: "France & Commercial",
+                emptyTitle: "Aucune photo dans cette section pour le moment", emptyDesc: "Vous pouvez ajouter de nouvelles photos via le panneau d'édition.",
+                footerBio: "Photographe et réalisateur documentaire. Disponible pour reportages, couvertures de terrain et commandes privées dans le monde entier.",
                 quickLinks: "Liens rapides", connect: "Contact",
-                copyright: "© 2026 Yasser Wardah — Tous droits réservés."
+                copyright: "© 2026 Yasser Wardah — Tous droits réservés.",
+                adminLoginLink: "Connexion Admin"
             }
         };
 
         function detectBrowserLanguage() {
             const saved = localStorage.getItem('yw_lang');
             if (saved && i18n[saved]) return saved;
-            const navLang = (navigator.language || '').toLowerCase();
+            const navLang = (navigator.language || 'ar').toLowerCase();
             if (navLang.startsWith('fr')) return 'fr';
             if (navLang.startsWith('en')) return 'en';
             return 'ar';
         }
 
-        function openStudio() { if (!isAdminAuthenticated) return promptAdminAccess(); document.getElementById('studio-modal').classList.remove('hidden'); }
+        function openStudio() {
+            if (!isAdminAuthenticated) {
+                promptAdminAccess();
+                return;
+            }
+            document.getElementById('studio-modal').classList.remove('hidden');
+        }
         function closeStudio() { document.getElementById('studio-modal').classList.add('hidden'); }
+
         function promptAdminAccess() {
             document.getElementById('admin-auth-err').classList.add('hidden');
             document.getElementById('admin-pass-input').value = '';
@@ -531,12 +566,58 @@
         function closeAdminAuth() { document.getElementById('admin-auth-modal').classList.add('hidden'); }
         function verifyAdminPass() {
             if (document.getElementById('admin-pass-input').value === ADMIN_PASSCODE) {
-                isAdminAuthenticated = true; closeAdminAuth(); document.getElementById('studio-modal').classList.remove('hidden');
+                isAdminAuthenticated = true;
+                syncAdminUI();
+                closeAdminAuth();
+                document.getElementById('studio-modal').classList.remove('hidden');
             } else { document.getElementById('admin-auth-err').classList.remove('hidden'); }
         }
-        function lockAdminSession() { isAdminAuthenticated = false; closeStudio(); }
+        function lockAdminSession() {
+            isAdminAuthenticated = false;
+            syncAdminUI();
+            closeStudio();
+        }
+        function syncAdminUI() {
+            const badge = document.getElementById('admin-badge');
+            const studioBtn = document.getElementById('admin-studio-btn');
+            const clearBtn = document.getElementById('clear-demo-btn');
+            const loginLink = document.getElementById('visitor-admin-link');
+            if (badge) badge.classList.toggle('hidden', !isAdminAuthenticated);
+            if (badge) badge.classList.toggle('flex', isAdminAuthenticated);
+            if (studioBtn) studioBtn.classList.toggle('hidden', !isAdminAuthenticated);
+            if (studioBtn) studioBtn.classList.toggle('flex', isAdminAuthenticated);
+            if (clearBtn) clearBtn.classList.toggle('hidden', !isAdminAuthenticated);
+            if (loginLink) loginLink.classList.toggle('hidden', isAdminAuthenticated);
+            renderGallery();
+        }
+        function syncHeroSection() {
+            const heroImg = document.getElementById('hero-img');
+            const heroCaption = document.getElementById('hero-caption');
+            const emptyNotice = document.getElementById('hero-empty-notice');
+            if (!heroImg || !heroCaption || !emptyNotice) return;
+            if (archive.length === 0) {
+                heroImg.classList.add('opacity-15');
+                emptyNotice.classList.remove('hidden');
+                heroCaption.textContent = (i18n[currentLang] || i18n.ar).heroEmptyTitle;
+                return;
+            }
+            const first = archive[0];
+            heroImg.src = first.dataUrl;
+            heroImg.classList.remove('opacity-15');
+            emptyNotice.classList.add('hidden');
+            heroCaption.textContent = (first.title && first.title[currentLang]) || (i18n[currentLang] || i18n.ar).heroCaption;
+        }
         function clearDemoArchive() {
             archive = [];
+            syncHeroSection();
+            renderGallery();
+            renderMarquees();
+        }
+        function deletePhoto(idx, event) {
+            if (event) event.stopPropagation();
+            if (idx < 0 || idx >= archive.length) return;
+            archive.splice(idx, 1);
+            syncHeroSection();
             renderGallery();
             renderMarquees();
         }
@@ -655,6 +736,7 @@
                 title: { ar: document.getElementById('cap-title-ar').value || 'بدون عنوان', en: document.getElementById('cap-title-en').value || 'Untitled', fr: document.getElementById('cap-title-fr').value || 'Sans titre' },
                 desc: { ar: document.getElementById('cap-desc-ar').value || '', en: document.getElementById('cap-desc-en').value || '', fr: document.getElementById('cap-desc-fr').value || '' }
             });
+            syncHeroSection();
             renderGallery(); renderMarquees(); closeStudio(); loadedImg = null;
             document.getElementById('editor-canvas').classList.add('hidden');
             document.getElementById('canvas-placeholder').classList.remove('hidden');
@@ -727,8 +809,14 @@
             if (franceTrack) franceTrack.innerHTML = html;
         }
         const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('reveal-visible'); });
-        }, { threshold: 0.2 });
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-visible');
+                } else {
+                    entry.target.classList.remove('reveal-visible');
+                }
+            });
+        }, { threshold: 0.15 });
         document.querySelectorAll('.reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
 
         const navLinks = document.querySelectorAll('.nav-link');
@@ -751,6 +839,8 @@
         });
 
         setLanguage(detectBrowserLanguage());
+        syncAdminUI();
+        syncHeroSection();
         renderMarquees();
     </script>
 </body>
