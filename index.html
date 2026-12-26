@@ -284,7 +284,7 @@
 
         <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
             <p ondblclick="promptAdminAccess()" class="cursor-default select-none" data-i18n="copyright">© 2026 Yasser Wardah — جميع الحقوق محفوظة.</p>
-            <button id="visitor-admin-link" onclick="promptAdminAccess()" class="text-[11px] text-gray-500 hover:text-gray-200 transition underline underline-offset-4" data-i18n="adminLoginLink">دخول الأدمن</button>
+            <button id="visitor-admin-link" onclick="promptAdminAccess()" class="hidden text-[11px] text-gray-500 hover:text-gray-200 transition underline underline-offset-4" data-i18n="adminLoginLink">دخول الأدمن</button>
         </div>
     </footer>
 
@@ -326,15 +326,57 @@
                 <div>
                     <label class="block text-xs text-gray-300 mb-1.5">اختر الصورة</label>
                     <input id="studio-file" type="file" accept="image/*" onchange="handleStudioFile(event)" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white file:text-[#060d1a] hover:file:bg-gray-200">
-                    <img id="studio-preview" class="hidden mt-3 max-h-44 rounded-xl border border-white/10 object-cover">
+                    <canvas id="studio-canvas" class="hidden mt-3 max-h-56 w-full rounded-xl border border-white/10 object-contain bg-black/40"></canvas>
                 </div>
 
-                <div>
-                    <label class="block text-xs text-gray-300 mb-1.5">التصنيف</label>
-                    <select id="studio-category" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-white">
-                        <option value="syria">الحولة — أرشيف سوريا</option>
-                        <option value="france">فرنسا والتجاري</option>
-                    </select>
+                <!-- Live Calm Image Adjustments -->
+                <div class="p-4 rounded-xl bg-black/35 border border-white/10 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-amber-400">تعديل فوري هادئ للصورة</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="autoBalanceStudio()" class="px-2.5 py-1 rounded-lg text-[11px] bg-white/10 text-gray-200 hover:bg-white/20 transition">تلقائي متوازن</button>
+                            <button type="button" onclick="resetStudioAdjustments()" class="px-2.5 py-1 rounded-lg text-[11px] bg-white/5 text-gray-400 hover:text-white transition">إعادة ضبط</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px] text-gray-300">
+                        <label class="space-y-1">
+                            <span>إضاءة</span>
+                            <input id="adj-brightness" type="range" min="70" max="135" value="100" oninput="applyStudioCanvas()" class="w-full accent-amber-400">
+                        </label>
+                        <label class="space-y-1">
+                            <span>تباين</span>
+                            <input id="adj-contrast" type="range" min="70" max="145" value="100" oninput="applyStudioCanvas()" class="w-full accent-amber-400">
+                        </label>
+                        <label class="space-y-1">
+                            <span>تشبع ألوان</span>
+                            <input id="adj-saturate" type="range" min="0" max="140" value="100" oninput="applyStudioCanvas()" class="w-full accent-amber-400">
+                        </label>
+                        <label class="space-y-1">
+                            <span>حدّة</span>
+                            <input id="adj-sharpness" type="range" min="0" max="100" value="20" oninput="applyStudioCanvas()" class="w-full accent-amber-400">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Dynamic Categories Manager -->
+                <div class="p-4 rounded-xl bg-black/35 border border-white/10 space-y-3">
+                    <label class="block text-xs text-gray-300 font-semibold">التصنيف (ديناميكي)</label>
+                    <select id="studio-category" class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-white"></select>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="new-cat-ar" type="text" placeholder="تصنيف جديد (عربي)" class="flex-1 min-w-[130px] px-3 py-1.5 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                        <input id="new-cat-en" type="text" placeholder="Category (EN)" class="flex-1 min-w-[120px] px-3 py-1.5 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                        <input id="new-cat-fr" type="text" placeholder="Catégorie (FR)" class="flex-1 min-w-[120px] px-3 py-1.5 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                        <button type="button" onclick="addDynamicCategory()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-[#060d1a] hover:bg-amber-300 transition">إضافة</button>
+                        <button type="button" onclick="deleteSelectedCategory()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/20 text-red-300 border border-red-500/30 hover:bg-red-600 hover:text-white transition">حذف</button>
+                    </div>
+                </div>
+
+                <!-- Smart Caption Helper -->
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs text-gray-400">العناوين والوصف</span>
+                    <button type="button" onclick="generateSmartCaption()" class="px-3 py-1.5 rounded-lg text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white transition">
+                        <i class="fa-solid fa-wand-magic-sparkles ml-1"></i> كابشن ذكي مساعد
+                    </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -365,32 +407,56 @@
         let currentFilter = 'all';
         let activeTab = 'home';
         let loadedImg = null;
+        let sourceImageObj = null;
         let isAdminAuthenticated = false;
         let customHeroImages = { home: null, films: null, about: null, portfolio: null, contact: null };
         const ADMIN_PASSCODE = 'admin2026';
 
-        // Demo archive photos
+        // Default archive items (shared on window so hero/export helpers stay in sync)
         let archive = [
             {
                 category: 'syria',
-                dataUrl: 'https://images.unsplash.com/photo-1509023464722-18d996393ca8?auto=format&fit=crop&w=1000&q=80',
-                title: { ar: 'ريف الحولة — توثيق ميداني', en: 'Al-Houla — Field Documentation', fr: 'Al-Houla — Reportage de terrain' }
+                src: 'https://images.unsplash.com/photo-1509023464722-18d996393ca8?auto=format&fit=crop&w=1200&q=80',
+                title: {
+                    ar: 'الحولة — ضوء الفجر',
+                    en: 'Al-Houla — Dawn Light',
+                    fr: 'Al-Houla — Lumière de l’aube'
+                }
             },
             {
                 category: 'syria',
-                dataUrl: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1000&q=80',
-                title: { ar: 'طريق النزوح والطبيعة', en: 'Path of Displacement', fr: 'Chemin du déplacement' }
+                src: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
+                title: {
+                    ar: 'ذاكرة الوادي',
+                    en: 'Valley Memory',
+                    fr: 'Mémoire de la vallée'
+                }
             },
             {
                 category: 'france',
-                dataUrl: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1000&q=80',
-                title: { ar: 'فرنسا — ضوء المساء', en: 'France — Evening Light', fr: 'France — Lumière du soir' }
+                src: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80',
+                title: {
+                    ar: 'باريس — أفق مسائي',
+                    en: 'Paris — Evening Horizon',
+                    fr: 'Paris — Horizon du soir'
+                }
             },
             {
                 category: 'france',
-                dataUrl: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=80',
-                title: { ar: 'تغطية خاصة — باريس', en: 'Private Assignment — Paris', fr: 'Commande privée — Paris' }
+                src: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1200&q=80',
+                title: {
+                    ar: 'انعكاسات النهر',
+                    en: 'River Reflections',
+                    fr: 'Reflets sur le fleuve'
+                }
             }
+        ];
+        window.archive = archive;
+
+        // Dynamic categories (editable/addable/deletable from Studio)
+        let categories = [
+            { id: 'syria', ar: 'الحولة — أرشيف سوريا', en: 'Al-Houla — Syria Archive', fr: 'Al-Houla — Archive Syrie' },
+            { id: 'france', ar: 'فرنسا والتجاري', en: 'France & Commercial', fr: 'France & Commercial' }
         ];
 
         const i18n = {
@@ -513,7 +579,8 @@
             if (studioBtn) { studioBtn.classList.toggle('hidden', !isAdminAuthenticated); studioBtn.classList.toggle('flex', isAdminAuthenticated); }
             if (logoutBtn) { logoutBtn.classList.toggle('hidden', !isAdminAuthenticated); }
             if (clearBtn) { clearBtn.classList.toggle('hidden', !isAdminAuthenticated); clearBtn.classList.toggle('flex', isAdminAuthenticated); }
-            if (loginLink) { loginLink.classList.toggle('hidden', isAdminAuthenticated); }
+            // Keep admin login link hidden for visitors; use Ctrl+Shift+E or double-click copyright
+            if (loginLink) { loginLink.classList.add('hidden'); }
             if (heroControls) { heroControls.classList.toggle('hidden', !isAdminAuthenticated); heroControls.classList.toggle('flex', isAdminAuthenticated); }
             if (portraitOverlay) { portraitOverlay.classList.toggle('hidden', !isAdminAuthenticated); portraitOverlay.classList.toggle('flex', isAdminAuthenticated); }
             renderGallery();
@@ -588,112 +655,131 @@
             if (!heroImg || !heroCaption || !emptyNotice) return;
 
             const tabHero = customHeroImages[activeTab];
-            if (tabHero) {
-                heroImg.src = tabHero;
-                heroImg.classList.remove('opacity-15');
+            const fallbackHero = Array.isArray(window.archive) && window.archive.length > 0
+                ? (window.archive[0].dataUrl || window.archive[0].src)
+                : 'https://images.unsplash.com/photo-1509023464722-18d996393ca8?auto=format&fit=crop&w=1800&q=80';
+
+            const activeHero = tabHero || fallbackHero;
+            if (activeHero) {
+                heroImg.src = activeHero;
+                heroImg.classList.remove('opacity-0');
                 emptyNotice.classList.add('hidden');
-                heroCaption.textContent = i18n[currentLang].heroCaption;
-                return;
-            }
-            if (archive.length === 0) {
-                heroImg.classList.add('opacity-15');
+            } else {
+                heroImg.classList.add('opacity-0');
                 emptyNotice.classList.remove('hidden');
-                heroCaption.textContent = i18n[currentLang].heroEmptyTitle;
-                return;
             }
-            const first = archive[0];
-            heroImg.src = first.dataUrl;
-            heroImg.classList.remove('opacity-15');
-            emptyNotice.classList.add('hidden');
-            heroCaption.textContent = (first.title && first.title[currentLang]) || i18n[currentLang].heroCaption;
+
+            const captions = {
+                home: i18n[currentLang].heroCaption,
+                films: i18n[currentLang].proj1Title,
+                about: i18n[currentLang].bioLabel,
+                portfolio: i18n[currentLang].secPortfolioTitle,
+                contact: i18n[currentLang].connect
+            };
+            heroCaption.textContent = captions[activeTab] || i18n[currentLang].heroCaption;
         }
 
-        function previewPortrait(e) {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => { document.getElementById('portrait-img').src = ev.target.result; };
-            reader.readAsDataURL(file);
-        }
-
-        function setFilter(f) {
-            currentFilter = f;
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                const active = btn.getAttribute('data-filter') === f;
-                btn.classList.toggle('bg-white', active);
-                btn.classList.toggle('text-[#060d1a]', active);
-                btn.classList.toggle('text-gray-300', !active);
-            });
-            renderGallery();
-        }
-
-        function renderGallery() {
-            const grid = document.getElementById('gallery-grid');
-            const empty = document.getElementById('gallery-empty');
-            const count = document.getElementById('archive-count');
-            const filtered = archive.filter(item => currentFilter === 'all' || item.category === currentFilter);
-            count.textContent = filtered.length;
-            grid.innerHTML = '';
-
-            if (filtered.length === 0) {
-                empty.classList.remove('hidden');
-                return;
+        function renderCategoryControls() {
+            const filterWrap = document.querySelector('#portfolio .flex.flex-wrap.items-center.gap-2.mb-10');
+            const select = document.getElementById('studio-category');
+            if (filterWrap) {
+                const allBtn = `<button onclick="setFilter('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-medium transition border border-white/15 ${currentFilter === 'all' ? 'bg-white text-[#060d1a]' : 'text-gray-300 hover:text-white'}">${i18n[currentLang].fAll}</button>`;
+                const catBtns = categories.map(c => {
+                    const active = currentFilter === c.id;
+                    return `<button onclick="setFilter('${c.id}')" data-filter="${c.id}" class="filter-btn px-4 py-2 rounded-full text-xs font-medium transition border border-white/15 ${active ? 'bg-white text-[#060d1a]' : 'text-gray-300 hover:text-white'}">${c[currentLang] || c.ar}</button>`;
+                }).join('');
+                filterWrap.innerHTML = allBtn + catBtns;
             }
-            empty.classList.add('hidden');
-
-            archive.forEach((item, idx) => {
-                if (currentFilter !== 'all' && item.category !== currentFilter) return;
-                const card = document.createElement('div');
-                card.className = 'group relative rounded-2xl overflow-hidden bg-slate-900 border border-white/10 aspect-[4/3] shadow-lg';
-                const title = (item.title && item.title[currentLang]) || '';
-                card.innerHTML = `
-                    <img src="${item.dataUrl}" alt="${title}" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
-                        <p class="text-sm text-white font-medium">${title}</p>
-                    </div>
-                    ${isAdminAuthenticated ? `
-                        <button onclick="deletePhoto(${idx}, event)" class="absolute top-3 left-3 w-8 h-8 rounded-full bg-black/80 hover:bg-red-600 text-white text-xs flex items-center justify-center border border-white/20 transition" title="حذف">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    ` : ''}
-                `;
-                grid.appendChild(card);
-            });
+            if (select) {
+                const prevVal = select.value;
+                select.innerHTML = categories.map(c => `<option value="${c.id}">${c.ar} — ${c.en}</option>`).join('');
+                if (prevVal && categories.some(c => c.id === prevVal)) select.value = prevVal;
+            }
         }
 
-        function renderMarquees() {
-            const row = document.getElementById('marquee-row');
-            if (!row) return;
-            if (archive.length === 0) { row.innerHTML = ''; return; }
-            const items = [...archive, ...archive];
-            row.innerHTML = items.map(item => `
-                <div class="w-72 h-44 flex-shrink-0 rounded-xl overflow-hidden border border-white/10 bg-slate-900">
-                    <img src="${item.dataUrl}" alt="" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition">
-                </div>
-            `).join('');
+        function addDynamicCategory() {
+            const ar = document.getElementById('new-cat-ar').value.trim();
+            const en = document.getElementById('new-cat-en').value.trim() || ar;
+            const fr = document.getElementById('new-cat-fr').value.trim() || en;
+            if (!ar) return;
+            const id = 'cat_' + Date.now().toString(36);
+            categories.push({ id, ar, en, fr });
+            document.getElementById('new-cat-ar').value = '';
+            document.getElementById('new-cat-en').value = '';
+            document.getElementById('new-cat-fr').value = '';
+            renderCategoryControls();
+            document.getElementById('studio-category').value = id;
         }
 
-        function clearDemoArchive() {
-            if (!isAdminAuthenticated) return promptAdminAccess();
-            customHeroImages = { home: null, films: null, about: null, portfolio: null, contact: null };
-            archive = [];
-            syncHeroSection();
+        function deleteSelectedCategory() {
+            const select = document.getElementById('studio-category');
+            if (!select || categories.length <= 1) return;
+            const id = select.value;
+            categories = categories.filter(c => c.id !== id);
+            if (currentFilter === id) currentFilter = 'all';
+            renderCategoryControls();
             renderGallery();
-            renderMarquees();
         }
 
-        function deletePhoto(idx, event) {
-            if (event) event.stopPropagation();
-            if (!isAdminAuthenticated) return promptAdminAccess();
-            archive.splice(idx, 1);
-            syncHeroSection();
-            renderGallery();
-            renderMarquees();
+        function resetStudioAdjustments() {
+            document.getElementById('adj-brightness').value = 100;
+            document.getElementById('adj-contrast').value = 100;
+            document.getElementById('adj-saturate').value = 100;
+            document.getElementById('adj-sharpness').value = 20;
+            applyStudioCanvas();
+        }
+
+        function autoBalanceStudio() {
+            document.getElementById('adj-brightness').value = 105;
+            document.getElementById('adj-contrast').value = 114;
+            document.getElementById('adj-saturate').value = 108;
+            document.getElementById('adj-sharpness').value = 45;
+            applyStudioCanvas();
+        }
+
+        function applyStudioCanvas() {
+            const canvas = document.getElementById('studio-canvas');
+            if (!sourceImageObj || !canvas) return;
+            const b = document.getElementById('adj-brightness').value;
+            const c = document.getElementById('adj-contrast').value;
+            const s = document.getElementById('adj-saturate').value;
+            const sh = Number(document.getElementById('adj-sharpness').value) / 100;
+
+            const maxW = 1280;
+            const scale = sourceImageObj.width > maxW ? maxW / sourceImageObj.width : 1;
+            canvas.width = Math.max(1, Math.round(sourceImageObj.width * scale));
+            canvas.height = Math.max(1, Math.round(sourceImageObj.height * scale));
+
+            const ctx = canvas.getContext('2d');
+            ctx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+            ctx.drawImage(sourceImageObj, 0, 0, canvas.width, canvas.height);
+
+            // Subtle unsharp-like clarity pass using composite contrast overlay
+            if (sh > 0.1) {
+                ctx.save();
+                ctx.globalAlpha = Math.min(0.18, sh * 0.22);
+                ctx.globalCompositeOperation = 'overlay';
+                ctx.drawImage(canvas, 0, 0);
+                ctx.restore();
+            }
+            ctx.filter = 'none';
+            loadedImg = canvas.toDataURL('image/jpeg', 0.9);
+            canvas.classList.remove('hidden');
+        }
+
+        function generateSmartCaption() {
+            const catId = document.getElementById('studio-category').value;
+            const cat = categories.find(c => c.id === catId) || categories[0];
+            const index = archive.length + 1;
+            document.getElementById('studio-title-ar').value = `${cat ? cat.ar : 'أرشيف'} — لقطة #${index}`;
+            document.getElementById('studio-title-en').value = `${cat ? cat.en : 'Archive'} — Frame #${index}`;
+            document.getElementById('studio-title-fr').value = `${cat ? cat.fr : 'Archive'} — Plan #${index}`;
         }
 
         // Studio modal functions
         function openStudioModal() {
             if (!isAdminAuthenticated) return promptAdminAccess();
+            renderCategoryControls();
             document.getElementById('studio-modal').classList.remove('hidden');
         }
         function closeStudioModal() {
@@ -704,10 +790,12 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (ev) => {
-                loadedImg = ev.target.result;
-                const prev = document.getElementById('studio-preview');
-                prev.src = loadedImg;
-                prev.classList.remove('hidden');
+                const img = new Image();
+                img.onload = () => {
+                    sourceImageObj = img;
+                    resetStudioAdjustments();
+                };
+                img.src = ev.target.result;
             };
             reader.readAsDataURL(file);
         }
@@ -723,9 +811,11 @@
                     fr: document.getElementById('studio-title-fr').value.trim() || 'Nouvelle photo'
                 }
             });
+            window.archive = archive;
             loadedImg = null;
+            sourceImageObj = null;
             document.getElementById('studio-file').value = '';
-            document.getElementById('studio-preview').classList.add('hidden');
+            document.getElementById('studio-canvas').classList.add('hidden');
             document.getElementById('studio-title-ar').value = '';
             document.getElementById('studio-title-en').value = '';
             document.getElementById('studio-title-fr').value = '';
@@ -738,7 +828,8 @@
             renderMarquees();
         }
         function exportArchive() {
-            const blob = new Blob([JSON.stringify({ customHeroImages, archive }, null, 2)], { type: 'application/json' });
+            const archiveData = Array.isArray(window.archive) ? window.archive : [];
+            const blob = new Blob([JSON.stringify({ categories, customHeroImages, archive: archiveData }, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -753,8 +844,13 @@
             reader.onload = (ev) => {
                 try {
                     const data = JSON.parse(ev.target.result);
-                    if (Array.isArray(data.archive)) archive = data.archive;
+                    if (Array.isArray(data.categories) && data.categories.length) categories = data.categories;
+                    if (Array.isArray(data.archive)) {
+                        archive = data.archive;
+                        window.archive = archive;
+                    }
                     if (data.customHeroImages) customHeroImages = data.customHeroImages;
+                    renderCategoryControls();
                     syncHeroSection();
                     renderGallery();
                     renderMarquees();
@@ -763,6 +859,112 @@
                 }
             };
             reader.readAsText(file);
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            renderCategoryControls();
+            renderGallery();
+        }
+
+        function clearDemoArchive() {
+            if (!isAdminAuthenticated) return promptAdminAccess();
+            archive = [];
+            window.archive = archive;
+            customHeroImages = { home: null, films: null, about: null, portfolio: null, contact: null };
+            syncHeroSection();
+            renderGallery();
+            renderMarquees();
+        }
+
+        function previewPortrait(e) {
+            if (!isAdminAuthenticated) return promptAdminAccess();
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = document.getElementById('portrait-img');
+                if (img) img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deleteArchiveItem(index) {
+            if (!isAdminAuthenticated) return promptAdminAccess();
+            if (index < 0 || index >= archive.length) return;
+            archive.splice(index, 1);
+            window.archive = archive;
+            syncHeroSection();
+            renderGallery();
+            renderMarquees();
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            const empty = document.getElementById('gallery-empty');
+            const countEl = document.getElementById('archive-count');
+            if (!grid || !empty) return;
+
+            const filtered = archive
+                .map((item, index) => ({ item, index }))
+                .filter(({ item }) => currentFilter === 'all' || item.category === currentFilter);
+
+            if (countEl) countEl.textContent = String(filtered.length);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(({ item, index }) => {
+                const src = item.dataUrl || item.src || 'https://placehold.co/800x600/0f172a/e2e8f0?text=Archive';
+                const title = (item.title && (item.title[currentLang] || item.title.ar || item.title.en)) || 'Untitled';
+                const catObj = categories.find(c => c.id === item.category);
+                const catLabel = catObj ? (catObj[currentLang] || catObj.ar) : (item.category || '');
+                const deleteBtn = isAdminAuthenticated
+                    ? `<button onclick="deleteArchiveItem(${index})" title="حذف الصورة" class="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] bg-red-500/20 text-red-200 border border-red-500/30 hover:bg-red-600 hover:text-white transition"><i class="fa-solid fa-trash"></i> حذف</button>`
+                    : '';
+
+                return `
+                    <article class="group rounded-2xl overflow-hidden border border-white/10 bg-slate-900/60 flex flex-col">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-950">
+                            <img src="${src}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x600/0f172a/e2e8f0?text=Photo';" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-wider text-amber-400/90 mb-1">${catLabel}</p>
+                                <h4 class="text-sm text-white font-medium leading-snug">${title}</h4>
+                            </div>
+                            ${deleteBtn ? `<div>${deleteBtn}</div>` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderMarquees() {
+            const track = document.getElementById('marquee-row');
+            if (!track) return;
+
+            const sourceItems = archive.length > 0 ? archive : [];
+            if (sourceItems.length === 0) {
+                track.innerHTML = `<div class="px-4 py-8 text-xs text-gray-500">${i18n[currentLang].emptyTitle}</div>`;
+                return;
+            }
+
+            // Duplicate list for seamless infinite scrolling
+            const loopItems = [...sourceItems, ...sourceItems];
+            track.innerHTML = loopItems.map(item => {
+                const src = item.dataUrl || item.src || 'https://placehold.co/600x450/0f172a/e2e8f0?text=Archive';
+                const title = (item.title && (item.title[currentLang] || item.title.ar || item.title.en)) || '';
+                return `
+                    <div class="w-64 sm:w-72 shrink-0 rounded-xl overflow-hidden border border-white/10 bg-slate-900">
+                        <img src="${src}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450/0f172a/e2e8f0?text=Photo';" class="w-full h-44 object-cover">
+                    </div>
+                `;
+            }).join('');
         }
 
         // Scroll-linked motion for Hero (Parallax) & About section (Portrait & Bio)
@@ -812,6 +1014,7 @@
                 if (e.key === 'Enter') verifyAdminPass();
             });
             setLanguage(detectBrowserLanguage());
+            renderCategoryControls();
             syncAdminUI();
             syncHeroSection();
             updateAboutScrollMotion();
