@@ -1,1419 +1,762 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yasser Wardah | ياسر وردة</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-main: #060d1a;
-            --bg-card: #0b1324;
-            --accent: #fbbf24;
-        }
-        body {
-            background-color: var(--bg-main);
-            color: #f3f4f6;
-            font-family: 'Cairo', 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
-        html[lang="en"] body, html[lang="fr"] body {
-            font-family: 'Inter', 'Cairo', sans-serif;
-        }
-        .marquee-track {
-            display: flex;
-            width: max-content;
-            animation: marqueeScroll 38s linear infinite;
-        }
-        .marquee-track:hover {
-            animation-play-state: paused;
-        }
-        @keyframes marqueeScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        html[dir="rtl"] .marquee-track {
-            animation-name: marqueeScrollRTL;
-        }
-        @keyframes marqueeScrollRTL {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(50%); }
-        }
-        .glass-card {
-            background: rgba(11, 19, 36, 0.78);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .tab-btn.active {
-            color: var(--accent);
-            border-bottom: 2px solid var(--accent);
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
-</head>
-<body class="min-h-screen flex flex-col selection:bg-amber-400 selection:text-[#060d1a]">
-
-    <!-- Toast Notification (replaces alert) -->
-    <div id="toast-msg" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-xl bg-[#0b1324] border border-amber-400/40 text-amber-300 text-sm shadow-2xl transition-all duration-300"></div>
-
-    <!-- Header / Navigation -->
-    <header class="sticky top-0 z-40 bg-[#060d1a]/88 backdrop-blur-md border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <!-- Brand -->
-            <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-right shrink-0 group">
-                <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400 font-bold text-sm group-hover:bg-amber-400 group-hover:text-[#060d1a] transition">
-                    YW
-                </div>
-                <div class="leading-tight">
-                    <div id="brand-name" class="font-bold text-sm sm:text-base text-white tracking-wide">ياسر وردة</div>
-                    <div id="brand-sub" class="text-[10px] text-amber-400/85">مخرج وثائقي ومصور</div>
-                </div>
-            </button>
-
-            <!-- Navigation Tabs -->
-            <nav class="hidden md:flex items-center gap-6 text-sm text-gray-300">
-                <button data-tab="home" onclick="switchTab('home')" class="tab-btn active py-5 px-1 transition hover:text-white" data-i18n="nav_home">الرئيسية</button>
-                <button data-tab="films" onclick="switchTab('films')" class="tab-btn py-5 px-1 transition hover:text-white" data-i18n="nav_films">أفلام - فيديو</button>
-                <button data-tab="about" onclick="switchTab('about')" class="tab-btn py-5 px-1 transition hover:text-white" data-i18n="nav_about">لحظات</button>
-                <button data-tab="portfolio" onclick="switchTab('portfolio')" class="tab-btn py-5 px-1 transition hover:text-white" data-i18n="nav_portfolio">الأعمال</button>
-                <button data-tab="contact" onclick="switchTab('contact')" class="tab-btn py-5 px-1 transition hover:text-white" data-i18n="nav_contact">تواصل</button>
-            </nav>
-
-            <!-- Language Switcher & Admin Indicator -->
-            <div class="flex items-center gap-2 shrink-0">
-                <div class="flex items-center rounded-lg bg-white/5 border border-white/10 p-0.5 text-[11px] font-semibold">
-                    <button onclick="setLanguage('ar')" class="lang-btn px-2 py-1 rounded-md transition" data-lang="ar">AR</button>
-                    <button onclick="setLanguage('en')" class="lang-btn px-2 py-1 rounded-md transition" data-lang="en">EN</button>
-                    <button onclick="setLanguage('fr')" class="lang-btn px-2 py-1 rounded-md transition" data-lang="fr">FR</button>
-                </div>
-                <button id="admin-toggle-btn" onclick="openAdminStudio()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 text-[#060d1a] text-xs font-bold hover:bg-amber-300 transition shadow-lg shadow-amber-400/20">
-                    <i class="fa-solid fa-sliders"></i>
-                    <span class="hidden sm:inline">الاستوديو</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Tabs Bar -->
-        <div class="md:hidden flex items-center gap-2 px-3 py-2 border-t border-white/5 overflow-x-auto no-scrollbar text-xs">
-            <button data-tab="home" onclick="switchTab('home')" class="tab-btn active whitespace-nowrap px-3 py-1.5 rounded-lg bg-white/5" data-i18n="nav_home">الرئيسية</button>
-            <button data-tab="films" onclick="switchTab('films')" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-white/5" data-i18n="nav_films">أفلام - فيديو</button>
-            <button data-tab="about" onclick="switchTab('about')" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-white/5" data-i18n="nav_about">لحظات</button>
-            <button data-tab="portfolio" onclick="switchTab('portfolio')" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-white/5" data-i18n="nav_portfolio">الأعمال</button>
-            <button data-tab="contact" onclick="switchTab('contact')" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-white/5" data-i18n="nav_contact">تواصل</button>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-1">
-        <!-- Hero Cover Section (Shared across tabs with per-tab customization) -->
-        <section class="relative w-full h-[52vh] sm:h-[60vh] max-h-[580px] overflow-hidden bg-[#040914] border-b border-white/10">
-            <!-- Blurred Background Fill (keeps full photo visible without harsh cropping) -->
-            <img id="hero-bg-blur" src="https://placehold.co/1600x900/060d1a/fbbf24?text=Yasser+Wardah" alt="" class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 transition-all duration-700">
-            <!-- Main Hero Image -->
-            <img id="hero-main-img" src="https://placehold.co/1600x900/060d1a/fbbf24?text=Yasser+Wardah" alt="Hero Cover" class="relative z-10 w-full h-full object-contain transition-all duration-500">
-            <!-- Dark Gradient Overlay -->
-            <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#060d1a] via-[#060d1a]/30 to-transparent pointer-events-none"></div>
-
-            <!-- Admin Hero Quick Controls -->
-            <div id="admin-hero-bar" class="hidden absolute top-4 right-4 left-4 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-                <div class="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/70 backdrop-blur-md border border-amber-400/40 text-xs text-amber-300">
-                    <i class="fa-solid fa-layer-group"></i>
-                    <span>غلاف التبويب الحالي: <strong id="admin-current-tab-label" class="text-white">الرئيسية</strong></span>
-                </div>
-                <div class="pointer-events-auto flex flex-wrap items-center gap-2">
-                    <button onclick="toggleHeroFitMode()" class="px-3 py-1.5 rounded-lg bg-black/75 hover:bg-white/15 border border-white/20 text-xs text-white transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-expand"></i>
-                        <span id="hero-fit-label">احتواء كامل (بدون قص)</span>
-                    </button>
-                    <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#060d1a] text-xs font-bold transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-camera"></i> تغيير صورة الغلاف
-                        <input type="file" accept="image/*" class="hidden" onchange="handleHeroImageUpload(event)">
-                    </label>
-                    <button onclick="openHeroCaptionEditor()" class="px-3 py-1.5 rounded-lg bg-black/75 hover:bg-white/15 border border-white/20 text-xs text-white transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-pen"></i> تعديل العنوان
-                    </button>
-                </div>
-            </div>
-
-            <!-- Hero Caption -->
-            <div class="absolute bottom-6 sm:bottom-10 right-4 left-4 z-30 max-w-5xl mx-auto text-center">
-                <h1 id="hero-title" class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white drop-shadow-lg leading-tight">توثيق الذاكرة واللحظة الإنسانية</h1>
-                <p id="hero-subtitle" class="mt-2.5 text-sm sm:text-base text-gray-200/90 max-w-2xl mx-auto drop-shadow">أرشيف بصري يجمع بين السينما الوثائقية والتصوير الفوتوغرافي والقصص الميدانية.</p>
-            </div>
-        </section>
-
-        <!-- TAB: HOME -->
-        <section id="tab-home" class="tab-panel max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12">
-            <!-- Marquee Showcase -->
-            <div>
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span data-i18n="home_featured">مختارات من الأرشيف</span>
-                    </h2>
-                    <button onclick="switchTab('portfolio')" class="text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1">
-                        <span data-i18n="view_all">عرض كل الأعمال</span>
-                        <i class="fa-solid fa-arrow-left text-[10px]"></i>
-                    </button>
-                </div>
-                <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b1324]/50 py-4">
-                    <div id="home-marquee" class="marquee-track gap-4 px-2"></div>
-                </div>
-            </div>
-
-            <!-- Quick Summary Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div onclick="switchTab('films')" class="glass-card rounded-2xl p-6 cursor-pointer hover:border-amber-400/40 transition group">
-                    <div class="w-11 h-11 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-film"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-1.5" data-i18n="nav_films">أفلام - فيديو</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="home_card_films">أعمال وثائقية ومقاطع فيديو مرتبطة مباشرة عبر Vimeo بجودة عالية.</p>
-                </div>
-                <div onclick="switchTab('about')" class="glass-card rounded-2xl p-6 cursor-pointer hover:border-amber-400/40 transition group">
-                    <div class="flex items-center gap-3 mb-4">
-                        <img src="images/me.jpg" onerror="this.src='https://placehold.co/96x96/0b1324/fbbf24?text=YW'" alt="Yasser Wardah" class="w-12 h-12 rounded-xl object-cover border border-amber-400/40 shrink-0">
-                        <div>
-                            <h3 class="text-base font-bold text-white" data-i18n="about_title">ياسر وردة</h3>
-                            <span class="text-[11px] text-amber-400" data-i18n="nav_about">لحظات</span>
-                        </div>
-                    </div>
-                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="home_card_moments">السيرة الذاتية وكواليس التصوير واللحظات الميدانية أثناء العمل.</p>
-                </div>
-                <div onclick="switchTab('portfolio')" class="glass-card rounded-2xl p-6 cursor-pointer hover:border-amber-400/40 transition group">
-                    <div class="w-11 h-11 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-images"></i>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-1.5" data-i18n="nav_portfolio">الأعمال</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed" data-i18n="home_card_portfolio">المعرض الكامل مع القصص الفوتوغرافية المصنّفة وإمكانية التكبير والقراءة.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB: FILMS -->
-        <section id="tab-films" class="tab-panel hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-2xl font-bold text-white" data-i18n="nav_films">أفلام - فيديو</h2>
-                    <p class="text-xs text-gray-400 mt-1" data-i18n="films_subtitle">اضغط على أي عمل لفتح نافذة العرض ومشاهدة الفيديو على Vimeo.</p>
-                </div>
-            </div>
-            <div id="films-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-        </section>
-
-        <!-- TAB: ABOUT / MOMENTS -->
-        <section id="tab-about" class="tab-panel hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8" data-about-motion>
-            <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-center about-parallax border-amber-400/25" data-speed="16">
-                <div class="relative shrink-0">
-                    <img id="about-profile-img" src="images/me.jpg" onerror="this.src='https://placehold.co/400x400/0b1324/fbbf24?text=YW'" alt="Yasser Wardah" class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover border-2 border-amber-400/50 shadow-xl">
-                    <label id="about-img-upload-btn" class="hidden absolute bottom-2 right-2 cursor-pointer px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#060d1a] text-[10px] font-bold shadow-lg">
-                        <i class="fa-solid fa-camera"></i> تغيير الصورة
-                        <input type="file" accept="image/*" class="hidden" onchange="handleProfileImageUpload(event)">
-                    </label>
-                </div>
-                <div class="space-y-3 text-center md:text-right flex-1">
-                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                        <span class="inline-block px-3 py-1 rounded-full text-[11px] bg-amber-400/15 text-amber-300 border border-amber-400/30" data-i18n="about_badge">سيرة ومسار بصري</span>
-                        <button id="about-bio-edit-btn" onclick="openBioEditModal()" class="hidden px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 text-[11px] transition">
-                            <i class="fa-solid fa-pen"></i> تعديل السيرة الذاتية
-                        </button>
-                    </div>
-                    <h2 id="about-name-el" class="text-2xl sm:text-3xl font-bold text-white" data-i18n="about_title">ياسر وردة</h2>
-                    <p id="about-bio-el" class="text-sm text-gray-300 leading-relaxed max-w-2xl" data-i18n="about_bio">مخرج وثائقي ومصور فوتوغرافي أعمل على توثيق القصص الإنسانية والذاكرة المكانية. يجمع هذا الأرشيف بين المشاريع الفوتوغرافية والأفلام القصيرة ولحظات العمل الميداني.</p>
-                </div>
-            </div>
-            <div>
-                <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-bolt text-amber-400"></i>
-                    <span data-i18n="moments_heading">لحظات من الميدان والكواليس</span>
-                </h3>
-                <div id="moments-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-            </div>
-        </section>
-
-        <!-- TAB: PORTFOLIO (Full Archive & Stories) -->
-        <section id="tab-portfolio" class="tab-panel hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-2xl font-bold text-white" data-i18n="nav_portfolio">الأعمال والأرشيف</h2>
-                    <p class="text-xs text-gray-400 mt-1" data-i18n="portfolio_subtitle">اضغط على أي صورة للتكبير وقراءة التفاصيل، أو فتح القصة الفوتوغرافية الكاملة.</p>
-                </div>
-                <!-- Category Filter Pills -->
-                <div id="category-filters" class="flex flex-wrap items-center gap-2"></div>
-            </div>
-            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-        </section>
-
-        <!-- TAB: CONTACT -->
-        <section id="tab-contact" class="tab-panel hidden max-w-4xl mx-auto px-4 sm:px-6 py-12">
-            <div class="glass-card rounded-2xl p-8 text-center space-y-5">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-2xl">
-                    <i class="fa-regular fa-envelope"></i>
-                </div>
-                <h2 class="text-2xl font-bold text-white" data-i18n="contact_title">تواصل معي</h2>
-                <p class="text-sm text-gray-300 max-w-xl mx-auto" data-i18n="contact_desc">للتعاون في مشاريع وثائقية، معارض فوتوغرافية، أو استفسارات حول الأرشيف والحقوق.</p>
-                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    <a href="mailto:contact@example.com" class="px-5 py-2.5 rounded-xl bg-amber-400 text-[#060d1a] text-sm font-bold hover:bg-amber-300 transition flex items-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i> contact@example.com
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer (Double-click copyright for Admin Login) -->
-    <footer class="border-t border-white/10 bg-[#040914] py-6 px-4 text-center">
-        <p id="footer-copy" ondblclick="promptAdminAccess()" title="Double-click for Admin" class="text-xs text-gray-500 select-none cursor-pointer hover:text-gray-400 transition">
-            © 2026 Yasser Wardah — All Rights Reserved.
-        </p>
-    </footer>
-
-    <!-- ================= MODALS ================= -->
-
-    <!-- Admin Password Modal -->
-    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-sm bg-[#0b1324] border border-white/15 rounded-2xl p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-amber-400 flex items-center gap-2">
-                    <i class="fa-solid fa-lock"></i> دخول الإدارة
-                </h3>
-                <button onclick="document.getElementById('admin-login-modal').classList.add('hidden')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <input id="admin-pass-input" type="password" placeholder="أدخل رمز الإدارة..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:border-amber-400 outline-none">
-            <button onclick="verifyAdminPass()" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#060d1a] text-sm font-bold hover:bg-amber-300 transition">دخول</button>
-        </div>
-    </div>
-
-    <!-- Admin Studio Modal -->
-    <div id="admin-studio-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <div class="w-full max-w-3xl bg-[#0b1324] border border-white/15 rounded-2xl shadow-2xl overflow-hidden my-auto">
-            <!-- Studio Header -->
-            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-white/10 bg-black/25">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-sliders text-amber-400"></i>
-                    <h3 class="text-base font-bold text-white">استوديو إدارة الأرشيف</h3>
-                    <span id="storage-status" class="text-[11px] text-emerald-400/90 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-lg">جاهز</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="exportArchiveJSON()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-[#060d1a] text-xs font-bold hover:bg-amber-300 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-download"></i> تصدير الأرشيف
-                    </button>
-                    <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-upload"></i> استيراد
-                        <input type="file" accept=".json,application/json" class="hidden" onchange="importArchiveJSON(event)">
-                    </label>
-                    <button onclick="closeAdminStudio()" class="w-8 h-8 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Studio Body -->
-            <div class="p-5 space-y-5 max-h-[78vh] overflow-y-auto">
-                <!-- Category Manager -->
-                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-3">
-                    <div class="text-xs font-bold text-amber-400">إدارة التصنيفات</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <input id="cat-ar" type="text" placeholder="الاسم بالعربية" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                        <input id="cat-en" type="text" placeholder="English Name" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                        <input id="cat-fr" type="text" placeholder="Nom en Français" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="addNewCategory()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs transition">+ إضافة تصنيف</button>
-                        <button onclick="translateCategoryInputs()" class="px-3 py-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 text-xs transition">
-                            <i class="fa-solid fa-language"></i> ترجمة فورية
-                        </button>
-                        <select id="delete-cat-select" class="px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-gray-200 text-xs"></select>
-                        <button onclick="deleteSelectedCategory()" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-600 border border-red-500/30 text-red-200 hover:text-white text-xs transition">حذف</button>
-                    </div>
-                </div>
-
-                <!-- Upload Form -->
-                <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-4">
-                    <div class="text-xs font-bold text-amber-400">إضافة صورة أو قصة فوتوغرافية (يدعم رفع عدة صور معاً)</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] text-gray-300 mb-1">اختر صورة أو عدة صور</label>
-                            <input id="studio-file-input" type="file" accept="image/*" multiple class="w-full text-xs text-gray-300 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-[#060d1a] file:font-bold file:cursor-pointer">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] text-gray-300 mb-1">التبويب المستهدف</label>
-                            <select id="studio-tab" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                                <option value="portfolio">الأعمال (المعرض الكامل)</option>
-                                <option value="about">لحظات (كواليس العمل)</option>
-                                <option value="films">أفلام - فيديو</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] text-gray-300 mb-1">التصنيف</label>
-                            <select id="studio-category" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></select>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] text-gray-300 mb-1">اسم القصة الفوتوغرافية (اختياري لتجميع الصور)</label>
-                            <input id="studio-story" type="text" placeholder="مثال: رحلة الحولة" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label class="block text-[11px] text-gray-300 mb-1">رابط فيديو (لتبويب الأفلام — Vimeo مفضّل)</label>
-                            <input id="studio-video-url" type="url" placeholder="https://vimeo.com/..." class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <input id="studio-title-ar" type="text" placeholder="العنوان بالعربية" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                        <input id="studio-title-en" type="text" placeholder="English Title" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                        <input id="studio-title-fr" type="text" placeholder="Titre en Français" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="generateSmartCaption()" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 text-xs transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> توليد كابشن ذكي + ترجمة
-                        </button>
-                        <button onclick="saveUploadedItems()" class="flex-1 sm:flex-none px-5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#060d1a] text-xs font-bold transition">
-                            حفظ وإضافة إلى المعرض
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Hero Caption Editor Modal -->
-    <div id="hero-caption-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-[#0b1324] border border-white/15 rounded-2xl p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-amber-400">تعديل عنوان الغلاف للتبويب الحالي</h3>
-                <button onclick="closeHeroCaptionEditor()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div>
-                <label class="block text-[11px] text-gray-400 mb-1">العنوان الرئيسي</label>
-                <input id="hero-cap-title" type="text" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-            </div>
-            <div>
-                <label class="block text-[11px] text-gray-400 mb-1">النص الفرعي</label>
-                <textarea id="hero-cap-sub" rows="3" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
-            </div>
-            <button onclick="saveHeroCaption()" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#060d1a] text-sm font-bold hover:bg-amber-300 transition">حفظ العنوان</button>
-        </div>
-    </div>
-
-    <!-- Visitor Lightbox / Story Viewer Modal -->
-    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="w-full max-w-5xl bg-[#0b1324] border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span id="lb-badge" class="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">قصة</span>
-                    <h4 id="lb-title" class="text-sm font-semibold text-white truncate"></h4>
-                </div>
-                <div class="flex items-center gap-3">
-                    <span id="lb-counter" class="text-xs text-gray-400">1 / 1</span>
-                    <button onclick="closeLightbox()" class="text-gray-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
-                </div>
-            </div>
-
-            <div class="relative bg-black flex items-center justify-center min-h-[300px] max-h-[65vh]">
-                <img id="lb-img" src="" alt="" class="max-h-[65vh] w-full object-contain">
-                <button id="lb-prev" onclick="stepLightbox(-1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 hover:bg-white hover:text-[#060d1a] text-white border border-white/20 flex items-center justify-center transition">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-                <button id="lb-next" onclick="stepLightbox(1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 hover:bg-white hover:text-[#060d1a] text-white border border-white/20 flex items-center justify-center transition">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-            </div>
-
+<!-- ... existing code ... -->
             <div class="px-5 py-4 border-t border-white/10 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
                     <span id="lb-meta"></span>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button id="lb-edit-btn" onclick="editCurrentLightboxItem()" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] bg-white/10 text-amber-300 border border-white/15 hover:bg-white/20 transition">
-                            <i class="fa-solid fa-pen"></i> تعديل
+                        <button id="lb-edit-btn" onclick="editCurrentLightboxItem()" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 transition">
+                            <i class="fa-solid fa-pen"></i> تعديل / استبدال
                         </button>
-                        <button id="lb-set-cover-btn" onclick="setCurrentLightboxItemAsStoryCover()" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-400 hover:text-[#060d1a] transition">
-                            <i class="fa-solid fa-star"></i> تعيين كغلاف للقصة
+                        <button id="lb-cover-btn" onclick="setCurrentLightboxItemAsStoryCover()" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/30 text-amber-300 border border-amber-400/30 transition">
+                            <i class="fa-solid fa-crown"></i> تعيين كغلاف للقصة
                         </button>
-                        <button id="lb-delete-btn" onclick="deleteCurrentLightboxItem()" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] bg-red-500/20 text-red-200 border border-red-500/30 hover:bg-red-600 hover:text-white transition">
+                        <button id="lb-delete-photo-btn" onclick="deleteCurrentLightboxPhoto()" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-400/30 transition">
                             <i class="fa-solid fa-trash"></i> حذف هذه الصورة
                         </button>
-                        <a id="lb-video-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 underline">
-                            <i class="fa-solid fa-play"></i> مشاهدة الفيديو
+                        <a id="lb-video-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1 px-3 py-1 rounded-lg bg-amber-400 text-[#060d1a] font-bold hover:bg-amber-300 transition">
+                            <i class="fa-brands fa-vimeo-v"></i> مشاهدة الفيديو
                         </a>
                     </div>
                 </div>
-                <div id="lb-thumbs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+                <p id="lb-caption" class="text-sm text-gray-200 leading-relaxed"></p>
+                <div id="lb-story-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1"></div>
             </div>
         </div>
     </div>
 
-    <!-- Story Rename Modal -->
-    <div id="story-edit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-[#0b1324] border border-white/15 rounded-2xl p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-amber-400">تعديل اسم القصة الفوتوغرافية</h3>
-                <button onclick="closeStoryEditModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <input id="story-edit-old" type="hidden">
-            <div>
-                <label class="block text-[11px] text-gray-400 mb-1">اسم القصة الجديد</label>
-                <input id="story-edit-new" type="text" placeholder="أدخل اسم القصة الجديد..." class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-            </div>
-            <button onclick="saveStoryRename()" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#060d1a] text-sm font-bold hover:bg-amber-300 transition">حفظ التعديل</button>
-        </div>
-    </div>
-
-    <!-- Item Edit Modal -->
-    <div id="item-edit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <!-- Edit Work / Replace Image / Edit Video Modal -->
+    <div id="edit-item-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="w-full max-w-lg bg-[#0b1324] border border-white/15 rounded-2xl p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-amber-400">تعديل بيانات الصورة / الكابشن</h3>
-                <button onclick="closeItemEditModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                <h3 class="text-base font-bold text-amber-400">تعديل العمل / استبدال الصورة / رابط الفيديو</h3>
+                <button onclick="closeEditItemModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <input id="edit-item-index" type="hidden">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="sm:col-span-2 p-3 rounded-xl bg-black/30 border border-white/10 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <img id="edit-item-preview" src="" alt="" class="w-16 h-12 rounded-lg object-cover border border-white/15 bg-black/40">
-                        <div>
-                            <div class="text-xs font-semibold text-white">استبدال الصورة نفسها</div>
-                            <div class="text-[10px] text-gray-400">ارفع النسخة الأصلية أو الأحدث دون فقدان العنوان أو القصة</div>
-                        </div>
-                    </div>
-                    <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-300 text-xs font-semibold transition">
-                        <i class="fa-solid fa-image"></i> اختيار صورة بديلة
-                        <input id="edit-item-file" type="file" accept="image/*" class="hidden" onchange="handleEditItemImageChange(event)">
-                    </label>
-                </div>
-                <div>
-                    <label class="block text-[11px] text-gray-400 mb-1">التبويب</label>
-                    <select id="edit-item-tab" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                        <option value="portfolio">الأعمال</option>
-                        <option value="about">لحظات</option>
-                        <option value="films">أفلام - فيديو</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-[11px] text-gray-400 mb-1">التصنيف</label>
-                    <select id="edit-item-cat" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></select>
-                </div>
-                <div>
-                    <label class="block text-[11px] text-gray-400 mb-1">اسم القصة (اختياري)</label>
-                    <input id="edit-item-story" type="text" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                </div>
-                <div>
-                    <label class="block text-[11px] text-gray-400 mb-1">رابط فيديو Vimeo (اختياري)</label>
-                    <input id="edit-item-video" type="url" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input id="edit-title-ar" type="text" placeholder="العنوان (AR)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                <input id="edit-title-en" type="text" placeholder="Title (EN)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                <input id="edit-title-fr" type="text" placeholder="Titre (FR)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
             </div>
-            <div class="space-y-2">
-                <input id="edit-item-ar" type="text" placeholder="العنوان / الكابشن بالعربية" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                <input id="edit-item-en" type="text" placeholder="Title / Caption (EN)" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                <input id="edit-item-fr" type="text" placeholder="Titre / Légende (FR)" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="edit-story" type="text" placeholder="اسم القصة الفوتوغرافية" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                <input id="edit-video-url" type="url" placeholder="رابط Vimeo للفيديو" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
             </div>
-            <button onclick="saveItemEdit()" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#060d1a] text-sm font-bold hover:bg-amber-300 transition">حفظ التعديلات</button>
+            <div>
+                <label class="block text-[11px] text-gray-300 mb-1">الوصف / الكابشن</label>
+                <textarea id="edit-caption-ar" rows="2" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
+            </div>
+            <div>
+                <label class="block text-[11px] text-amber-300 mb-1">استبدال الصورة الحالية بصورة أصلية من جهازك (اختياري)</label>
+                <input id="edit-replace-img-input" type="file" accept="image/*" class="w-full text-xs text-gray-300 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-[#060d1a] file:font-bold">
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeEditItemModal()" class="px-4 py-2 rounded-xl border border-white/15 text-xs text-gray-300">إلغاء</button>
+                <button onclick="saveEditedItem()" class="px-5 py-2 rounded-xl bg-amber-400 text-[#060d1a] text-xs font-bold hover:bg-amber-300">حفظ التعديلات</button>
+            </div>
         </div>
     </div>
 
     <!-- Bio Edit Modal -->
-    <div id="bio-edit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-[#0b1324] border border-white/15 rounded-2xl p-6 shadow-2xl space-y-4">
+    <div id="bio-edit-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-[#0b1324] border border-white/15 rounded-2xl p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-base font-bold text-amber-400">تعديل السيرة الذاتية</h3>
-                <button onclick="closeBioEditModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="document.getElementById('bio-edit-modal').classList.add('hidden')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div>
-                <label class="block text-[11px] text-gray-400 mb-1">الاسم</label>
-                <input id="bio-edit-name" type="text" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-            </div>
-            <div>
-                <label class="block text-[11px] text-gray-400 mb-1">نص السيرة الذاتية</label>
-                <textarea id="bio-edit-text" rows="5" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
-            </div>
-            <button onclick="saveBioEdit()" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#060d1a] text-sm font-bold hover:bg-amber-300 transition">حفظ السيرة الذاتية</button>
+            <input id="bio-modal-name" type="text" placeholder="الاسم" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+            <textarea id="bio-modal-text" rows="4" placeholder="نص السيرة الذاتية..." class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
+            <button onclick="saveBioModal()" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#060d1a] text-sm font-bold hover:bg-amber-300">حفظ السيرة</button>
         </div>
     </div>
 
     <script>
-        const STORAGE_KEY = 'yasser_wardah_archive_v1';
-        const IDB_NAME = 'YasserWardahArchiveDB';
-        const IDB_STORE = 'state';
-        const IDB_KEY = 'archive_state_v1';
-        const ADMIN_PASS = 'admin2026';
+        (function () {
+            const DB_NAME = 'YasserWardahArchiveDB';
+            const STORE_NAME = 'archive';
+            const ADMIN_PASS = 'admin2026';
 
-        let currentLang = 'ar';
-        let activeTab = 'home';
-        let selectedCategory = 'all';
-        let heroFitMode = 'contain'; // 'contain' | 'cover'
-        let isAdminAuthenticated = false;
-
-        let categories = [
-            { id: 'doc', ar: 'وثائقي', en: 'Documentary', fr: 'Documentaire' },
-            { id: 'street', ar: 'حياة يومية', en: 'Daily Life', fr: 'Vie quotidienne' },
-            { id: 'portrait', ar: 'بورتريه', en: 'Portrait', fr: 'Portrait' }
-        ];
-
-        let customHeroImages = {
-            home: 'https://placehold.co/1600x900/060d1a/fbbf24?text=Yasser+Wardah',
-            films: 'https://placehold.co/1600x900/060d1a/fbbf24?text=Films+%26+Video',
-            about: 'https://placehold.co/1600x900/060d1a/fbbf24?text=Moments',
-            portfolio: 'https://placehold.co/1600x900/060d1a/fbbf24?text=Portfolio',
-            contact: 'https://placehold.co/1600x900/060d1a/fbbf24?text=Contact'
-        };
-
-        let customHeroCaptions = {};
-        let customProfile = { image: '', name: '', bio: '' };
-        let archive = [
-            {
-                category: 'doc',
-                tab: 'portfolio',
-                story: '',
-                dataUrl: 'https://placehold.co/900x600/0b1324/fbbf24?text=Archive+Sample+1',
-                title: { ar: 'ضوء المساء في المدينة القديمة', en: 'Evening Light in the Old City', fr: 'Lumière du soir dans la vieille ville' }
-            },
-            {
-                category: 'street',
-                tab: 'about',
-                story: '',
-                dataUrl: 'https://placehold.co/900x600/0b1324/fbbf24?text=Field+Moment',
-                title: { ar: 'لحظة من كواليس التصوير الميداني', en: 'Behind the Scenes in the Field', fr: 'Dans les coulisses du terrain' }
-            },
-            {
-                category: 'doc',
-                tab: 'films',
-                story: '',
-                videoUrl: 'https://vimeo.com/',
-                dataUrl: 'https://placehold.co/900x600/0b1324/fbbf24?text=Documentary+Film',
-                title: { ar: 'فيلم وثائقي قصير — معاينة', en: 'Short Documentary — Preview', fr: 'Court documentaire — Aperçu' }
-            }
-        ];
-
-        let lightboxItems = [];
-        let lightboxIndex = 0;
-
-        const I18N = {
-            ar: {
-                nav_home: 'الرئيسية', nav_films: 'أفلام - فيديو', nav_about: 'لحظات', nav_portfolio: 'الأعمال', nav_contact: 'تواصل',
-                home_featured: 'مختارات من الأرشيف', view_all: 'عرض كل الأعمال',
-                home_card_films: 'أعمال وثائقية ومقاطع فيديو مرتبطة مباشرة عبر Vimeo بجودة عالية.',
-                home_card_moments: 'كواليس التصوير واللحظات الميدانية أثناء العمل وإنجاز المشاريع.',
-                home_card_portfolio: 'المعرض الكامل مع القصص الفوتوغرافية المصنّفة وإمكانية التكبير والقراءة.',
-                films_subtitle: 'اضغط على أي عمل لفتح نافذة العرض ومشاهدة الفيديو على Vimeo.',
-                about_badge: 'سيرة ومسار بصري', about_title: 'ياسر وردة',
-                about_bio: 'مخرج وثائقي ومصور فوتوغرافي أعمل على توثيق القصص الإنسانية والذاكرة المكانية. يجمع هذا الأرشيف بين المشاريع الفوتوغرافية والأفلام القصيرة ولحظات العمل الميداني.',
-                moments_heading: 'لحظات من الميدان والكواليس',
-                portfolio_subtitle: 'اضغط على أي صورة للتكبير وقراءة التفاصيل، أو فتح القصة الفوتوغرافية الكاملة.',
-                contact_title: 'تواصل معي', contact_desc: 'للتعاون في مشاريع وثائقية، معارض فوتوغرافية، أو استفسارات حول الأرشيف والحقوق.',
-                hero_title: 'توثيق الذاكرة واللحظة الإنسانية', hero_sub: 'أرشيف بصري يجمع بين السينما الوثائقية والتصوير الفوتوغرافي والقصص الميدانية.',
-                all: 'الكل', photos: 'صور', empty: 'لا توجد أعمال مضافة هنا بعد.'
-            },
-            en: {
-                nav_home: 'Home', nav_films: 'Films & Video', nav_about: 'Moments', nav_portfolio: 'Portfolio', nav_contact: 'Contact',
-                home_featured: 'Archive Highlights', view_all: 'View All Works',
-                home_card_films: 'Documentary films and video pieces linked directly via Vimeo.',
-                home_card_moments: 'Behind-the-scenes frames and moments from the field.',
-                home_card_portfolio: 'Complete gallery with categorized photo stories and lightbox view.',
-                films_subtitle: 'Click any work to open the viewer and watch on Vimeo.',
-                about_badge: 'Biography & Visual Path', about_title: 'Yasser Wardah',
-                about_bio: 'Documentary filmmaker and photographer documenting human stories and spatial memory.',
-                moments_heading: 'Moments from the Field',
-                portfolio_subtitle: 'Click any image to enlarge, read details, or open the full photo story.',
-                contact_title: 'Get in Touch', contact_desc: 'For documentary collaborations, exhibitions, or archive inquiries.',
-                hero_title: 'Documenting Memory & Human Moments', hero_sub: 'A visual archive uniting documentary cinema, photography, and field stories.',
-                all: 'All', photos: 'photos', empty: 'No works added here yet.'
-            },
-            fr: {
-                nav_home: 'Accueil', nav_films: 'Films & Vidéo', nav_about: 'Moments', nav_portfolio: 'Portfolio', nav_contact: 'Contact',
-                home_featured: 'Sélection d’archives', view_all: 'Voir tout',
-                home_card_films: 'Films documentaires et vidéos liés directement via Vimeo.',
-                home_card_moments: 'Coulisses de tournage et moments pris sur le terrain.',
-                home_card_portfolio: 'Galerie complète avec récits photo classés et visionneuse.',
-                films_subtitle: 'Cliquez sur une œuvre pour ouvrir la visionneuse et regarder sur Vimeo.',
-                about_badge: 'Biographie & Parcours', about_title: 'Yasser Wardah',
-                about_bio: 'Réalisateur documentaire et photographe attaché aux récits humains et à la mémoire des lieux.',
-                moments_heading: 'Moments de terrain et coulisses',
-                portfolio_subtitle: 'Cliquez sur une photo pour l’agrandir ou ouvrir le récit photo complet.',
-                contact_title: 'Contact', contact_desc: 'Pour des collaborations documentaires, expositions ou demandes d’archives.',
-                hero_title: 'Documenter la mémoire et l’instant humain', hero_sub: 'Une archive visuelle mêlant cinéma documentaire, photographie et récits de terrain.',
-                all: 'Tout', photos: 'photos', empty: 'Aucune œuvre ajoutée pour le moment.'
-            }
-        };
-
-        function showToast(msg, isError = false) {
-            const el = document.getElementById('toast-msg');
-            if (!el) return;
-            el.textContent = msg;
-            el.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-xl border text-sm shadow-2xl transition-all duration-300 ${
-                isError ? 'bg-red-950 border-red-400/50 text-red-200' : 'bg-[#0b1324] border-amber-400/40 text-amber-300'
-            }`;
-            setTimeout(() => el.classList.add('hidden'), 3200);
-        }
-
-        function detectBrowserLanguage() {
-            const l = (navigator.language || 'ar').slice(0, 2).toLowerCase();
-            return ['ar', 'en', 'fr'].includes(l) ? l : 'ar';
-        }
-
-        function setLanguage(lang) {
-            currentLang = lang;
-            document.documentElement.lang = lang;
-            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                const active = btn.dataset.lang === lang;
-                btn.classList.toggle('bg-amber-400', active);
-                btn.classList.toggle('text-[#060d1a]', active);
-                btn.classList.toggle('text-gray-300', !active);
-            });
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.dataset.i18n;
-                if (I18N[lang][key]) el.textContent = I18N[lang][key];
-            });
-            syncHeroSection();
-            renderCategoryControls();
-            renderGallery();
-            renderMarquees();
-            renderTabSections();
-        }
-
-        function switchTab(tab) {
-            activeTab = tab;
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-            const target = document.getElementById(`tab-${tab}`);
-            if (target) target.classList.remove('hidden');
-
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.tab === tab);
-            });
-            syncHeroSection();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function syncHeroSection() {
-            const img = customHeroImages[activeTab] || customHeroImages.home;
-            const mainImg = document.getElementById('hero-main-img');
-            const blurImg = document.getElementById('hero-bg-blur');
-            if (mainImg) {
-                mainImg.src = img;
-                mainImg.className = `relative z-10 w-full h-full ${heroFitMode === 'contain' ? 'object-contain' : 'object-cover'} transition-all duration-500`;
-            }
-            if (blurImg) blurImg.src = img;
-
-            const custom = customHeroCaptions[activeTab];
-            document.getElementById('hero-title').textContent = (custom && custom.title) ? custom.title : I18N[currentLang].hero_title;
-            document.getElementById('hero-subtitle').textContent = (custom && custom.sub) ? custom.sub : I18N[currentLang].hero_sub;
-            const tabLabel = document.getElementById('admin-current-tab-label');
-            if (tabLabel) tabLabel.textContent = I18N[currentLang][`nav_${activeTab}`] || activeTab;
-            const fitLabel = document.getElementById('hero-fit-label');
-            if (fitLabel) fitLabel.textContent = heroFitMode === 'contain' ? 'احتواء كامل (بدون قص)' : 'ملء الشاشة';
-        }
-
-        function toggleHeroFitMode() {
-            heroFitMode = heroFitMode === 'contain' ? 'cover' : 'contain';
-            syncHeroSection();
-        }
-
-        function handleHeroImageUpload(e) {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                customHeroImages[activeTab] = reader.result;
-                persistStateToStorage();
-                syncHeroSection();
-                showToast('تم تحديث صورة الغلاف لهذا التبويب');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function openHeroCaptionEditor() {
-            const cur = customHeroCaptions[activeTab] || {};
-            document.getElementById('hero-cap-title').value = cur.title || document.getElementById('hero-title').textContent;
-            document.getElementById('hero-cap-sub').value = cur.sub || document.getElementById('hero-subtitle').textContent;
-            document.getElementById('hero-caption-modal').classList.remove('hidden');
-        }
-
-        function closeHeroCaptionEditor() {
-            document.getElementById('hero-caption-modal').classList.add('hidden');
-        }
-
-        function saveHeroCaption() {
-            customHeroCaptions[activeTab] = {
-                title: document.getElementById('hero-cap-title').value.trim(),
-                sub: document.getElementById('hero-cap-sub').value.trim()
-            };
-            persistStateToStorage();
-            syncHeroSection();
-            closeHeroCaptionEditor();
-            showToast('تم حفظ عنوان الغلاف');
-        }
-
-        /* ========== IndexedDB + archive-backup.json ========== */
-        function openArchiveIDB() {
-            return new Promise((resolve, reject) => {
-                if (!window.indexedDB) return reject(new Error('IndexedDB not supported'));
-                const req = indexedDB.open(IDB_NAME, 1);
-                req.onupgradeneeded = () => {
-                    const db = req.result;
-                    if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
-                };
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error);
-            });
-        }
-
-        async function saveToIDB(dataObj) {
-            const db = await openArchiveIDB();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(IDB_STORE, 'readwrite');
-                tx.objectStore(IDB_STORE).put(dataObj, IDB_KEY);
-                tx.oncomplete = () => resolve(true);
-                tx.onerror = () => reject(tx.error);
-            });
-        }
-
-        async function loadFromIDB() {
-            const db = await openArchiveIDB();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(IDB_STORE, 'readonly');
-                const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
-                req.onsuccess = () => resolve(req.result || null);
-                req.onerror = () => reject(req.error);
-            });
-        }
-
-        function applyArchivePayload(data) {
-            if (!data || typeof data !== 'object') return false;
-            if (Array.isArray(data.categories) && data.categories.length) categories = data.categories;
-            if (Array.isArray(data.archive)) archive = data.archive;
-            if (data.customHeroImages) customHeroImages = { ...customHeroImages, ...data.customHeroImages };
-            if (data.customHeroCaptions) customHeroCaptions = { ...customHeroCaptions, ...data.customHeroCaptions };
-            if (data.customProfile) customProfile = { ...customProfile, ...data.customProfile };
-            return true;
-        }
-
-        async function persistStateToStorage() {
-            const statusEl = document.getElementById('storage-status');
-            const stateObj = { categories, customHeroImages, customHeroCaptions, customProfile, archive };
-            try {
-                await saveToIDB(stateObj);
-                if (statusEl) statusEl.textContent = 'محفوظ تلقائياً (IndexedDB)';
-            } catch (err) {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
-                    if (statusEl) statusEl.textContent = 'محفوظ في المتصفح';
-                } catch (e2) {
-                    if (statusEl) statusEl.textContent = 'صدّر archive-backup.json للحفظ';
-                }
-            }
-        }
-
-        async function loadStateFromStorage() {
-            try {
-                const idbData = await loadFromIDB();
-                if (idbData && applyArchivePayload(idbData)) return;
-            } catch (e) {}
-
-            try {
-                const res = await fetch('./archive-backup.json', { cache: 'no-store' });
-                if (res.ok) {
-                    const remoteData = await res.json();
-                    if (applyArchivePayload(remoteData)) return;
-                }
-            } catch (e) {}
-
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) applyArchivePayload(JSON.parse(raw));
-            } catch (e) {}
-        }
-
-        function exportArchiveJSON() {
-            const payload = JSON.stringify({ categories, customHeroImages, customHeroCaptions, customProfile, archive }, null, 2);
-            const blob = new Blob([payload], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'archive-backup.json';
-            a.click();
-            showToast('تم تصدير archive-backup.json — ارفعه بجانب index.html على GitHub');
-        }
-
-        function importArchiveJSON(e) {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const data = JSON.parse(reader.result);
-                    applyArchivePayload(data);
-                    persistStateToStorage();
-                    renderCategoryControls();
-                    syncHeroSection();
-                    renderGallery();
-                    renderMarquees();
-                    renderTabSections();
-                    showToast('تم استيراد الأرشيف بنجاح!');
-                } catch (err) {
-                    showToast('تعذّر قراءة ملف JSON', true);
+            const I18N = {
+                ar: {
+                    nav_home: 'الرئيسية', nav_films: 'أفلام - فيديو', nav_about: 'لحظات', nav_portfolio: 'الأعمال', nav_contact: 'تواصل',
+                    home_featured: 'مختارات من الأرشيف', view_all: 'عرض كل الأعمال',
+                    home_card_films: 'أعمال وثائقية ومقاطع فيديو مرتبطة مباشرة عبر Vimeo بجودة عالية.',
+                    home_card_moments: 'السيرة الذاتية وكواليس التصوير واللحظات الميدانية أثناء العمل.',
+                    home_card_portfolio: 'المعرض الكامل مع القصص الفوتوغرافية المصنّفة وإمكانية التكبير والقراءة.',
+                    films_subtitle: 'اضغط على أي عمل لفتح نافذة العرض ومشاهدة الفيديو على Vimeo.',
+                    about_badge: 'سيرة ومسار بصري', about_title: 'ياسر وردة',
+                    about_bio: 'مخرج وثائقي ومصور فوتوغرافي أعمل على توثيق القصص الإنسانية والذاكرة المكانية. يجمع هذا الأرشيف بين المشاريع الفوتوغرافية والأفلام القصيرة ولحظات العمل الميداني.',
+                    moments_heading: 'لحظات من الميدان والكواليس',
+                    portfolio_subtitle: 'اضغط على أي صورة للتكبير وقراءة التفاصيل، أو فتح القصة الفوتوغرافية الكاملة.',
+                    contact_title: 'تواصل معي',
+                    contact_desc: 'للتعاون في مشاريع وثائقية، معارض فوتوغرافية، أو استفسارات حول الأرشيف والحقوق.'
+                },
+                en: {
+                    nav_home: 'Home', nav_films: 'Films - Video', nav_about: 'Moments', nav_portfolio: 'Portfolio', nav_contact: 'Contact',
+                    home_featured: 'Archive Highlights', view_all: 'View all works',
+                    home_card_films: 'Documentary works and video cuts linked directly via Vimeo.',
+                    home_card_moments: 'Biography, behind-the-scenes frames, and field moments.',
+                    home_card_portfolio: 'Full gallery with categorized photo stories and lightbox reading.',
+                    films_subtitle: 'Click any item to open the viewer and watch on Vimeo.',
+                    about_badge: 'Bio & Visual Path', about_title: 'Yasser Wardah',
+                    about_bio: 'Documentary filmmaker and photographer documenting human stories and spatial memory.',
+                    moments_heading: 'Field & Behind-the-Scenes Moments',
+                    portfolio_subtitle: 'Click any image to zoom, read notes, or browse the full photo story.',
+                    contact_title: 'Get in Touch',
+                    contact_desc: 'For documentary collaborations, exhibitions, or archive licensing inquiries.'
+                },
+                fr: {
+                    nav_home: 'Accueil', nav_films: 'Films - Vidéo', nav_about: 'Moments', nav_portfolio: 'Portfolio', nav_contact: 'Contact',
+                    home_featured: 'Sélection des archives', view_all: 'Voir tout',
+                    home_card_films: 'Œuvres documentaires et vidéos liées directement via Vimeo.',
+                    home_card_moments: 'Biographie, coulisses et moments de tournage sur le terrain.',
+                    home_card_portfolio: 'Galerie complète avec récits photographiques et visionneuse.',
+                    films_subtitle: 'Cliquez sur une œuvre pour ouvrir la visionneuse Vimeo.',
+                    about_badge: 'Bio & Parcours', about_title: 'Yasser Wardah',
+                    about_bio: 'Réalisateur documentaire et photographe consacré aux récits humains et à la mémoire.',
+                    moments_heading: 'Moments de terrain et coulisses',
+                    portfolio_subtitle: 'Cliquez sur une image pour agrandir ou parcourir le récit.',
+                    contact_title: 'Contact',
+                    contact_desc: 'Pour collaborations documentaires, expositions ou demandes d’archives.'
                 }
             };
-            reader.readAsText(file);
-        }
 
-        /* ========== Admin & Studio ========== */
-        function promptAdminAccess() {
-            if (isAdminAuthenticated) return openAdminStudio();
-            document.getElementById('admin-login-modal').classList.remove('hidden');
-            document.getElementById('admin-pass-input').focus();
-        }
-
-        function verifyAdminPass() {
-            const val = document.getElementById('admin-pass-input').value.trim();
-            if (val === ADMIN_PASS) {
-                isAdminAuthenticated = true;
-                document.getElementById('admin-login-modal').classList.add('hidden');
-                document.getElementById('admin-pass-input').value = '';
-                syncAdminUI();
-                openAdminStudio();
-                showToast('مرحباً بك في وضع الإدارة');
-            } else {
-                showToast('الرمز غير صحيح', true);
-            }
-        }
-
-        function syncAdminUI() {
-            document.getElementById('admin-toggle-btn').classList.toggle('hidden', !isAdminAuthenticated);
-            document.getElementById('admin-toggle-btn').classList.toggle('inline-flex', isAdminAuthenticated);
-            document.getElementById('admin-hero-bar').classList.toggle('hidden', !isAdminAuthenticated);
-            const imgBtn = document.getElementById('about-img-upload-btn');
-            const bioBtn = document.getElementById('about-bio-edit-btn');
-            if (imgBtn) imgBtn.classList.toggle('hidden', !isAdminAuthenticated);
-            if (bioBtn) bioBtn.classList.toggle('hidden', !isAdminAuthenticated);
-            renderGallery();
-            renderTabSections();
-            syncProfileSection();
-        }
-
-        function syncProfileSection() {
-            const imgEl = document.getElementById('about-profile-img');
-            const nameEl = document.getElementById('about-name-el');
-            const bioEl = document.getElementById('about-bio-el');
-            if (imgEl && customProfile.image) imgEl.src = customProfile.image;
-            if (nameEl && customProfile.name) nameEl.textContent = customProfile.name;
-            if (bioEl && customProfile.bio) bioEl.textContent = customProfile.bio;
-        }
-
-        function handleProfileImageUpload(e) {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                customProfile.image = reader.result;
-                persistStateToStorage();
-                syncProfileSection();
-                showToast('تم تحديث صورتك الشخصية');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function openBioEditModal() {
-            if (!isAdminAuthenticated) return promptAdminAccess();
-            document.getElementById('bio-edit-name').value = customProfile.name || document.getElementById('about-name-el').textContent;
-            document.getElementById('bio-edit-text').value = customProfile.bio || document.getElementById('about-bio-el').textContent;
-            document.getElementById('bio-edit-modal').classList.remove('hidden');
-        }
-
-        function closeBioEditModal() {
-            document.getElementById('bio-edit-modal').classList.add('hidden');
-        }
-
-        function saveBioEdit() {
-            customProfile.name = document.getElementById('bio-edit-name').value.trim();
-            customProfile.bio = document.getElementById('bio-edit-text').value.trim();
-            persistStateToStorage();
-            syncProfileSection();
-            closeBioEditModal();
-            showToast('تم حفظ السيرة الذاتية');
-        }
-
-        function openAdminStudio() {
-            document.getElementById('admin-studio-modal').classList.remove('hidden');
-            renderCategoryControls();
-        }
-
-        function closeAdminStudio() {
-            document.getElementById('admin-studio-modal').classList.add('hidden');
-        }
-
-        function getCategoryLabel(catId) {
-            const c = categories.find(x => x.id === catId);
-            return c ? (c[currentLang] || c.ar || c.en) : catId;
-        }
-
-        function renderCategoryControls() {
-            const filters = document.getElementById('category-filters');
-            if (filters) {
-                const pills = [{ id: 'all', label: I18N[currentLang].all }, ...categories.map(c => ({ id: c.id, label: c[currentLang] || c.ar }))];
-                filters.innerHTML = pills.map(p => `
-                    <button onclick="selectedCategory='${p.id}'; renderCategoryControls(); renderGallery();" class="px-3.5 py-1.5 rounded-full text-xs border transition ${selectedCategory === p.id ? 'bg-amber-400 text-[#060d1a] border-amber-400 font-bold' : 'bg-white/5 text-gray-300 border-white/10 hover:border-white/30'}">
-                        ${p.label}
-                    </button>
-                `).join('');
-            }
-            const opts = categories.map(c => `<option value="${c.id}">${c.ar} / ${c.en}</option>`).join('');
-            const sel1 = document.getElementById('studio-category');
-            const sel2 = document.getElementById('delete-cat-select');
-            if (sel1) sel1.innerHTML = opts;
-            if (sel2) sel2.innerHTML = opts;
-        }
-
-        async function autoTranslateText(text, from = 'ar', to = 'en') {
-            if (!text) return '';
-            try {
-                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
-                const data = await res.json();
-                return data?.responseData?.translatedText || text;
-            } catch (e) {
-                return text;
-            }
-        }
-
-        async function translateCategoryInputs() {
-            const ar = document.getElementById('cat-ar').value.trim();
-            if (!ar) return showToast('اكتب اسم التصنيف بالعربية أولاً', true);
-            showToast('جاري الترجمة...');
-            const [en, fr] = await Promise.all([autoTranslateText(ar, 'ar', 'en'), autoTranslateText(ar, 'ar', 'fr')]);
-            document.getElementById('cat-en').value = en;
-            document.getElementById('cat-fr').value = fr;
-        }
-
-        function addNewCategory() {
-            const ar = document.getElementById('cat-ar').value.trim();
-            if (!ar) return showToast('أدخل اسم التصنيف بالعربية', true);
-            const en = document.getElementById('cat-en').value.trim() || ar;
-            const fr = document.getElementById('cat-fr').value.trim() || ar;
-            const id = 'cat_' + Date.now();
-            categories.push({ id, ar, en, fr });
-            document.getElementById('cat-ar').value = '';
-            document.getElementById('cat-en').value = '';
-            document.getElementById('cat-fr').value = '';
-            persistStateToStorage();
-            renderCategoryControls();
-            showToast('تمت إضافة التصنيف');
-        }
-
-        function deleteSelectedCategory() {
-            if (categories.length <= 1) return showToast('يجب إبقاء تصنيف واحد على الأقل', true);
-            const id = document.getElementById('delete-cat-select').value;
-            categories = categories.filter(c => c.id !== id);
-            if (selectedCategory === id) selectedCategory = 'all';
-            persistStateToStorage();
-            renderCategoryControls();
-            renderGallery();
-            showToast('تم حذف التصنيف');
-        }
-
-        async function generateSmartCaption() {
-            const base = document.getElementById('studio-title-ar').value.trim() || 'لحظة إنسانية صامتة تحت الضوء الطبيعي';
-            const templates = [
-                `${base} — توثيق بصري للذاكرة والمكان`,
-                `من الأرشيف الميداني: ${base}`,
-                `تفصيل إنساني عابر: ${base}`,
-                `${base} | قراءة فوتوغرافية هادئة`
-            ];
-            const picked = templates[Math.floor(Math.random() * templates.length)];
-            document.getElementById('studio-title-ar').value = picked;
-            showToast('جاري توليد الترجمة...');
-            const [en, fr] = await Promise.all([autoTranslateText(picked, 'ar', 'en'), autoTranslateText(picked, 'ar', 'fr')]);
-            document.getElementById('studio-title-en').value = en;
-            document.getElementById('studio-title-fr').value = fr;
-        }
-
-        function saveUploadedItems() {
-            const files = Array.from(document.getElementById('studio-file-input').files || []);
-            if (!files.length) return showToast('اختر صورة واحدة على الأقل', true);
-
-            const category = document.getElementById('studio-category').value;
-            const tab = document.getElementById('studio-tab').value;
-            const story = document.getElementById('studio-story').value.trim();
-            const videoUrl = document.getElementById('studio-video-url').value.trim();
-            const title = {
-                ar: document.getElementById('studio-title-ar').value.trim() || 'عمل بدون عنوان',
-                en: document.getElementById('studio-title-en').value.trim() || 'Untitled Work',
-                fr: document.getElementById('studio-title-fr').value.trim() || 'Œuvre sans titre'
-            };
-
-            let loaded = 0;
-            files.forEach(file => {
-                const reader = new FileReader();
-                reader.onload = () => {
-                    archive.unshift({ category, tab, story, videoUrl, dataUrl: reader.result, title });
-                    loaded++;
-                    if (loaded === files.length) {
-                        document.getElementById('studio-file-input').value = '';
-                        persistStateToStorage();
-                        renderGallery();
-                        renderMarquees();
-                        renderTabSections();
-                        showToast(`تمت إضافة ${files.length} صورة إلى الأرشيف`);
+            const DEFAULT_DATA = {
+                lang: 'ar',
+                isAdmin: false,
+                heroFitContain: true,
+                profile: {
+                    name: 'ياسر وردة',
+                    bio: I18N.ar.about_bio,
+                    avatar: 'images/me.jpg'
+                },
+                heroes: {
+                    home: { image: 'https://placehold.co/1600x900/060d1a/fbbf24?text=Yasser+Wardah', title: 'توثيق الذاكرة واللحظة الإنسانية', subtitle: 'أرشيف بصري يجمع بين السينما الوثائقية والتصوير الفوتوغرافي والقصص الميدانية.' },
+                    films: { image: 'https://placehold.co/1600x900/081122/fbbf24?text=Films+%26+Video', title: 'أفلام ووثائقيات', subtitle: 'عروض مرئية مرتبطة مباشرة بمنصة Vimeo.' },
+                    about: { image: 'https://placehold.co/1600x900/0b1529/fde68a?text=Moments', title: 'لحظات من الميدان', subtitle: 'كواليس العمل والتفاصيل اليومية.' },
+                    portfolio: { image: 'https://placehold.co/1600x900/070e1c/fbbf24?text=Portfolio', title: 'الأرشيف والقصص الفوتوغرافية', subtitle: 'مجموعات بصرية قابلة للتصفح والتكبير.' },
+                    contact: { image: 'https://placehold.co/1600x900/060d1a/fde68a?text=Contact', title: 'تواصل', subtitle: 'مشاريع وإنتاج وثائقي.' }
+                },
+                categories: [
+                    { id: 'all', ar: 'الكل', en: 'All', fr: 'Tout' },
+                    { id: 'documentary', ar: 'وثائقي', en: 'Documentary', fr: 'Documentaire' },
+                    { id: 'portrait', ar: 'بورتريه', en: 'Portrait', fr: 'Portrait' },
+                    { id: 'memory', ar: 'ذاكرة المكان', en: 'Memory', fr: 'Mémoire' }
+                ],
+                items: [
+                    {
+                        id: 'item-1',
+                        tab: 'portfolio',
+                        category: 'memory',
+                        story: 'ذاكرة المكان',
+                        title: { ar: 'فجر على الحجارة', en: 'Dawn on Stone', fr: 'Aube sur la pierre' },
+                        caption: { ar: 'لقطة افتتاحية من سلسلة توثيقية.', en: 'Opening frame from documentary series.', fr: 'Plan d’ouverture de la série.' },
+                        images: ['https://placehold.co/1000x700/0b1324/fbbf24?text=Story+01'],
+                        coverIndex: 0,
+                        videoUrl: ''
+                    },
+                    {
+                        id: 'item-2',
+                        tab: 'films',
+                        category: 'documentary',
+                        story: 'أفلام قصيرة',
+                        title: { ar: 'شهادة من الداخل', en: 'Inside Testimony', fr: 'Témoignage' },
+                        caption: { ar: 'مقطع تعريفي مرتبط بـ Vimeo.', en: 'Preview linked to Vimeo.', fr: 'Aperçu lié à Vimeo.' },
+                        images: ['https://placehold.co/1000x700/09101f/fde68a?text=Vimeo+Film'],
+                        coverIndex: 0,
+                        videoUrl: 'https://player.vimeo.com/video/76979871'
                     }
-                };
-                reader.readAsDataURL(file);
-            });
-        }
+                ]
+            };
 
-        /* ========== Rendering ========== */
-        function getGroupedCards(list) {
-            const groups = [];
-            const storyMap = new Map();
-            list.forEach(item => {
-                const s = (item.story || '').trim();
-                if (s) {
-                    if (!storyMap.has(s)) {
-                        const group = { isStory: true, storyName: s, items: [] };
-                        storyMap.set(s, group);
-                        groups.push(group);
+            let appData = structuredClone(DEFAULT_DATA);
+            let currentTab = 'home';
+            let currentCategory = 'all';
+            let lightboxItems = [];
+            let lightboxIndex = 0;
+            let editingItemId = null;
+
+            function toast(msg) {
+                const el = document.getElementById('toast-msg');
+                el.textContent = msg;
+                el.classList.remove('hidden');
+                clearTimeout(toast._t);
+                toast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+            }
+
+            // IndexedDB
+            function openDB() {
+                return new Promise((resolve, reject) => {
+                    const req = indexedDB.open(DB_NAME, 1);
+                    req.onupgradeneeded = () => {
+                        if (!req.result.objectStoreNames.contains(STORE_NAME)) {
+                            req.result.createObjectStore(STORE_NAME);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            }
+
+            async function persistData() {
+                try {
+                    const db = await openDB();
+                    const tx = db.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).put(appData, 'state');
+                    await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+                    const st = document.getElementById('storage-status');
+                    if (st) st.textContent = 'محفوظ في IndexedDB';
+                } catch (_) {}
+            }
+
+            async function loadFromDB() {
+                try {
+                    const db = await openDB();
+                    const tx = db.transaction(STORE_NAME, 'readonly');
+                    const req = tx.objectStore(STORE_NAME).get('state');
+                    const saved = await new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); });
+                    if (saved && Array.isArray(saved.items)) {
+                        appData = Object.assign(structuredClone(DEFAULT_DATA), saved);
+                        return true;
                     }
-                    storyMap.get(s).items.push(item);
-                } else {
-                    groups.push({ isStory: false, items: [item] });
-                }
-            });
-            return groups;
-        }
-
-        function buildCardHTML(group) {
-            const cover = group.items[0];
-            const titleText = (cover.title && (cover.title[currentLang] || cover.title.ar || cover.title.en)) || '';
-            const countBadge = group.isStory && group.items.length > 1
-                ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 border border-amber-400/40 text-amber-300 text-[10px] font-bold">${group.items.length} ${I18N[currentLang].photos}</span>`
-                : '';
-            const videoBadge = cover.videoUrl
-                ? `<span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-amber-400 text-[#060d1a] flex items-center justify-center shadow-lg"><i class="fa-solid fa-play text-xs"></i></span>`
-                : '';
-            const safeStory = (group.storyName || '').replace(/'/g, "\\'");
-            const idx = archive.indexOf(cover);
-            const adminBtns = isAdminAuthenticated ? (
-                group.isStory
-                    ? `<div class="flex flex-wrap items-center gap-1.5 mt-2">
-                           <button onclick="event.stopPropagation(); openItemEditModal(${idx})" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[10px] text-white">تعديل الغلاف</button>
-                           <button onclick="event.stopPropagation(); openStoryEditModal('${safeStory}')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[10px] text-amber-300">تعديل القصة</button>
-                           <button onclick="event.stopPropagation(); deleteStory('${safeStory}')" class="px-2 py-1 rounded bg-red-500/20 hover:bg-red-600 text-[10px] text-red-200">حذف القصة</button>
-                       </div>`
-                    : `<div class="flex flex-wrap items-center gap-1.5 mt-2">
-                           <button onclick="event.stopPropagation(); openItemEditModal(${idx})" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[10px] text-amber-300">تعديل</button>
-                           <button onclick="event.stopPropagation(); deleteArchiveItem(${idx})" class="px-2 py-1 rounded bg-red-500/20 hover:bg-red-600 text-[10px] text-red-200">حذف الصورة</button>
-                       </div>`
-            ) : '';
-
-            return `
-                <article onclick="openLightboxForIndex(${idx})" class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:border-amber-400/40 transition flex flex-col">
-                    <div class="relative aspect-[4/3] overflow-hidden bg-black/40">
-                        <img src="${cover.dataUrl}" alt="${titleText}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        ${countBadge}
-                        ${videoBadge}
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="text-[11px] text-amber-400/90 mb-1">${group.isStory ? group.storyName : getCategoryLabel(cover.category)}</div>
-                            <h3 class="text-sm font-semibold text-white line-clamp-2">${titleText}</h3>
-                        </div>
-                        ${adminBtns}
-                    </div>
-                </article>
-            `;
-        }
-
-        function renderGallery() {
-            const grid = document.getElementById('gallery-grid');
-            if (!grid) return;
-            const list = archive.filter(item => {
-                const matchTab = !item.tab || item.tab === 'portfolio';
-                const matchCat = selectedCategory === 'all' || item.category === selectedCategory;
-                return matchTab && matchCat;
-            });
-            const groups = getGroupedCards(list);
-            grid.innerHTML = groups.length ? groups.map(buildCardHTML).join('') : `<div class="col-span-full text-center py-12 text-gray-500 text-sm">${I18N[currentLang].empty}</div>`;
-        }
-
-        function renderTabSections() {
-            const filmsGrid = document.getElementById('films-grid');
-            if (filmsGrid) {
-                const films = archive.filter(i => i.tab === 'films' || Boolean(i.videoUrl));
-                const g = getGroupedCards(films);
-                filmsGrid.innerHTML = g.length ? g.map(buildCardHTML).join('') : `<div class="col-span-full text-center py-12 text-gray-500 text-sm">${I18N[currentLang].empty}</div>`;
+                } catch (_) {}
+                return false;
             }
-            const momentsGrid = document.getElementById('moments-grid');
-            if (momentsGrid) {
-                const moments = archive.filter(i => i.tab === 'about');
-                const g = getGroupedCards(moments);
-                momentsGrid.innerHTML = g.length ? g.map(buildCardHTML).join('') : `<div class="col-span-full text-center py-12 text-gray-500 text-sm">${I18N[currentLang].empty}</div>`;
+
+            async function tryLoadBackupJSON() {
+                try {
+                    const res = await fetch('archive-backup.json', { cache: 'no-store' });
+                    if (!res.ok) return false;
+                    const json = await res.json();
+                    if (json && Array.isArray(json.items)) {
+                        appData = Object.assign(structuredClone(DEFAULT_DATA), json);
+                        await persistData();
+                        return true;
+                    }
+                } catch (_) {}
+                return false;
             }
-        }
 
-        function renderMarquees() {
-            const track = document.getElementById('home-marquee');
-            if (!track) return;
-            const items = archive.slice(0, 10);
-            const html = items.map(item => `
-                <div onclick="openLightboxForIndex(${archive.indexOf(item)})" class="w-60 sm:w-72 shrink-0 aspect-[4/3] rounded-xl overflow-hidden border border-white/10 cursor-pointer hover:border-amber-400/50 transition">
-                    <img src="${item.dataUrl}" alt="" class="w-full h-full object-cover">
-                </div>
-            `).join('');
-            track.innerHTML = html + html;
-        }
-
-        function deleteArchiveItem(index) {
-            if (!isAdminAuthenticated) return promptAdminAccess();
-            if (index < 0 || index >= archive.length) return;
-            archive.splice(index, 1);
-            persistStateToStorage();
-            renderGallery();
-            renderMarquees();
-            renderTabSections();
-            showToast('تم حذف الصورة');
-        }
-
-        function deleteStory(storyName) {
-            if (!isAdminAuthenticated) return promptAdminAccess();
-            archive = archive.filter(i => (i.story || '').trim() !== storyName);
-            persistStateToStorage();
-            renderGallery();
-            renderMarquees();
-            renderTabSections();
-            showToast('تم حذف القصة بالكامل');
-        }
-
-        function openStoryEditModal(storyName) {
-            if (!isAdminAuthenticated) return promptAdminAccess();
-            document.getElementById('story-edit-old').value = storyName;
-            document.getElementById('story-edit-new').value = storyName;
-            document.getElementById('story-edit-modal').classList.remove('hidden');
-        }
-
-        function closeStoryEditModal() {
-            document.getElementById('story-edit-modal').classList.add('hidden');
-        }
-
-        function saveStoryRename() {
-            const oldName = document.getElementById('story-edit-old').value.trim();
-            const newName = document.getElementById('story-edit-new').value.trim();
-            if (!oldName || !newName) return closeStoryEditModal();
-            archive.forEach(i => { if ((i.story || '').trim() === oldName) i.story = newName; });
-            closeStoryEditModal();
-            persistStateToStorage();
-            renderGallery();
-            renderTabSections();
-            showToast('تم تحديث اسم القصة');
-        }
-
-        function openItemEditModal(idx) {
-            if (!isAdminAuthenticated) return promptAdminAccess();
-            const item = archive[idx];
-            if (!item) return;
-            document.getElementById('edit-item-index').value = idx;
-            const prev = document.getElementById('edit-item-preview');
-            if (prev) {
-                prev.src = item.dataUrl || '';
-                prev.dataset.newDataUrl = '';
+            function compressImage(file, maxW = 1280, quality = 0.82) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const img = new Image();
+                        img.onload = () => {
+                            const scale = Math.min(1, maxW / (img.width || maxW));
+                            const canvas = document.createElement('canvas');
+                            canvas.width = Math.max(1, Math.round(img.width * scale));
+                            canvas.height = Math.max(1, Math.round(img.height * scale));
+                            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                            resolve(canvas.toDataURL('image/jpeg', quality));
+                        };
+                        img.onerror = reject;
+                        img.src = reader.result;
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
             }
-            const fileInput = document.getElementById('edit-item-file');
-            if (fileInput) fileInput.value = '';
-            document.getElementById('edit-item-tab').value = item.tab || 'portfolio';
-            document.getElementById('edit-item-cat').innerHTML = categories.map(c => `<option value="${c.id}">${c.ar} / ${c.en}</option>`).join('');
-            document.getElementById('edit-item-cat').value = item.category || (categories[0] && categories[0].id) || '';
-            document.getElementById('edit-item-story').value = item.story || '';
-            document.getElementById('edit-item-video').value = item.videoUrl || '';
-            document.getElementById('edit-item-ar').value = (item.title && item.title.ar) || '';
-            document.getElementById('edit-item-en').value = (item.title && item.title.en) || '';
-            document.getElementById('edit-item-fr').value = (item.title && item.title.fr) || '';
-            document.getElementById('item-edit-modal').classList.remove('hidden');
-        }
 
-        function closeItemEditModal() {
-            document.getElementById('item-edit-modal').classList.add('hidden');
-        }
+            function getCover(item) {
+                const imgs = Array.isArray(item.images) && item.images.length ? item.images : ['https://placehold.co/900x600/0b1324/fbbf24?text=Archive'];
+                const idx = Math.min(Math.max(0, item.coverIndex || 0), imgs.length - 1);
+                return imgs[idx];
+            }
 
-        function handleEditItemImageChange(e) {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                const prev = document.getElementById('edit-item-preview');
-                if (prev) {
-                    prev.src = reader.result;
-                    prev.dataset.newDataUrl = reader.result;
-                }
-                showToast('تم تحميل الصورة البديلة — اضغط حفظ التعديلات للتثبيت');
+            function getTitle(item) {
+                const l = appData.lang || 'ar';
+                return (item.title && (item.title[l] || item.title.ar || item.title.en)) || 'بدون عنوان';
+            }
+
+            function getCaption(item) {
+                const l = appData.lang || 'ar';
+                return (item.caption && (item.caption[l] || item.caption.ar)) || '';
+            }
+
+            window.setLanguage = function (lang) {
+                appData.lang = lang;
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                document.querySelectorAll('.lang-btn').forEach(b => {
+                    b.classList.toggle('bg-amber-400', b.dataset.lang === lang);
+                    b.classList.toggle('text-[#060d1a]', b.dataset.lang === lang);
+                });
+                const dict = I18N[lang] || I18N.ar;
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const k = el.dataset.i18n;
+                    if (dict[k]) el.textContent = dict[k];
+                });
+                persistData();
+                renderAll();
             };
-            reader.readAsDataURL(file);
-        }
 
-        function saveItemEdit() {
-            const idx = parseInt(document.getElementById('edit-item-index').value, 10);
-            const item = archive[idx];
-            if (!item) return closeItemEditModal();
-            const prev = document.getElementById('edit-item-preview');
-            if (prev && prev.dataset.newDataUrl) {
-                item.dataUrl = prev.dataset.newDataUrl;
-            }
-            item.tab = document.getElementById('edit-item-tab').value;
-            item.category = document.getElementById('edit-item-cat').value;
-            item.story = document.getElementById('edit-item-story').value.trim();
-            item.videoUrl = document.getElementById('edit-item-video').value.trim();
-            item.title = {
-                ar: document.getElementById('edit-item-ar').value.trim() || 'عمل بدون عنوان',
-                en: document.getElementById('edit-item-en').value.trim() || 'Untitled Work',
-                fr: document.getElementById('edit-item-fr').value.trim() || 'Œuvre sans titre'
+            window.switchTab = function (tab) {
+                currentTab = tab;
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
+                renderHero();
+                updateAboutParallax();
             };
-            closeItemEditModal();
-            persistStateToStorage();
-            renderGallery();
-            renderMarquees();
-            renderTabSections();
-            if (!document.getElementById('lightbox-modal').classList.contains('hidden')) renderLightboxSlide();
-            showToast('تم حفظ تعديلات الصورة بنجاح');
-        }
 
-        function editCurrentLightboxItem() {
-            const current = lightboxItems[lightboxIndex];
-            if (!current) return;
-            const idx = archive.indexOf(current);
-            if (idx > -1) openItemEditModal(idx);
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox-modal').classList.add('hidden');
-        }
-
-        function stepLightbox(dir) {
-            if (lightboxItems.length <= 1) return;
-            lightboxIndex = (lightboxIndex + dir + lightboxItems.length) % lightboxItems.length;
-            renderLightboxSlide();
-        }
-
-        function setCurrentLightboxItemAsStoryCover() {
-            if (!isAdminAuthenticated) return promptAdminAccess();
-            const current = lightboxItems[lightboxIndex];
-            if (!current) return;
-            const idx = archive.indexOf(current);
-            if (idx === -1) return;
-            archive.splice(idx, 1);
-            archive.unshift(current);
-            persistStateToStorage();
-            renderGallery();
-            renderMarquees();
-            renderTabSections();
-            showToast('تم تعيين هذه الصورة كغلاف للقصة');
-        }
-
-        function openLightboxForIndex(idx) {
-            if (idx < 0 || idx >= archive.length) return;
-            const item = archive[idx];
-            if (!item) return;
-            const storyName = (item.story || '').trim();
-            if (storyName) {
-                lightboxItems = archive.filter(i => (i.story || '').trim() === storyName);
-                lightboxIndex = Math.max(0, lightboxItems.indexOf(item));
-            } else {
-                lightboxItems = [item];
-                lightboxIndex = 0;
-            }
-            renderLightboxSlide();
-            document.getElementById('lightbox-modal').classList.remove('hidden');
-        }
-
-        function renderLightboxSlide() {
-            const current = lightboxItems[lightboxIndex];
-            if (!current) return;
-            document.getElementById('lb-img').src = current.dataUrl || '';
-            document.getElementById('lb-title').textContent = (current.title && (current.title[currentLang] || current.title.ar || current.title.en)) || '';
-            document.getElementById('lb-counter').textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
-            document.getElementById('lb-badge').textContent = (current.story && current.story.trim()) ? current.story.trim() : getCategoryLabel(current.category);
-            document.getElementById('lb-meta').textContent = getCategoryLabel(current.category);
-
-            const hasMultiple = lightboxItems.length > 1;
-            document.getElementById('lb-prev').classList.toggle('hidden', !hasMultiple);
-            document.getElementById('lb-next').classList.toggle('hidden', !hasMultiple);
-
-            const thumbs = document.getElementById('lb-thumbs');
-            thumbs.innerHTML = hasMultiple
-                ? lightboxItems.map((item, idx) => `
-                    <button onclick="lightboxIndex=${idx}; renderLightboxSlide();" class="shrink-0 w-14 h-10 rounded-md overflow-hidden border ${idx === lightboxIndex ? 'border-amber-400' : 'border-white/15 opacity-60 hover:opacity-100'} transition">
-                        <img src="${item.dataUrl || ''}" alt="" class="w-full h-full object-cover">
-                    </button>
-                `).join('')
-                : '';
-
-            const videoLink = document.getElementById('lb-video-link');
-            if (current.videoUrl) {
-                videoLink.href = current.videoUrl;
-                videoLink.classList.remove('hidden');
-                videoLink.classList.add('inline-flex');
-            } else {
-                videoLink.classList.add('hidden');
-                videoLink.classList.remove('inline-flex');
+            function renderHero() {
+                const h = appData.heroes[currentTab] || appData.heroes.home;
+                const mainImg = document.getElementById('hero-main-img');
+                const blurImg = document.getElementById('hero-bg-blur');
+                mainImg.src = h.image;
+                blurImg.src = h.image;
+                mainImg.classList.toggle('object-contain', !!appData.heroFitContain);
+                mainImg.classList.toggle('object-cover', !appData.heroFitContain);
+                document.getElementById('hero-fit-label').textContent = appData.heroFitContain ? 'احتواء كامل (بدون قص)' : 'ملء الإطار';
+                document.getElementById('hero-title').textContent = h.title || '';
+                document.getElementById('hero-subtitle').textContent = h.subtitle || '';
+                const tabBtn = document.querySelector(`.tab-btn[data-tab="${currentTab}"]`);
+                document.getElementById('admin-current-tab-label').textContent = tabBtn ? tabBtn.textContent.trim() : currentTab;
             }
 
-            const editBtn = document.getElementById('lb-edit-btn');
-            const setCoverBtn = document.getElementById('lb-set-cover-btn');
-            const deleteBtn = document.getElementById('lb-delete-btn');
-            const isStoryItem = Boolean((current.story || '').trim());
-            const showCover = isAdminAuthenticated && isStoryItem && hasMultiple;
-            if (editBtn) {
-                editBtn.classList.toggle('hidden', !isAdminAuthenticated);
-                editBtn.classList.toggle('inline-flex', isAdminAuthenticated);
-            }
-            setCoverBtn.classList.toggle('hidden', !showCover);
-            setCoverBtn.classList.toggle('inline-flex', showCover);
-            deleteBtn.classList.toggle('hidden', !isAdminAuthenticated);
-            deleteBtn.classList.toggle('inline-flex', isAdminAuthenticated);
-        }
+            window.toggleHeroFitMode = function () {
+                appData.heroFitContain = !appData.heroFitContain;
+                persistData();
+                renderHero();
+            };
 
-        /* ========== Scroll Motion ========== */
-        function updateAboutScrollMotion() {
-            const section = document.getElementById('tab-about');
-            if (!section || section.classList.contains('hidden')) return;
-            const rect = section.getBoundingClientRect();
-            const vh = window.innerHeight || document.documentElement.clientHeight;
-            const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
-            section.querySelectorAll('.about-parallax').forEach(el => {
-                const speed = parseFloat(el.getAttribute('data-speed') || '16');
-                el.style.transform = `translate3d(0, ${((progress - 0.5) * speed).toFixed(2)}px, 0)`;
-            });
-        }
+            window.handleHeroImageUpload = async function (e) {
+                const f = e.target.files?.[0];
+                if (!f) return;
+                const dataUrl = await compressImage(f, 1600, 0.85);
+                appData.heroes[currentTab] = appData.heroes[currentTab] || {};
+                appData.heroes[currentTab].image = dataUrl;
+                await persistData();
+                renderHero();
+                toast('تم تحديث غلاف التبويب');
+            };
 
-        window.addEventListener('scroll', updateAboutScrollMotion, { passive: true });
-        window.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
-                e.preventDefault();
-                promptAdminAccess();
-            } else if (e.key === 'Escape') {
-                closeLightbox();
-                closeAdminStudio();
-                closeStoryEditModal();
+            window.openHeroCaptionEditor = function () {
+                const h = appData.heroes[currentTab] || {};
+                document.getElementById('hero-cap-title').value = h.title || '';
+                document.getElementById('hero-cap-sub').value = h.subtitle || '';
+                document.getElementById('hero-caption-modal').classList.remove('hidden');
+            };
+            window.closeHeroCaptionEditor = () => document.getElementById('hero-caption-modal').classList.add('hidden');
+            window.saveHeroCaption = async function () {
+                appData.heroes[currentTab] = appData.heroes[currentTab] || {};
+                appData.heroes[currentTab].title = document.getElementById('hero-cap-title').value.trim();
+                appData.heroes[currentTab].subtitle = document.getElementById('hero-cap-sub').value.trim();
+                await persistData();
+                renderHero();
                 closeHeroCaptionEditor();
-            }
-        });
+                toast('تم حفظ عنوان الغلاف');
+            };
 
-        window.addEventListener('DOMContentLoaded', async () => {
-            await loadStateFromStorage();
-            document.getElementById('admin-pass-input').addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') verifyAdminPass();
+            function updateAboutParallax() {
+                const sec = document.querySelector('[data-about-motion]');
+                if (!sec || sec.classList.contains('hidden')) return;
+                const rect = sec.getBoundingClientRect();
+                const vh = window.innerHeight || 800;
+                const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+                sec.querySelectorAll('.about-parallax').forEach(el => {
+                    const sp = parseFloat(el.dataset.speed || '16');
+                    el.style.transform = `translate3d(0, ${((p - 0.5) * sp).toFixed(2)}px, 0)`;
+                });
+            }
+
+            window.handleProfileImageUpload = async function (e) {
+                const f = e.target.files?.[0];
+                if (!f) return;
+                appData.profile.avatar = await compressImage(f, 700, 0.85);
+                await persistData();
+                renderProfile();
+                toast('تم تحديث الصورة الشخصية');
+            };
+
+            window.openBioEditModal = function () {
+                document.getElementById('bio-modal-name').value = appData.profile.name || '';
+                document.getElementById('bio-modal-text').value = appData.profile.bio || '';
+                document.getElementById('bio-edit-modal').classList.remove('hidden');
+            };
+
+            window.saveBioModal = async function () {
+                appData.profile.name = document.getElementById('bio-modal-name').value.trim() || 'ياسر وردة';
+                appData.profile.bio = document.getElementById('bio-modal-text').value.trim();
+                await persistData();
+                renderProfile();
+                document.getElementById('bio-edit-modal').classList.add('hidden');
+                toast('تم حفظ السيرة الذاتية');
+            };
+
+            function renderProfile() {
+                const img = document.getElementById('about-profile-img');
+                if (img && appData.profile.avatar) img.src = appData.profile.avatar;
+
+                const nameEl = document.getElementById('about-name-el');
+                if (nameEl) {
+                    nameEl.textContent = appData.profile.name || I18N[appData.lang].about_title;
+                }
+
+                const bioEl = document.getElementById('about-bio-el');
+                if (bioEl) {
+                    bioEl.textContent = appData.profile.bio || I18N[appData.lang].about_bio;
+                }
+            }
+
+            function renderAdminVisibility() {
+                const on = !!appData.isAdmin;
+                const toggleBtn = document.getElementById('admin-toggle-btn');
+                if (toggleBtn) {
+                    toggleBtn.classList.toggle('hidden', !on);
+                    toggleBtn.classList.toggle('flex', on);
+                }
+
+                const heroBar = document.getElementById('admin-hero-bar');
+                if (heroBar) {
+                    heroBar.classList.toggle('hidden', !on);
+                }
+
+                const imgUploadBtn = document.getElementById('about-img-upload-btn');
+                if (imgUploadBtn) {
+                    imgUploadBtn.classList.toggle('hidden', !on);
+                }
+
+                const bioEditBtn = document.getElementById('about-bio-edit-btn');
+                if (bioEditBtn) {
+                    bioEditBtn.classList.toggle('hidden', !on);
+                }
+            }
+
+            function buildCard(item, list) {
+                const card = document.createElement('article');
+                card.className = 'glass-card rounded-2xl overflow-hidden flex flex-col group cursor-pointer hover:border-amber-400/40 transition';
+                card.innerHTML = `
+                    <div class="relative aspect-[16/10] bg-black overflow-hidden">
+                        <img src="${getCover(item)}" alt="${getTitle(item)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        ${item.story ? `<span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] bg-black/75 text-amber-300 border border-amber-400/30">${item.story}</span>` : ''}
+                        ${item.videoUrl ? `<span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] bg-amber-400 text-[#060d1a] font-bold">Vimeo</span>` : ''}
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-sm text-white">${getTitle(item)}</h3>
+                            <p class="text-xs text-gray-400 mt-1 line-clamp-2">${getCaption(item)}</p>
+                        </div>
+                        <div class="text-[11px] text-amber-400/80 flex items-center justify-between pt-2 border-t border-white/5">
+                            <span>${(item.images && item.images.length > 1) ? `${item.images.length} صور` : 'عرض'}</span>
+                            <i class="fa-solid fa-expand text-[10px]"></i>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => openLightbox(list, list.findIndex(x => x.id === item.id)));
+                return card;
+            }
+
+            function renderAll() {
+                renderAdminVisibility();
+                renderProfile();
+                renderHero();
+
+                // Marquee
+                const mq = document.getElementById('home-marquee');
+                const base = appData.items.slice(0, 10);
+                const loop = base.length ? [...base, ...base] : [];
+                mq.innerHTML = '';
+                loop.forEach(item => {
+                    const el = document.createElement('button');
+                    el.type = 'button';
+                    el.className = 'shrink-0 w-44 rounded-xl overflow-hidden border border-white/10 bg-[#060d1a] text-right hover:border-amber-400/50 transition';
+                    el.innerHTML = `<img src="${getCover(item)}" class="w-full h-24 object-cover"><div class="p-2 text-[11px] text-amber-200 truncate">${getTitle(item)}</div>`;
+                    el.addEventListener('click', () => openLightbox(appData.items, appData.items.findIndex(x => x.id === item.id)));
+                    mq.appendChild(el);
+                });
+
+                // Category filters & Studio selects
+                const filters = document.getElementById('category-filters');
+                const catSel = document.getElementById('studio-category');
+                const delSel = document.getElementById('delete-cat-select');
+                filters.innerHTML = '';
+                catSel.innerHTML = '';
+                delSel.innerHTML = '';
+                appData.categories.forEach(c => {
+                    const label = c[appData.lang] || c.ar;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `px-3 py-1.5 rounded-xl text-xs border transition ${currentCategory === c.id ? 'bg-amber-400 text-[#060d1a] font-bold border-amber-400' : 'bg-white/5 text-gray-300 border-white/10 hover:border-amber-400/40'}`;
+                    btn.textContent = label;
+                    btn.onclick = () => { currentCategory = c.id; renderAll(); };
+                    filters.appendChild(btn);
+
+                    if (c.id !== 'all') {
+                        const opt = document.createElement('option');
+                        opt.value = c.id; opt.textContent = label;
+                        catSel.appendChild(opt);
+                        const opt2 = opt.cloneNode(true);
+                        delSel.appendChild(opt2);
+                    }
+                });
+
+                const portItems = appData.items.filter(i => i.tab === 'portfolio' && (currentCategory === 'all' || i.category === currentCategory));
+                const momentItems = appData.items.filter(i => i.tab === 'about');
+                const filmItems = appData.items.filter(i => i.tab === 'films');
+
+                const gGrid = document.getElementById('gallery-grid');
+                const mGrid = document.getElementById('moments-grid');
+                const fGrid = document.getElementById('films-grid');
+                gGrid.innerHTML = ''; portItems.forEach(i => gGrid.appendChild(buildCard(i, portItems)));
+                mGrid.innerHTML = ''; momentItems.forEach(i => mGrid.appendChild(buildCard(i, momentItems)));
+                fGrid.innerHTML = ''; filmItems.forEach(i => fGrid.appendChild(buildCard(i, filmItems)));
+            }
+
+            // Admin Auth & Studio
+            window.promptAdminAccess = function () {
+                if (appData.isAdmin) return openAdminStudio();
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+                document.getElementById('admin-pass-input').focus();
+            };
+
+            window.verifyAdminPass = function () {
+                const v = document.getElementById('admin-pass-input').value.trim();
+                if (v === ADMIN_PASS) {
+                    appData.isAdmin = true;
+                    document.getElementById('admin-login-modal').classList.add('hidden');
+                    document.getElementById('admin-pass-input').value = '';
+                    persistData();
+                    renderAll();
+                    openAdminStudio();
+                    toast('تم تفعيل وضع الإدارة');
+                } else {
+                    toast('الرمز غير صحيح');
+                }
+            };
+
+            window.openAdminStudio = () => document.getElementById('admin-studio-modal').classList.remove('hidden');
+            window.closeAdminStudio = () => document.getElementById('admin-studio-modal').classList.add('hidden');
+
+            window.addNewCategory = async function () {
+                const ar = document.getElementById('cat-ar').value.trim();
+                if (!ar) return toast('أدخل اسم التصنيف بالعربية');
+                const en = document.getElementById('cat-en').value.trim() || ar;
+                const fr = document.getElementById('cat-fr').value.trim() || ar;
+                appData.categories.push({ id: 'cat-' + Date.now(), ar, en, fr });
+                document.getElementById('cat-ar').value = '';
+                document.getElementById('cat-en').value = '';
+                document.getElementById('cat-fr').value = '';
+                await persistData();
+                renderAll();
+                toast('تمت إضافة التصنيف');
+            };
+
+            window.translateCategoryInputs = function () {
+                const ar = document.getElementById('cat-ar').value.trim();
+                if (!ar) return;
+                if (!document.getElementById('cat-en').value) document.getElementById('cat-en').value = ar;
+                if (!document.getElementById('cat-fr').value) document.getElementById('cat-fr').value = ar;
+                toast('تمت تعبئة الحقول');
+            };
+
+            window.deleteSelectedCategory = async function () {
+                const id = document.getElementById('delete-cat-select').value;
+                if (!id || id === 'all') return;
+                appData.categories = appData.categories.filter(c => c.id !== id);
+                await persistData();
+                renderAll();
+                toast('تم حذف التصنيف');
+            };
+
+            window.generateSmartCaption = function () {
+                const ar = document.getElementById('studio-title-ar').value.trim() || 'لقطة أرشيفية';
+                if (!document.getElementById('studio-title-en').value) document.getElementById('studio-title-en').value = ar;
+                if (!document.getElementById('studio-title-fr').value) document.getElementById('studio-title-fr').value = ar;
+                toast('تم تجهيز العناوين');
+            };
+
+            window.saveUploadedItems = async function () {
+                const files = Array.from(document.getElementById('studio-file-input').files || []);
+                const videoUrl = document.getElementById('studio-video-url').value.trim();
+                if (!files.length && !videoUrl) return toast('اختر صورة أو أدخل رابط فيديو');
+
+                const imgs = [];
+                for (const f of files) imgs.push(await compressImage(f));
+                if (!imgs.length) imgs.push('https://placehold.co/1000x700/0b1324/fbbf24?text=Video+Work');
+
+                const arTitle = document.getElementById('studio-title-ar').value.trim() || 'عمل جديد';
+                const item = {
+                    id: 'item-' + Date.now(),
+                    tab: document.getElementById('studio-tab').value,
+                    category: document.getElementById('studio-category').value || 'documentary',
+                    story: document.getElementById('studio-story').value.trim(),
+                    title: {
+                        ar: arTitle,
+                        en: document.getElementById('studio-title-en').value.trim() || arTitle,
+                        fr: document.getElementById('studio-title-fr').value.trim() || arTitle
+                    },
+                    caption: { ar: arTitle },
+                    images: imgs,
+                    coverIndex: 0,
+                    videoUrl
+                };
+                appData.items.unshift(item);
+                document.getElementById('studio-file-input').value = '';
+                document.getElementById('studio-video-url').value = '';
+                await persistData();
+                renderAll();
+                closeAdminStudio();
+                toast('تمت إضافة العمل إلى المعرض');
+            };
+
+            window.exportArchiveJSON = function () {
+                const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'archive-backup.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                toast('تم تصدير archive-backup.json');
+            };
+
+            window.importArchiveJSON = async function (e) {
+                const f = e.target.files?.[0];
+                if (!f) return;
+                try {
+                    const parsed = JSON.parse(await f.text());
+                    if (parsed && Array.isArray(parsed.items)) {
+                        appData = Object.assign(structuredClone(DEFAULT_DATA), parsed);
+                        await persistData();
+                        renderAll();
+                        toast('تم استيراد الأرشيف');
+                    }
+                } catch (_) { toast('ملف JSON غير صالح'); }
+            };
+
+            // Lightbox
+            function openLightbox(list, idx) {
+                lightboxItems = list && list.length ? list : appData.items;
+                if (!lightboxItems.length) return;
+                lightboxIndex = Math.min(Math.max(0, idx), lightboxItems.length - 1);
+                document.getElementById('lightbox-modal').classList.remove('hidden');
+                renderLightbox();
+            }
+
+            window.closeLightbox = () => document.getElementById('lightbox-modal').classList.add('hidden');
+            window.stepLightbox = (d) => {
+                lightboxIndex = (lightboxIndex + d + lightboxItems.length) % lightboxItems.length;
+                renderLightbox();
+            };
+
+            function renderLightbox() {
+                const item = lightboxItems[lightboxIndex];
+                if (!item) return;
+                document.getElementById('lb-title').textContent = getTitle(item);
+                document.getElementById('lb-counter').textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+                document.getElementById('lb-caption').textContent = getCaption(item);
+                document.getElementById('lb-meta').textContent = item.story ? `قصة: ${item.story}` : '';
+                document.getElementById('lb-img').src = getCover(item);
+
+                const showNav = lightboxItems.length > 1;
+                document.getElementById('lb-prev').classList.toggle('hidden', !showNav);
+                document.getElementById('lb-next').classList.toggle('hidden', !showNav);
+
+                const vid = document.getElementById('lb-video-link');
+                if (item.videoUrl) {
+                    vid.href = item.videoUrl;
+                    vid.classList.remove('hidden');
+                    vid.classList.add('inline-flex');
+                } else {
+                    vid.classList.add('hidden');
+                    vid.classList.remove('inline-flex');
+                }
+
+                const adm = !!appData.isAdmin;
+                ['lb-edit-btn', 'lb-cover-btn', 'lb-delete-photo-btn'].forEach(id => {
+                    const el = document.getElementById(id);
+                    el.classList.toggle('hidden', !adm);
+                    el.classList.toggle('inline-flex', adm);
+                });
+
+                const strip = document.getElementById('lb-story-strip');
+                strip.innerHTML = '';
+                (item.images || []).forEach((src, i) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = `shrink-0 w-16 h-12 rounded-lg overflow-hidden border ${i === (item.coverIndex || 0) ? 'border-amber-400' : 'border-white/15'}`;
+                    b.innerHTML = `<img src="${src}" class="w-full h-full object-cover">`;
+                    b.onclick = () => { document.getElementById('lb-img').src = src; };
+                    strip.appendChild(b);
+                });
+            }
+
+            window.editCurrentLightboxItem = function () {
+                const item = lightboxItems[lightboxIndex];
+                if (!item) return;
+                editingItemId = item.id;
+                document.getElementById('edit-title-ar').value = item.title?.ar || '';
+                document.getElementById('edit-title-en').value = item.title?.en || '';
+                document.getElementById('edit-title-fr').value = item.title?.fr || '';
+                document.getElementById('edit-story').value = item.story || '';
+                document.getElementById('edit-video-url').value = item.videoUrl || '';
+                document.getElementById('edit-caption-ar').value = item.caption?.ar || '';
+                document.getElementById('edit-replace-img-input').value = '';
+                document.getElementById('edit-item-modal').classList.remove('hidden');
+            };
+
+            window.closeEditItemModal = () => document.getElementById('edit-item-modal').classList.add('hidden');
+
+            window.saveEditedItem = async function () {
+                const item = appData.items.find(x => x.id === editingItemId);
+                if (!item) return;
+                item.title = {
+                    ar: document.getElementById('edit-title-ar').value.trim() || item.title?.ar || '',
+                    en: document.getElementById('edit-title-en').value.trim() || item.title?.en || '',
+                    fr: document.getElementById('edit-title-fr').value.trim() || item.title?.fr || ''
+                };
+                item.story = document.getElementById('edit-story').value.trim();
+                item.videoUrl = document.getElementById('edit-video-url').value.trim();
+                item.caption = { ar: document.getElementById('edit-caption-ar').value.trim() };
+
+                const file = document.getElementById('edit-replace-img-input').files?.[0];
+                if (file) {
+                    const replaced = await compressImage(file);
+                    const idx = Math.min(Math.max(0, item.coverIndex || 0), (item.images?.length || 1) - 1);
+                    item.images = item.images || [];
+                    item.images[idx] = replaced;
+                }
+                await persistData();
+                closeEditItemModal();
+                renderAll();
+                renderLightbox();
+                toast('تم حفظ التعديلات');
+            };
+
+            window.setCurrentLightboxItemAsStoryCover = async function () {
+                const item = lightboxItems[lightboxIndex];
+                if (!item || !item.images?.length) return;
+                item.coverIndex = ((item.coverIndex || 0) + 1) % item.images.length;
+                await persistData();
+                renderAll();
+                renderLightbox();
+                toast('تم تعيين غلاف القصة');
+            };
+
+            window.deleteCurrentLightboxPhoto = async function () {
+                const item = lightboxItems[lightboxIndex];
+                if (!item) return;
+                appData.items = appData.items.filter(x => x.id !== item.id);
+                await persistData();
+                closeLightbox();
+                renderAll();
+                toast('تم الحذف');
+            };
+
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
+                    e.preventDefault();
+                    promptAdminAccess();
+                }
             });
-            setLanguage(detectBrowserLanguage());
-            renderCategoryControls();
-            syncAdminUI();
-            syncHeroSection();
-            updateAboutScrollMotion();
-            renderMarquees();
-            renderTabSections();
-        });
+
+            window.addEventListener('scroll', updateAboutParallax, { passive: true });
+
+            window.addEventListener('DOMContentLoaded', async () => {
+                const ok = await loadFromDB();
+                if (!ok) await tryLoadBackupJSON();
+                setLanguage(appData.lang || 'ar');
+                switchTab('home');
+            });
+        })();
     </script>
 </body>
 </html>
