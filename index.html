@@ -29,6 +29,9 @@
             width: max-content;
             animation: marqueeScroll 38s linear infinite;
         }
+        .marquee-track.marquee-reverse {
+            animation-direction: reverse;
+        }
         .marquee-track:hover {
             animation-play-state: paused;
         }
@@ -145,6 +148,10 @@
                         <i class="fa-solid fa-camera"></i> تغيير صورة الغلاف
                         <input type="file" accept="image/*" class="hidden" onchange="handleHeroImageUpload(event)">
                     </label>
+                    <input id="hero-url-input" type="url" placeholder="رابط غلاف مباشر (./images/...)" class="w-44 sm:w-52 px-2.5 py-1.5 rounded-lg bg-black/75 border border-white/20 text-[11px] text-white outline-none">
+                    <button onclick="saveHeroUrl()" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-link"></i> تطبيق الرابط
+                    </button>
                     <button onclick="openHeroCaptionEditor()" class="px-3 py-1.5 rounded-lg bg-black/75 hover:bg-white/15 border border-white/20 text-xs text-white transition flex items-center gap-1.5">
                         <i class="fa-solid fa-pen"></i> تعديل العنوان
                     </button>
@@ -194,7 +201,7 @@
                     <button onclick="switchTab('portfolio')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition" data-i18n="view_all">استعراض الأرشيف الكامل</button>
                 </div>
                 <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#0b1324]/60 p-3">
-                    <div id="home-marquee" class="marquee-track gap-4"></div>
+                    <div id="home-marquee" class="space-y-3"></div>
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -310,54 +317,13 @@
                             <input id="site-name-input" type="text" placeholder="الاسم (ياسر وردة)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                             <input id="site-sub-input" type="text" placeholder="الوصف المختصر" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                             <input id="site-quote-input" type="text" placeholder="العبارة الافتتاحية" class="sm:col-span-2 px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                            <input id="site-featured-input" type="text" placeholder="عنوان المشروع المميز" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                            <input id="site-email-input" type="email" placeholder="البريد الإلكتروني" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                            <input id="profile-avatar-url-input" type="text" placeholder="رابط الصورة الشخصية المباشر (مثال: ./images/me.jpg)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                            <select id="profile-pos-select" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                                <option value="center center">موضع الصورة الشخصية: وسط</option>
-                                <option value="center top">موضع الصورة الشخصية: أعلى</option>
-                                <option value="center bottom">موضع الصورة الشخصية: أسفل</option>
-                                <option value="left center">موضع الصورة الشخصية: يسار</option>
-                                <option value="right center">موضع الصورة الشخصية: يمين</option>
-                            </select>
-                            <textarea id="site-bio-input" rows="3" placeholder="السيرة الذاتية..." class="sm:col-span-2 px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
-                            <textarea id="site-bio-en-input" rows="2" placeholder="Biography (English - اختياري)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
-                            <textarea id="site-bio-fr-input" rows="2" placeholder="Biographie (Français - optionnel)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
-                        </div>
-                        <button onclick="saveSiteIdentity()" class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#060d1a] text-xs font-bold transition">حفظ إعدادات الهوية والصورة الشخصية</button>
-                    </div>
-
-                    <!-- Category Manager -->
-                    <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-3">
-                        <div class="text-xs font-bold text-amber-400">إدارة التصنيفات</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <input id="cat-ar" type="text" placeholder="الاسم بالعربية" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                            <input id="cat-en" type="text" placeholder="English Name" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                            <input id="cat-fr" type="text" placeholder="Nom en Français" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="addNewCategory()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs transition">+ إضافة تصنيف</button>
-                            <button onclick="translateCategoryInputs()" class="px-3 py-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 text-xs transition">
-                                <i class="fa-solid fa-language"></i> ترجمة فورية
-                            </button>
-                            <select id="delete-cat-select" class="px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-gray-200 text-xs"></select>
-                            <button onclick="deleteSelectedCategory()" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-600 border border-red-500/30 text-red-200 hover:text-white text-xs transition">حذف</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SECTION: SINGLE PHOTOS / STORIES / VIDEOS FORM -->
-                <div id="studio-sec-work" class="hidden space-y-4">
-                    <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div id="studio-form-heading" class="text-xs font-bold text-amber-400">إضافة صورة مفردة</div>
-                            <span class="text-[11px] text-gray-400">يدعم روابط GitHub المباشرة (Raw)</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div id="single-file-wrap">
-                                <label class="block text-[11px] text-gray-300 mb-1">اختر صورة (أو ملف محلي)</label>
-                                <input id="studio-file-input" type="file" accept="image/*" class="w-full text-xs text-gray-300 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-[#060d1a] file:font-bold file:cursor-pointer">
+                            <div class="sm:col-span-1 space-y-1">
+                                <label for="site-featured-input" class="block text-[10px] text-gray-400">عنوان المشروع المميز (اتركه فارغاً لإخفائه)</label>
+                                <input id="site-featured-input" type="text" placeholder="اتركه فارغاً لإخفاء العنوان فوق الشريط" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                            </div>
+                            <div class="sm:col-span-1 space-y-1">
+                                <label for="site-email-input" class="block text-[10px] text-gray-400">البريد الإلكتروني</label>
+                                <input id="site-email-input" type="email" placeholder="البريد الإلكتروني" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                             </div>
                             <div id="single-url-wrap">
                                 <label class="block text-[11px] text-gray-300 mb-1">رابط الصورة المباشر (موصى به)</label>
@@ -922,17 +888,24 @@
         function renderSiteIdentity() {
             const site = Object.assign({}, DEFAULT_DATA.site, appData.site || {});
             const lang = appData.lang || 'ar';
+            const customFeatured = (appData.site && Object.prototype.hasOwnProperty.call(appData.site, 'featuredTitle'))
+                ? (appData.site.featuredTitle || '').trim()
+                : (DEFAULT_DATA.site.featuredTitle || '');
             const SITE_I18N = {
-                ar: { name: site.name, sub: site.sub, quote: site.quote, featuredTitle: site.featuredTitle, contactDesc: site.contactDesc || I18N.ar.contact_desc },
-                en: { name: 'Yasser Wardah', sub: 'Documentary Filmmaker & Photographer', quote: '“Photography does not merely preserve the past; it guards the truth from distortion.”', featuredTitle: 'Al-Houla — Syria Archive.', contactDesc: I18N.en.contact_desc },
-                fr: { name: 'Yasser Wardah', sub: 'Réalisateur documentaire et photographe', quote: '« La photographie ne préserve pas seulement le passé ; elle protège la vérité de la falsification. »', featuredTitle: 'Al-Houla — Archives de Syrie.', contactDesc: I18N.fr.contact_desc }
+                ar: { name: site.name, sub: site.sub, quote: site.quote, featuredTitle: customFeatured, contactDesc: site.contactDesc || I18N.ar.contact_desc },
+                en: { name: 'Yasser Wardah', sub: 'Documentary Filmmaker & Photographer', quote: '“Photography does not merely preserve the past; it guards the truth from distortion.”', featuredTitle: customFeatured, contactDesc: I18N.en.contact_desc },
+                fr: { name: 'Yasser Wardah', sub: 'Réalisateur documentaire et photographe', quote: '« La photographie ne préserve pas seulement le passé ; elle protège la vérité de la falsification. »', featuredTitle: customFeatured, contactDesc: I18N.fr.contact_desc }
             };
             const tr = SITE_I18N[lang] || SITE_I18N.ar;
             const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             setTxt('brand-name', tr.name);
             setTxt('brand-sub', tr.sub);
             setTxt('home-quote', tr.quote);
-            setTxt('featured-project-title', tr.featuredTitle);
+            const featEl = document.getElementById('featured-project-title');
+            if (featEl) {
+                featEl.textContent = tr.featuredTitle;
+                featEl.classList.toggle('hidden', !tr.featuredTitle);
+            }
             setTxt('contact-desc-el', tr.contactDesc);
             setTxt('contact-email-text', site.contactEmail || 'contact@example.com');
             const mailLink = document.getElementById('contact-email-link');
@@ -982,6 +955,8 @@
             }
             const posSel = document.getElementById('hero-pos-select');
             if (posSel) posSel.value = h.position || 'center center';
+            const heroUrlEl = document.getElementById('hero-url-input');
+            if (heroUrlEl) heroUrlEl.value = (h.image && !h.image.startsWith('data:')) ? h.image : '';
             if (blurImg) blurImg.src = h.image;
             const fitLabel = document.getElementById('hero-fit-label');
             if (fitLabel) fitLabel.textContent = appData.heroFitContain ? 'احتواء كامل (بدون قص)' : 'ملء جذاب (سينمائي)';
@@ -1031,16 +1006,40 @@
         }
 
         function renderMarquee() {
-            const track = document.getElementById('home-marquee');
-            if (!track) return;
-            const items = (appData.items || []).filter(i => i.image);
-            if (!items.length) { track.innerHTML = ''; return; }
-            const loop = [...items, ...items, ...items];
-            track.innerHTML = loop.map(it => `
-                <div onclick="openItemLightbox('${it.id}')" class="shrink-0 w-64 sm:w-72 h-44 rounded-xl overflow-hidden border border-white/10 cursor-pointer hover:border-amber-400/60 transition group">
-                    <img src="${it.image}" alt="${getItemTitle(it)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                </div>
-            `).join('');
+            const container = document.getElementById('home-marquee');
+            if (!container) return;
+            const rawItems = (appData.items || []).filter(i => i.image);
+            const seenStories = new Set();
+            const items = [];
+            for (const it of rawItems) {
+                if (it.type === 'story' && it.storyName) {
+                    if (seenStories.has(it.storyName)) continue;
+                    seenStories.add(it.storyName);
+                }
+                items.push(it);
+            }
+            if (!items.length) { container.innerHTML = ''; return; }
+
+            const CHUNK = 8;
+            const rows = [];
+            for (let i = 0; i < items.length; i += CHUNK) {
+                rows.push(items.slice(i, i + CHUNK));
+            }
+            // إذا كانت الصور قليلة (سطر واحد أو أقل من 4)، نكتفي بسطر واحد، وإلا أسطر متعاكسة ديناميكية
+            container.innerHTML = rows.map((rowItems, idx) => {
+                const loop = [...rowItems, ...rowItems, ...rowItems];
+                const reverseClass = idx % 2 === 1 ? 'marquee-reverse' : '';
+                const duration = Math.max(24, rowItems.length * 6);
+                const cards = loop.map(it => {
+                    const coverSrc = (it.type === 'story' && it.storyCover) ? it.storyCover : it.image;
+                    return `
+                        <div onclick="openItemLightbox('${it.id}')" class="shrink-0 w-60 sm:w-68 h-40 sm:h-44 rounded-xl overflow-hidden border border-white/10 cursor-pointer hover:border-amber-400/60 transition group">
+                            <img src="${coverSrc}" alt="${getItemTitle(it)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                    `;
+                }).join('');
+                return `<div class="overflow-hidden"><div class="marquee-track ${reverseClass} gap-4" style="animation-duration: ${duration}s;">${cards}</div></div>`;
+            }).join('');
         }
 
         function renderCategoryUI() {
@@ -1314,7 +1313,7 @@
                 name: document.getElementById('site-name-input').value.trim() || DEFAULT_DATA.site.name,
                 sub: document.getElementById('site-sub-input').value.trim() || DEFAULT_DATA.site.sub,
                 quote: document.getElementById('site-quote-input').value.trim() || DEFAULT_DATA.site.quote,
-                featuredTitle: document.getElementById('site-featured-input').value.trim() || DEFAULT_DATA.site.featuredTitle,
+                featuredTitle: document.getElementById('site-featured-input').value.trim(),
                 contactEmail: document.getElementById('site-email-input').value.trim() || DEFAULT_DATA.site.contactEmail,
                 contactDesc: appData.site?.contactDesc || ''
             };
@@ -1551,7 +1550,17 @@
             appData.heroes[currentTab].image = url;
             persistData();
             renderHero();
-            showToast('تم تحديث صورة الغلاف');
+            showToast('تم تحديث صورة الغلاف (محلياً) — استخدم خانة الرابط لحفظها سحابياً للجميع');
+        }
+
+        function saveHeroUrl() {
+            const url = (document.getElementById('hero-url-input')?.value || '').trim();
+            if (!url) return showToast('أدخل رابط صورة الغلاف أولاً');
+            if (!appData.heroes[currentTab]) appData.heroes[currentTab] = { title: '', subtitle: '', image: '' };
+            appData.heroes[currentTab].image = url;
+            persistData();
+            renderHero();
+            showToast('تم حفظ رابط الغلاف سحابياً للجميع');
         }
 
         function toggleHeroFitMode() {
