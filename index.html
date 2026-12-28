@@ -1239,21 +1239,22 @@
         function openAdminStudio() {
             const site = appData.site || DEFAULT_DATA.site;
             const profile = appData.profile || DEFAULT_DATA.profile;
-            document.getElementById('site-name-input').value = site.name || '';
-            document.getElementById('site-sub-input').value = site.sub || '';
-            document.getElementById('site-quote-input').value = site.quote || '';
-            document.getElementById('site-featured-input').value = site.featuredTitle || '';
-            document.getElementById('site-email-input').value = site.contactEmail || '';
-            document.getElementById('site-bio-input').value = profile.bio || '';
-            if (document.getElementById('site-bio-en-input')) document.getElementById('site-bio-en-input').value = profile.bioEn || '';
-            if (document.getElementById('site-bio-fr-input')) document.getElementById('site-bio-fr-input').value = profile.bioFr || '';
-            if (document.getElementById('profile-avatar-url-input')) document.getElementById('profile-avatar-url-input').value = (profile.avatar && !profile.avatar.startsWith('data:')) ? profile.avatar : '';
-            if (document.getElementById('profile-pos-select')) document.getElementById('profile-pos-select').value = profile.position || 'center center';
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+            setVal('site-name-input', site.name || '');
+            setVal('site-sub-input', site.sub || '');
+            setVal('site-quote-input', site.quote || '');
+            setVal('site-featured-input', site.featuredTitle || '');
+            setVal('site-email-input', site.contactEmail || '');
+            setVal('site-bio-input', profile.bio || '');
+            setVal('site-bio-en-input', profile.bioEn || '');
+            setVal('site-bio-fr-input', profile.bioFr || '');
+            setVal('profile-avatar-url-input', (profile.avatar && !profile.avatar.startsWith('data:')) ? profile.avatar : '');
+            setVal('profile-pos-select', profile.position || 'center center');
             switchStudioSection(studioSection || 'identity');
-            document.getElementById('admin-studio-modal').classList.remove('hidden');
+            document.getElementById('admin-studio-modal')?.classList.remove('hidden');
         }
         function closeAdminStudio() {
-            document.getElementById('admin-studio-modal').classList.add('hidden');
+            document.getElementById('admin-studio-modal')?.classList.add('hidden');
         }
 
         function switchStudioSection(sec) {
@@ -1266,43 +1267,49 @@
                     ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-[#060d1a] transition'
                     : 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition';
             });
-            document.getElementById('studio-sec-identity').classList.toggle('hidden', sec !== 'identity');
-            document.getElementById('studio-sec-work').classList.toggle('hidden', sec === 'identity');
+            const toggleHidden = (id, hide) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', hide);
+            };
+            const secIdentity = document.getElementById('studio-sec-identity');
+            const secWork = document.getElementById('studio-sec-work');
+            if (secIdentity && secWork) {
+                secIdentity.classList.toggle('hidden', sec !== 'identity');
+                secWork.classList.toggle('hidden', sec === 'identity');
+            }
             if (sec !== 'identity') {
                 const heading = document.getElementById('studio-form-heading');
                 const tabSel = document.getElementById('studio-tab');
                 if (sec === 'single') {
                     uploadMode = 'single';
                     if (heading) heading.textContent = 'إضافة صورة مفردة';
-                    document.getElementById('single-file-wrap').classList.remove('hidden');
-                    document.getElementById('single-url-wrap').classList.remove('hidden');
-                    document.getElementById('story-urls-wrap').classList.add('hidden');
-                    document.getElementById('story-name-wrap').classList.add('hidden');
-                    document.getElementById('video-url-wrap').classList.add('hidden');
+                    toggleHidden('single-file-wrap', false);
+                    toggleHidden('single-url-wrap', false);
+                    toggleHidden('story-urls-wrap', true);
+                    toggleHidden('story-cover-wrap', true);
+                    toggleHidden('story-name-wrap', true);
+                    toggleHidden('video-url-wrap', true);
                     if (tabSel) tabSel.value = 'portfolio';
                 } else if (sec === 'story') {
                     uploadMode = 'story';
                     if (heading) heading.textContent = 'إضافة قصة فوتوغرافية (روابط متعددة)';
-                    document.getElementById('single-file-wrap').classList.add('hidden');
-                    document.getElementById('single-url-wrap').classList.add('hidden');
-                    document.getElementById('story-urls-wrap').classList.remove('hidden');
-                    if (document.getElementById('story-cover-wrap')) document.getElementById('story-cover-wrap').classList.remove('hidden');
-                    document.getElementById('story-name-wrap').classList.remove('hidden');
-                    document.getElementById('video-url-wrap').classList.add('hidden');
+                    toggleHidden('single-file-wrap', true);
+                    toggleHidden('single-url-wrap', true);
+                    toggleHidden('story-urls-wrap', false);
+                    toggleHidden('story-cover-wrap', false);
+                    toggleHidden('story-name-wrap', false);
+                    toggleHidden('video-url-wrap', true);
                     if (tabSel) tabSel.value = 'portfolio';
                 } else if (sec === 'video') {
                     uploadMode = 'single';
                     if (heading) heading.textContent = 'إضافة فيديو (Vimeo)';
-                    document.getElementById('single-file-wrap').classList.remove('hidden');
-                    document.getElementById('single-url-wrap').classList.remove('hidden');
-                    document.getElementById('story-urls-wrap').classList.add('hidden');
-                    if (document.getElementById('story-cover-wrap')) document.getElementById('story-cover-wrap').classList.add('hidden');
-                    document.getElementById('story-name-wrap').classList.add('hidden');
-                    document.getElementById('video-url-wrap').classList.remove('hidden');
+                    toggleHidden('single-file-wrap', false);
+                    toggleHidden('single-url-wrap', false);
+                    toggleHidden('story-urls-wrap', true);
+                    toggleHidden('story-cover-wrap', true);
+                    toggleHidden('story-name-wrap', true);
+                    toggleHidden('video-url-wrap', false);
                     if (tabSel) tabSel.value = 'films';
-                }
-                if (sec === 'single') {
-                    if (document.getElementById('story-cover-wrap')) document.getElementById('story-cover-wrap').classList.add('hidden');
                 }
                 renderStudioItemsList();
             }
