@@ -714,11 +714,13 @@
                     const ref = doc(window._fbDb, 'artifacts', window._fbAppId, 'public', 'data', 'archive', 'main');
                     await setDoc(ref, {
                         payload: JSON.stringify(appData),
-                        updatedAt: Date.now()
+                        updatedAt: Date.now(),
+                        author: window._fbAuth?.currentUser?.email || ''
                     });
                     savedCloud = true;
                 } catch (e) {
                     console.warn('Cloud save failed:', e);
+                    showToast('تعذر الحفظ السحابي: ' + (e?.code || e?.message || 'تحقق من قواعد Firestore'));
                 }
             }
 
