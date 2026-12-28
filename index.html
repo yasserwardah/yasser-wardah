@@ -716,17 +716,17 @@
                     const ref = doc(window._fbDb, 'artifacts', safeAppId, 'public', 'data', 'archive', 'main');
 
                     // Firestore rejects documents larger than ~1MB with invalid-argument (common with Base64 images)
-                    const isHeavy = (v) => typeof v === 'string' && v.startsWith('data:image/') && v.length > 180000;
+                    const isBase64Image = (v) => typeof v === 'string' && v.startsWith('data:image/');
                     const cloudData = structuredClone(appData);
                     let skippedHeavyCount = 0;
 
-                    if (cloudData.profile && isHeavy(cloudData.profile.avatar)) {
+                    if (cloudData.profile && isBase64Image(cloudData.profile.avatar)) {
                         cloudData.profile.avatar = DEFAULT_DATA.profile.avatar;
                         skippedHeavyCount++;
                     }
                     if (cloudData.heroes) {
                         for (const k of Object.keys(cloudData.heroes)) {
-                            if (cloudData.heroes[k] && isHeavy(cloudData.heroes[k].image)) {
+                            if (cloudData.heroes[k] && isBase64Image(cloudData.heroes[k].image)) {
                                 cloudData.heroes[k].image = DEFAULT_DATA.heroes[k]?.image || DEFAULT_DATA.heroes.home.image;
                                 skippedHeavyCount++;
                             }
@@ -734,7 +734,7 @@
                     }
                     if (Array.isArray(cloudData.items)) {
                         cloudData.items = cloudData.items.map(it => {
-                            if (it && isHeavy(it.image)) {
+                            if (it && isBase64Image(it.image)) {
                                 skippedHeavyCount++;
                                 return Object.assign({}, it, { image: 'https://placehold.co/900x600/0f172a/fbbf24?text=Use+GitHub+URL' });
                             }
@@ -744,7 +744,7 @@
 
                     const payloadStr = JSON.stringify(cloudData);
                     if (payloadStr.length > 900000) {
-                        throw new Error('حجم الأرشيف يتجاوز حد Firestore — استخدم روابط ./images/ بدلاً من رفع الصور مباشرة');
+                        throw new Error('حجم الأرشيف النصي يتجاوز حد Firestore — يرجى حذف العناصر المكررة');
                     }
 
                     await setDoc(ref, {
@@ -754,7 +754,7 @@
                     });
                     savedCloud = true;
                     if (skippedHeavyCount > 0) {
-                        showToast(`تم الحفظ سحابياً للبيانات؛ ${skippedHeavyCount} صورة ثقيلة بقيت محلياً (استخدم ./images/ لمشاركتها)`);
+                        showToast(`تم الحفظ سحابياً؛ ${skippedHeavyCount} صورة مرفوعة محلياً لم تُرسل للسحابة (استخدم روابط ./images/ لتظهر للجميع)`);
                     }
                 } catch (e) {
                     console.warn('Cloud save failed:', e);
