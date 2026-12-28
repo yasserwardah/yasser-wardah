@@ -708,14 +708,15 @@
             let savedCloud = false;
             let savedLocal = false;
 
-            if (isAdmin && window._fbDb && window._fbHelpers) {
+            const currentUser = window._fbAuth?.currentUser || null;
+            if ((isAdmin || currentUser) && window._fbDb && window._fbHelpers) {
                 try {
                     const { doc, setDoc } = window._fbHelpers;
                     const ref = doc(window._fbDb, 'artifacts', window._fbAppId, 'public', 'data', 'archive', 'main');
                     await setDoc(ref, {
                         payload: JSON.stringify(appData),
                         updatedAt: Date.now(),
-                        author: window._fbAuth?.currentUser?.email || ''
+                        author: currentUser?.email || ''
                     });
                     savedCloud = true;
                 } catch (e) {
@@ -1510,6 +1511,9 @@
                 window._fbHelpers.onAuthStateChanged(window._fbAuth, (user) => {
                     isAdmin = !!user;
                     renderAdminVisibility();
+                    if (user && document.getElementById('storage-status')) {
+                        persistData();
+                    }
                 });
             }
         });
