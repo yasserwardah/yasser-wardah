@@ -64,7 +64,6 @@
     <!-- Header -->
     <header class="sticky top-0 z-40 glass-card border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <!-- Brand & Small Logo -->
             <button type="button" onclick="switchTab('home')" class="flex items-center gap-3 text-right focus:outline-none">
                 <div id="header-logo-box" class="w-9 h-9 rounded-lg bg-amber-400/15 border border-amber-400/40 flex items-center justify-center overflow-hidden shrink-0">
                     <span id="header-logo-text" class="text-amber-400 font-extrabold text-xs tracking-wider">YW</span>
@@ -76,7 +75,6 @@
                 </div>
             </button>
 
-            <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
                 <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition"></button>
                 <button type="button" data-tab="films" onclick="switchTab('films')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition"></button>
@@ -85,7 +83,6 @@
                 <button type="button" data-tab="contact" onclick="switchTab('contact')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition"></button>
             </nav>
 
-            <!-- Language Switcher & Admin Button -->
             <div class="flex items-center gap-2">
                 <div class="flex items-center bg-black/40 rounded-lg p-0.5 border border-white/10">
                     <button type="button" onclick="setLanguage('ar')" data-lang="ar" class="lang-btn px-2 py-1 rounded text-[10px] font-bold transition">AR</button>
@@ -100,7 +97,6 @@
                 </button>
             </div>
         </div>
-        <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 pt-1 border-t border-white/10 bg-[#060d1a]/95">
             <div class="flex flex-col gap-1">
                 <button type="button" data-tab="home" onclick="switchTab('home');toggleMobileMenu()" class="nav-btn text-right px-3 py-2 rounded-lg text-xs font-bold transition"></button>
@@ -117,7 +113,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2 text-amber-300 font-bold">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-                <span>وضع الإدارة نشط</span>
+                <span>وضع الإدارة نشط (Firebase)</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
                 <input id="hero-url-input" type="text" placeholder="رابط صورة غلاف هذا التبويب" class="w-44 sm:w-64 px-2.5 py-1 rounded-lg bg-black/50 border border-white/15 text-white text-[11px]">
@@ -141,7 +137,6 @@
 
     <!-- Main Content -->
     <main class="flex-1">
-        <!-- HOME TAB -->
         <section id="tab-home" class="tab-section">
             <div id="hero-wrap-home" class="relative min-h-[380px] sm:min-h-[460px] flex items-end overflow-hidden border-b border-white/10">
                 <img id="hero-bg-home" src="" alt="Hero" class="absolute inset-0 w-full h-full object-cover opacity-50 hidden">
@@ -157,7 +152,6 @@
                 </div>
             </div>
 
-            <!-- Bio & Portrait Section -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                     <div class="md:col-span-5">
@@ -175,7 +169,6 @@
                 </div>
             </div>
 
-            <!-- Featured Project & Multi-Row Counter-Scrolling Marquee -->
             <div class="py-10 sm:py-14 border-t border-white/10 bg-black/20">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-6 flex flex-wrap items-end justify-between gap-4">
                     <div id="featured-header-wrap">
@@ -188,7 +181,6 @@
             </div>
         </section>
 
-        <!-- FILMS TAB -->
         <section id="tab-films" class="tab-section hidden">
             <div id="hero-wrap-films" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-films" src="" alt="Films" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
@@ -202,7 +194,6 @@
             </div>
         </section>
 
-        <!-- ABOUT / MOMENTS TAB -->
         <section id="tab-about" class="tab-section hidden">
             <div id="hero-wrap-about" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-about" src="" alt="Moments" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
@@ -217,7 +208,6 @@
             </div>
         </section>
 
-        <!-- PORTFOLIO TAB -->
         <section id="tab-portfolio" class="tab-section hidden">
             <div id="hero-wrap-portfolio" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-portfolio" src="" alt="Portfolio" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
@@ -233,7 +223,6 @@
             </div>
         </section>
 
-        <!-- CONTACT TAB -->
         <section id="tab-contact" class="tab-section hidden">
             <div id="hero-wrap-contact" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-contact" src="" alt="Contact" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
@@ -262,7 +251,7 @@
         </div>
     </footer>
 
-    <!-- Lightbox / Story Viewer Modal -->
+    <!-- Lightbox Modal -->
     <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center p-4">
         <button type="button" onclick="closeLightbox()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl font-bold flex items-center justify-center">&times;</button>
         <div class="max-w-5xl w-full flex flex-col items-center gap-4">
@@ -279,42 +268,26 @@
         </div>
     </div>
 
-   <!-- Admin Login Modal -->
-
-<div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-
-    <div class="glass-card rounded-2xl w-full max-w-sm p-6 space-y-4">
-
-        <div class="flex items-center justify-between">
-
-            <h3 class="text-base font-extrabold text-amber-400">دخول الإدارة (Firebase)</h3>
-
-            <button type="button" onclick="closeAdminLogin()" class="text-gray-400 hover:text-white text-xl">&times;</button>
-
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-2xl w-full max-w-sm p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-amber-400">دخول الإدارة (Firebase)</h3>
+                <button type="button" onclick="closeAdminLogin()" class="text-gray-400 hover:text-white text-xl">&times;</button>
+            </div>
+            <input id="admin-email-input" type="email" placeholder="البريد الإلكتروني الإداري" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-sm" onkeydown="if(event.key==='Enter') submitAdminLogin()">
+            <div class="relative flex items-center">
+                <input id="admin-pass-input" type="password" placeholder="كلمة مرور حساب Firebase" class="w-full px-3 py-2.5 pl-14 rounded-xl bg-black/50 border border-white/15 text-white text-sm" onkeydown="if(event.key==='Enter') submitAdminLogin()">
+                <button type="button" onclick="toggleAdminPassVisibility()" class="absolute left-2.5 text-[11px] font-bold text-amber-300 hover:text-amber-200">إظهار</button>
+            </div>
+            <p id="admin-login-err" class="text-xs text-red-400 hidden">بيانات الدخول غير صحيحة أو الحساب غير مصرّح له.</p>
+            <button id="admin-login-btn" type="button" onclick="submitAdminLogin()" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#060d1a] font-extrabold text-sm hover:bg-amber-300 transition">دخول</button>
         </div>
-
-        <input id="admin-email-input" type="email" placeholder="البريد الإلكتروني الإداري" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-sm" onkeydown="if(event.key==='Enter') submitAdminLogin()">
-
-        <div class="relative flex items-center">
-
-            <input id="admin-pass-input" type="password" placeholder="كلمة مرور حساب Firebase" class="w-full px-3 py-2.5 pl-14 rounded-xl bg-black/50 border border-white/15 text-white text-sm" onkeydown="if(event.key==='Enter') submitAdminLogin()">
-
-            <button type="button" onclick="toggleAdminPassVisibility()" class="absolute left-2.5 text-[11px] font-bold text-amber-300 hover:text-amber-200">إظهار</button>
-
-        </div>
-
-        <p id="admin-login-err" class="text-xs text-red-400 hidden">بيانات الدخول غير صحيحة أو الحساب غير مصرّح له.</p>
-
-        <button id="admin-login-btn" type="button" onclick="submitAdminLogin()" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#060d1a] font-extrabold text-sm hover:bg-amber-300 transition">دخول</button>
-
     </div>
-
-</div>
 
     <!-- Admin Studio Modal -->
     <div id="admin-studio-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
         <div class="glass-card rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden border border-white/15">
-            <!-- Studio Header -->
             <div class="px-4 sm:px-6 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-black/30">
                 <h3 class="text-base sm:text-lg font-extrabold text-amber-400">استوديو إدارة الأرشيف</h3>
                 <div class="flex flex-wrap items-center gap-2">
@@ -328,7 +301,6 @@
                 </div>
             </div>
 
-            <!-- Studio Navigation -->
             <div class="px-4 sm:px-6 py-3 border-b border-white/10 flex flex-wrap gap-2 bg-black/20">
                 <button type="button" onclick="switchStudioSection('identity')" data-sec="identity" class="studio-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">الهوية والصورة الشخصية</button>
                 <button type="button" onclick="switchStudioSection('single')" data-sec="single" class="studio-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">إدارة الصور المفردة</button>
@@ -336,9 +308,7 @@
                 <button type="button" onclick="switchStudioSection('film')" data-sec="film" class="studio-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">إدارة الفيديوهات (Vimeo)</button>
             </div>
 
-            <!-- Studio Body -->
             <div class="p-4 sm:p-6 overflow-y-auto scrollbar-thin flex-1 space-y-6">
-                <!-- SECTION 1: IDENTITY ONLY -->
                 <div id="studio-sec-identity" class="space-y-4">
                     <h4 class="text-sm font-extrabold text-amber-300">إعدادات الهوية والشعار والصورة الشخصية</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -432,7 +402,6 @@
                     </div>
                 </div>
 
-                <!-- SECTION 2: ADD/EDIT WORK (Single / Story / Film) -->
                 <div id="studio-sec-work" class="hidden space-y-5">
                     <h4 id="studio-work-heading" class="text-sm font-extrabold text-amber-300">إضافة عمل جديد</h4>
                     <input type="hidden" id="work-edit-id" value="">
@@ -466,10 +435,10 @@
                     </div>
 
                     <div id="story-group-wrap" class="hidden space-y-1">
-                        <label class="block text-[10px] text-amber-300 font-bold">اسم القصة / الألبوم (ضع نفس الاسم لكل صور القصة لتُجمع معاً)</label>
+                        <label class="block text-[10px] text-amber-300 font-bold">اسم القصة / الألبوم</label>
                         <input id="work-story-group" type="text" placeholder="مثال: قصة الحولة" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                        <label class="block text-[10px] text-amber-300 font-bold pt-2">روابط صور القصة (يمكنك وضع عدة روابط — رابط واحد في كل سطر)</label>
-                        <textarea id="work-story-urls" rows="4" placeholder="https://.../1.jpg&#10;https://.../2.jpg&#10;https://.../3.jpg" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
+                        <label class="block text-[10px] text-amber-300 font-bold pt-2">روابط صور القصة (رابط واحد في كل سطر)</label>
+                        <textarea id="work-story-urls" rows="4" placeholder="https://.../1.jpg&#10;https://.../2.jpg" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
                     </div>
 
                     <div class="flex items-center justify-between gap-2">
@@ -496,7 +465,6 @@
                         <button type="button" onclick="saveWorkItem()" class="px-5 py-2 rounded-xl bg-amber-400 text-[#060d1a] font-extrabold text-xs hover:bg-amber-300 transition">حفظ وإضافة إلى المعرض</button>
                     </div>
 
-                    <!-- Existing Items List -->
                     <div class="pt-4 border-t border-white/10 space-y-2">
                         <h5 class="text-xs font-extrabold text-amber-300">العناصر الموجودة في هذا القسم</h5>
                         <div id="studio-items-list" class="space-y-2 max-h-72 overflow-y-auto scrollbar-thin pr-1"></div>
@@ -511,7 +479,6 @@
 
     <script>
         const STORAGE_KEY = 'yasser_wardah_archive_v3';
-        const ADMIN_PASS = 'yasser2026';
 
         function toggleAdminPassVisibility() {
             const inp = document.getElementById('admin-pass-input');
@@ -680,16 +647,8 @@
             const t = UI_TEXT[currentLang];
             const s = appData.site;
 
-            const displayName = currentLang === 'ar'
-                ? (s.name || 'ياسر وردة')
-                : currentLang === 'en'
-                    ? (s.nameEn || 'Yasser Wardah')
-                    : (s.nameFr || 'Yasser Wardah');
-            const displayRole = currentLang === 'ar'
-                ? (s.role || 'مصور ومخرج وثائقي')
-                : currentLang === 'en'
-                    ? (s.roleEn || 'Documentary Photographer & Filmmaker')
-                    : (s.roleFr || 'Photographe & Réalisateur Documentaire');
+            const displayName = currentLang === 'ar' ? (s.name || 'ياسر وردة') : currentLang === 'en' ? (s.nameEn || 'Yasser Wardah') : (s.nameFr || 'Yasser Wardah');
+            const displayRole = currentLang === 'ar' ? (s.role || 'مصور ومخرج وثائقي') : currentLang === 'en' ? (s.roleEn || 'Documentary Photographer & Filmmaker') : (s.roleFr || 'Photographe & Réalisateur Documentaire');
 
             document.getElementById('header-brand-name').textContent = displayName;
             document.getElementById('header-brand-role').textContent = displayRole;
@@ -753,9 +712,7 @@
             ['home', 'films', 'about', 'portfolio', 'contact'].forEach(tab => {
                 const bg = document.getElementById('hero-bg-' + tab);
                 const wrap = document.getElementById('hero-wrap-' + tab);
-                if (wrap) {
-                    wrap.style.minHeight = s.heroHeight?.[tab] || '';
-                }
+                if (wrap) wrap.style.minHeight = s.heroHeight?.[tab] || '';
                 if (!bg) return;
                 if (s.heroes[tab] && s.heroes[tab].trim()) {
                     bg.src = s.heroes[tab].trim();
@@ -784,9 +741,7 @@
         }
 
         function itemBelongsToTab(item, tab) {
-            if (Array.isArray(item.tabs) && item.tabs.length) {
-                return item.tabs.includes(tab);
-            }
+            if (Array.isArray(item.tabs) && item.tabs.length) return item.tabs.includes(tab);
             return (item.tab || 'portfolio') === tab;
         }
 
@@ -797,12 +752,9 @@
                 cancelAnimationFrame(window._marqueeRaf);
                 window._marqueeRaf = null;
             }
-
             const homeItems = appData.items.filter(i => {
                 if (normalizeItemKind(i) === 'film') return false;
-                if (Array.isArray(i.tabs) && i.tabs.length) {
-                    return i.tabs.includes('home');
-                }
+                if (Array.isArray(i.tabs) && i.tabs.length) return i.tabs.includes('home');
                 return true;
             });
             const unique = getDeduplicatedItems(homeItems);
@@ -810,18 +762,14 @@
                 container.innerHTML = '';
                 return;
             }
-
             const rows = [];
             const chunkSize = 8;
-            for (let i = 0; i < unique.length; i += chunkSize) {
-                rows.push(unique.slice(i, i + chunkSize));
-            }
+            for (let i = 0; i < unique.length; i += chunkSize) rows.push(unique.slice(i, i + chunkSize));
             if (rows.length === 1 && unique.length >= 2) {
                 const half = Math.ceil(unique.length / 2);
                 rows.length = 0;
                 rows.push(unique.slice(0, half), unique.slice(half));
             }
-
             container.innerHTML = rows.map((rowItems, idx) => {
                 const dir = idx % 2 === 0 ? 1 : -1;
                 const tripled = [...rowItems, ...rowItems, ...rowItems];
@@ -848,30 +796,18 @@
 
             rowEls.forEach((row, idx) => {
                 let isDown = false, startX = 0, scrollStart = 0, resumeTimer = null;
-                const pause = () => {
-                    row.dataset.paused = '1';
-                    if (resumeTimer) clearTimeout(resumeTimer);
-                };
+                const pause = () => { row.dataset.paused = '1'; if (resumeTimer) clearTimeout(resumeTimer); };
                 const resume = (delay = 0) => {
                     if (resumeTimer) clearTimeout(resumeTimer);
-                    resumeTimer = setTimeout(() => {
-                        positions[idx] = row.scrollLeft;
-                        row.dataset.paused = '0';
-                    }, delay);
+                    resumeTimer = setTimeout(() => { positions[idx] = row.scrollLeft; row.dataset.paused = '0'; }, delay);
                 };
                 row.addEventListener('mouseenter', pause);
                 row.addEventListener('mouseleave', () => { isDown = false; resume(0); });
-                row.addEventListener('mousedown', e => {
-                    isDown = true;
-                    pause();
-                    startX = e.pageX - row.offsetLeft;
-                    scrollStart = row.scrollLeft;
-                });
+                row.addEventListener('mousedown', e => { isDown = true; pause(); startX = e.pageX - row.offsetLeft; scrollStart = row.scrollLeft; });
                 row.addEventListener('mousemove', e => {
                     if (!isDown) return;
                     e.preventDefault();
-                    const x = e.pageX - row.offsetLeft;
-                    row.scrollLeft = scrollStart - (x - startX) * 1.3;
+                    row.scrollLeft = scrollStart - (e.pageX - row.offsetLeft - startX) * 1.3;
                     positions[idx] = row.scrollLeft;
                 });
                 row.addEventListener('mouseup', () => { isDown = false; resume(300); });
@@ -923,12 +859,9 @@
 
         function renderGrids() {
             const t = UI_TEXT[currentLang];
-
             const filmsGrid = document.getElementById('films-grid');
             const allFilms = appData.items.filter(i => normalizeItemKind(i) === 'film' && itemBelongsToTab(i, 'films'));
-            filmsGrid.innerHTML = allFilms.length
-                ? allFilms.map(renderVideoCard).join('')
-                : `<p class="text-xs text-gray-400 col-span-full text-center py-8">${t.emptyFilms}</p>`;
+            filmsGrid.innerHTML = allFilms.length ? allFilms.map(renderVideoCard).join('') : `<p class="text-xs text-gray-400 col-span-full text-center py-8">${t.emptyFilms}</p>`;
 
             const aboutVideosGrid = document.getElementById('about-videos-grid');
             const aboutVideos = appData.items.filter(i => normalizeItemKind(i) === 'film' && itemBelongsToTab(i, 'about'));
@@ -1030,40 +963,8 @@
             }
         });
 
-        function promptAdminAccess() {
-            if (isAdmin) { openAdminStudio(); return; }
-            document.getElementById('admin-login-err').classList.add('hidden');
-            document.getElementById('admin-pass-input').value = '';
-            document.getElementById('admin-login-modal').classList.remove('hidden');
-        }
-
         function closeAdminLogin() {
             document.getElementById('admin-login-modal').classList.add('hidden');
-        }
-
-        function submitAdminLogin() {
-            const val = document.getElementById('admin-pass-input').value.trim();
-            if (val === ADMIN_PASS) {
-                isAdmin = true;
-                closeAdminLogin();
-                document.getElementById('admin-hero-bar').classList.remove('hidden');
-                document.getElementById('header-studio-btn').classList.remove('hidden');
-                document.getElementById('hero-url-input').value = appData.site.heroes[currentTab] || '';
-                document.getElementById('hero-pos-input').value = appData.site.heroPos?.[currentTab] || 'center';
-                document.getElementById('hero-height-input').value = appData.site.heroHeight?.[currentTab] || '';
-                openAdminStudio();
-                showToast('تم تسجيل الدخول بنجاح');
-            } else {
-                document.getElementById('admin-login-err').classList.remove('hidden');
-            }
-        }
-
-        function logoutAdmin() {
-            isAdmin = false;
-            document.getElementById('admin-hero-bar').classList.add('hidden');
-            document.getElementById('header-studio-btn').classList.add('hidden');
-            closeAdminStudio();
-            showToast('تم تسجيل الخروج');
         }
 
         function saveHeroUrl() {
@@ -1109,10 +1010,8 @@
             currentStudioSection = sec;
             document.querySelectorAll('.studio-nav-btn').forEach(btn => {
                 const active = btn.dataset.sec === sec;
-                btn.className = 'studio-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ' +
-                    (active ? 'bg-amber-400 text-[#060d1a]' : 'bg-white/5 text-gray-300 hover:bg-white/15');
+                btn.className = 'studio-nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ' + (active ? 'bg-amber-400 text-[#060d1a]' : 'bg-white/5 text-gray-300 hover:bg-white/15');
             });
-
             const idSec = document.getElementById('studio-sec-identity');
             const workSec = document.getElementById('studio-sec-work');
             if (sec === 'identity') {
@@ -1123,8 +1022,7 @@
                 workSec.classList.remove('hidden');
                 document.getElementById('story-group-wrap').classList.toggle('hidden', sec !== 'story');
                 document.getElementById('work-url-label').textContent = sec === 'film' ? 'رابط فيديو Vimeo' : 'رابط الصورة المباشر';
-                document.getElementById('studio-work-heading').textContent =
-                    sec === 'single' ? 'إدارة الصور المفردة' : sec === 'story' ? 'إدارة قصص الفوتوغراف' : 'إدارة الفيديوهات (Vimeo)';
+                document.getElementById('studio-work-heading').textContent = sec === 'single' ? 'إدارة الصور المفردة' : sec === 'story' ? 'إدارة قصص الفوتوغراف' : 'إدارة الفيديوهات (Vimeo)';
                 resetWorkForm();
                 if (sec === 'film') {
                     const filmBox = document.querySelector('input[name="studio-tab-check"][value="films"]');
@@ -1174,10 +1072,7 @@
         async function autoTranslateWorkFields() {
             const titleAr = document.getElementById('work-title-ar').value.trim();
             const capAr = document.getElementById('work-cap-ar').value.trim();
-            if (!titleAr && !capAr) {
-                showToast('اكتب العنوان أو الكابشن بالعربية أولاً');
-                return;
-            }
+            if (!titleAr && !capAr) { showToast('اكتب العنوان أو الكابشن بالعربية أولاً'); return; }
             const btn = document.getElementById('auto-translate-btn');
             if (btn) { btn.disabled = true; btn.textContent = 'جاري الترجمة...'; }
             try {
@@ -1233,16 +1128,8 @@
                     tabs,
                     url: u,
                     storyGroup: group,
-                    title: {
-                        ar: document.getElementById('work-title-ar').value.trim(),
-                        en: document.getElementById('work-title-en').value.trim(),
-                        fr: document.getElementById('work-title-fr').value.trim()
-                    },
-                    caption: {
-                        ar: document.getElementById('work-cap-ar').value.trim(),
-                        en: document.getElementById('work-cap-en').value.trim(),
-                        fr: document.getElementById('work-cap-fr').value.trim()
-                    }
+                    title: { ar: document.getElementById('work-title-ar').value.trim(), en: document.getElementById('work-title-en').value.trim(), fr: document.getElementById('work-title-fr').value.trim() },
+                    caption: { ar: document.getElementById('work-cap-ar').value.trim(), en: document.getElementById('work-cap-en').value.trim(), fr: document.getElementById('work-cap-fr').value.trim() }
                 }));
                 appData.items.unshift(...newItems);
                 persistData();
@@ -1264,16 +1151,8 @@
                 tabs,
                 url,
                 storyGroup: currentStudioSection === 'story' ? document.getElementById('work-story-group').value.trim() : '',
-                title: {
-                    ar: document.getElementById('work-title-ar').value.trim(),
-                    en: document.getElementById('work-title-en').value.trim(),
-                    fr: document.getElementById('work-title-fr').value.trim()
-                },
-                caption: {
-                    ar: document.getElementById('work-cap-ar').value.trim(),
-                    en: document.getElementById('work-cap-en').value.trim(),
-                    fr: document.getElementById('work-cap-fr').value.trim()
-                }
+                title: { ar: document.getElementById('work-title-ar').value.trim(), en: document.getElementById('work-title-en').value.trim(), fr: document.getElementById('work-title-fr').value.trim() },
+                caption: { ar: document.getElementById('work-cap-ar').value.trim(), en: document.getElementById('work-cap-en').value.trim(), fr: document.getElementById('work-cap-fr').value.trim() }
             };
             if (editId) {
                 const idx = appData.items.findIndex(x => x.id === editId);
@@ -1293,9 +1172,7 @@
             if (!item) return;
             document.getElementById('work-edit-id').value = item.id;
             const tabs = Array.isArray(item.tabs) && item.tabs.length ? item.tabs : [item.tab || 'portfolio'];
-            document.querySelectorAll('input[name="studio-tab-check"]').forEach(cb => {
-                cb.checked = tabs.includes(cb.value);
-            });
+            document.querySelectorAll('input[name="studio-tab-check"]').forEach(cb => { cb.checked = tabs.includes(cb.value); });
             document.getElementById('work-url-input').value = getItemUrl(item);
             document.getElementById('work-story-group').value = item.storyGroup || '';
             document.getElementById('work-title-ar').value = item.title?.ar || '';
@@ -1352,13 +1229,7 @@
 
         function normalizeImportedArchive(parsed) {
             if (!parsed || typeof parsed !== 'object') return null;
-            const rawItems = Array.isArray(parsed.items)
-                ? parsed.items
-                : Array.isArray(parsed.archive)
-                    ? parsed.archive
-                    : Array.isArray(parsed.data?.items)
-                        ? parsed.data.items
-                        : null;
+            const rawItems = Array.isArray(parsed.items) ? parsed.items : Array.isArray(parsed.archive) ? parsed.archive : Array.isArray(parsed.data?.items) ? parsed.data.items : null;
             if (!rawItems || !rawItems.length) return null;
             const site = parsed.site || parsed.data?.site || {};
             return { site, items: rawItems };
@@ -1372,10 +1243,7 @@
                 try {
                     const parsed = JSON.parse(String(reader.result));
                     const normalized = normalizeImportedArchive(parsed);
-                    if (!normalized) {
-                        showToast('الملف فارغ أو غير متوافق — تم الإبقاء على الأرشيف الحالي');
-                        return;
-                    }
+                    if (!normalized) { showToast('الملف فارغ أو غير متوافق'); return; }
                     appData = {
                         site: Object.assign({}, DEFAULT_DATA.site, normalized.site || {}, {
                             bio: Object.assign({}, DEFAULT_DATA.site.bio, normalized.site?.bio || {}),
@@ -1406,6 +1274,146 @@
 
         setLanguage('ar');
         switchTab('home');
+    </script>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
+        import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBW2TArOYciBxkNXj-6yjPDXE5Uw2ceLY8",
+            authDomain: "yasser-archive.firebaseapp.com",
+            projectId: "yasser-archive",
+            storageBucket: "yasser-archive.firebasestorage.app",
+            messagingSenderId: "626892669702",
+            appId: "1:626892669702:web:ada1e82c46765357919487",
+            measurementId: "G-1XTQTDKKS4"
+        };
+
+        const fbApp = initializeApp(firebaseConfig);
+        const fbAuth = getAuth(fbApp);
+        const fbDb = getFirestore(fbApp);
+        const ARCHIVE_DOC_REF = doc(fbDb, 'archive', 'main');
+
+        function mergeArchiveData(parsed) {
+            return {
+                site: Object.assign({}, DEFAULT_DATA.site, parsed?.site || {}, {
+                    bio: Object.assign({}, DEFAULT_DATA.site.bio, parsed?.site?.bio || {}),
+                    heroes: Object.assign({}, DEFAULT_DATA.site.heroes, parsed?.site?.heroes || {}),
+                    heroPos: Object.assign({}, DEFAULT_DATA.site.heroPos, parsed?.site?.heroPos || {}),
+                    heroHeight: Object.assign({}, DEFAULT_DATA.site.heroHeight, parsed?.site?.heroHeight || {})
+                }),
+                items: Array.isArray(parsed?.items) ? parsed.items : DEFAULT_DATA.items
+            };
+        }
+
+        const originalPersistData = window.persistData;
+        window.persistData = async function() {
+            if (typeof originalPersistData === 'function') originalPersistData();
+            if (!fbAuth.currentUser) return;
+            try {
+                await setDoc(ARCHIVE_DOC_REF, {
+                    site: appData.site,
+                    items: appData.items,
+                    updatedAt: new Date().toISOString(),
+                    updatedBy: fbAuth.currentUser.email || ''
+                }, { merge: true });
+            } catch (e) {
+                console.error('Firestore save error:', e);
+                showToast('تم الحفظ محلياً — تعذّرت المزامنة مع Firestore');
+            }
+        };
+
+        async function loadCloudArchive() {
+            try {
+                const snap = await getDoc(ARCHIVE_DOC_REF);
+                if (snap.exists()) {
+                    const cloudData = snap.data();
+                    if ((Array.isArray(cloudData?.items) && cloudData.items.length > 0) || cloudData?.site) {
+                        appData = mergeArchiveData(cloudData);
+                        if (typeof originalPersistData === 'function') originalPersistData();
+                        renderAll();
+                    }
+                } else if (fbAuth.currentUser && Array.isArray(appData.items) && appData.items.length > 0) {
+                    await setDoc(ARCHIVE_DOC_REF, {
+                        site: appData.site,
+                        items: appData.items,
+                        updatedAt: new Date().toISOString(),
+                        updatedBy: fbAuth.currentUser.email || ''
+                    });
+                }
+            } catch (e) {
+                console.warn('Firestore read fallback to localStorage:', e);
+            }
+        }
+
+        window.promptAdminAccess = function() {
+            if (isAdmin && fbAuth.currentUser) {
+                openAdminStudio();
+                return;
+            }
+            const errEl = document.getElementById('admin-login-err');
+            const passEl = document.getElementById('admin-pass-input');
+            if (errEl) errEl.classList.add('hidden');
+            if (passEl) passEl.value = '';
+            document.getElementById('admin-login-modal')?.classList.remove('hidden');
+        };
+
+        window.submitAdminLogin = async function() {
+            const emailEl = document.getElementById('admin-email-input');
+            const passEl = document.getElementById('admin-pass-input');
+            const errEl = document.getElementById('admin-login-err');
+            const btnEl = document.getElementById('admin-login-btn');
+            const email = (emailEl?.value || '').trim();
+            const password = passEl?.value || '';
+            if (!email || !password) {
+                if (errEl) { errEl.textContent = 'أدخل البريد الإلكتروني وكلمة المرور.'; errEl.classList.remove('hidden'); }
+                return;
+            }
+            if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'جاري التحقق...'; }
+            if (errEl) errEl.classList.add('hidden');
+            try {
+                await signInWithEmailAndPassword(fbAuth, email, password);
+                closeAdminLogin();
+                openAdminStudio();
+                showToast('تم تسجيل الدخول عبر Firebase');
+            } catch (e) {
+                console.error('Firebase Auth login error:', e);
+                if (errEl) {
+                    errEl.textContent = `فشل الدخول (${e?.code || 'auth-error'}): تأكد من البريد وكلمة المرور في Firebase Auth.`;
+                    errEl.classList.remove('hidden');
+                }
+            } finally {
+                if (btnEl) { btnEl.disabled = false; btnEl.textContent = 'دخول'; }
+            }
+        };
+
+        window.logoutAdmin = async function() {
+            try { await signOut(fbAuth); } catch (e) {}
+            isAdmin = false;
+            document.getElementById('admin-hero-bar')?.classList.add('hidden');
+            document.getElementById('header-studio-btn')?.classList.add('hidden');
+            closeAdminStudio();
+            showToast('تم تسجيل الخروج');
+        };
+
+        onAuthStateChanged(fbAuth, async (user) => {
+            if (user) {
+                isAdmin = true;
+                document.getElementById('admin-hero-bar')?.classList.remove('hidden');
+                document.getElementById('header-studio-btn')?.classList.remove('hidden');
+                const emailEl = document.getElementById('admin-email-input');
+                if (emailEl && !emailEl.value) emailEl.value = user.email || '';
+                await loadCloudArchive();
+            } else {
+                isAdmin = false;
+                document.getElementById('admin-hero-bar')?.classList.add('hidden');
+                document.getElementById('header-studio-btn')?.classList.add('hidden');
+            }
+        });
+
+        loadCloudArchive();
     </script>
 </body>
 </html>
