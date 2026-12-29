@@ -452,6 +452,8 @@
                     <div id="story-group-wrap" class="hidden space-y-1">
                         <label class="block text-[10px] text-amber-300 font-bold">اسم القصة / الألبوم (ضع نفس الاسم لكل صور القصة لتُجمع معاً)</label>
                         <input id="work-story-group" type="text" placeholder="مثال: قصة الحولة" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                        <label class="block text-[10px] text-amber-300 font-bold pt-2">روابط صور القصة (يمكنك وضع عدة روابط — رابط واحد في كل سطر)</label>
+                        <textarea id="work-story-urls" rows="4" placeholder="https://.../1.jpg&#10;https://.../2.jpg&#10;https://.../3.jpg" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
                     </div>
 
                     <div class="flex items-center justify-between gap-2">
@@ -1185,6 +1187,8 @@
             document.getElementById('work-edit-id').value = '';
             document.getElementById('work-url-input').value = '';
             document.getElementById('work-story-group').value = '';
+            const storyUrlsEl = document.getElementById('work-story-urls');
+            if (storyUrlsEl) storyUrlsEl.value = '';
             document.getElementById('work-title-ar').value = '';
             document.getElementById('work-title-en').value = '';
             document.getElementById('work-title-fr').value = '';
@@ -1196,11 +1200,47 @@
 
         function saveWorkItem() {
             const url = document.getElementById('work-url-input').value.trim();
+            const storyUrlsRaw = currentStudioSection === 'story' ? (document.getElementById('work-story-urls')?.value || '') : '';
+            const extraUrls = storyUrlsRaw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            const editId = document.getElementById('work-edit-id').value;
+
+            if (!editId && currentStudioSection === 'story' && extraUrls.length) {
+                const selectedTabs = Array.from(document.querySelectorAll('input[name="studio-tab-check"]:checked')).map(cb => cb.value);
+                const tabs = selectedTabs.length ? selectedTabs : ['portfolio'];
+                const group = document.getElementById('work-story-group').value.trim();
+                const allUrls = url ? [url, ...extraUrls] : extraUrls;
+                const baseTime = Date.now();
+                const newItems = allUrls.map((u, idx) => ({
+                    id: 'item-' + (baseTime + idx),
+                    kind: 'story',
+                    tab: tabs[0],
+                    tabs,
+                    url: u,
+                    storyGroup: group,
+                    title: {
+                        ar: document.getElementById('work-title-ar').value.trim(),
+                        en: document.getElementById('work-title-en').value.trim(),
+                        fr: document.getElementById('work-title-fr').value.trim()
+                    },
+                    caption: {
+                        ar: document.getElementById('work-cap-ar').value.trim(),
+                        en: document.getElementById('work-cap-en').value.trim(),
+                        fr: document.getElementById('work-cap-fr').value.trim()
+                    }
+                }));
+                appData.items.unshift(...newItems);
+                persistData();
+                resetWorkForm();
+                renderStudioItemsList();
+                renderAll();
+                showToast(`تمت إضافة ${newItems.length} صور إلى القصة`);
+                return;
+            }
+
             if (!url) { showToast('يرجى إدخال الرابط أولاً'); return; }
             const selectedTabs = Array.from(document.querySelectorAll('input[name="studio-tab-check"]:checked')).map(cb => cb.value);
             const fallbackTab = currentStudioSection === 'film' ? 'films' : 'portfolio';
             const tabs = selectedTabs.length ? selectedTabs : [fallbackTab];
-            const editId = document.getElementById('work-edit-id').value;
             const item = {
                 id: editId || 'item-' + Date.now(),
                 kind: currentStudioSection,
