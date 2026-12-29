@@ -279,21 +279,37 @@
         </div>
     </div>
 
-    <!-- Admin Login Modal -->
-    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="glass-card rounded-2xl w-full max-w-sm p-6 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-extrabold text-amber-400">دخول الإدارة</h3>
-                <button type="button" onclick="closeAdminLogin()" class="text-gray-400 hover:text-white text-xl">&times;</button>
-            </div>
-            <div class="relative flex items-center">
-                <input id="admin-pass-input" type="password" placeholder="كلمة المرور (yasser2026)" class="w-full px-3 py-2.5 pl-14 rounded-xl bg-black/50 border border-white/15 text-white text-sm" onkeydown="if(event.key==='Enter') submitAdminLogin()">
-                <button type="button" onclick="toggleAdminPassVisibility()" class="absolute left-2.5 text-[11px] font-bold text-amber-300 hover:text-amber-200">إظهار</button>
-            </div>
-            <p id="admin-login-err" class="text-xs text-red-400 hidden">كلمة المرور غير صحيحة (الافتراضية: yasser2026)</p>
-            <button type="button" onclick="submitAdminLogin()" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#060d1a] font-extrabold text-sm hover:bg-amber-300 transition">دخول</button>
+   <!-- Admin Login Modal -->
+
+<div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+
+    <div class="glass-card rounded-2xl w-full max-w-sm p-6 space-y-4">
+
+        <div class="flex items-center justify-between">
+
+            <h3 class="text-base font-extrabold text-amber-400">دخول الإدارة (Firebase)</h3>
+
+            <button type="button" onclick="closeAdminLogin()" class="text-gray-400 hover:text-white text-xl">&times;</button>
+
         </div>
+
+        <input id="admin-email-input" type="email" placeholder="البريد الإلكتروني الإداري" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-sm" onkeydown="if(event.key==='Enter') submitAdminLogin()">
+
+        <div class="relative flex items-center">
+
+            <input id="admin-pass-input" type="password" placeholder="كلمة مرور حساب Firebase" class="w-full px-3 py-2.5 pl-14 rounded-xl bg-black/50 border border-white/15 text-white text-sm" onkeydown="if(event.key==='Enter') submitAdminLogin()">
+
+            <button type="button" onclick="toggleAdminPassVisibility()" class="absolute left-2.5 text-[11px] font-bold text-amber-300 hover:text-amber-200">إظهار</button>
+
+        </div>
+
+        <p id="admin-login-err" class="text-xs text-red-400 hidden">بيانات الدخول غير صحيحة أو الحساب غير مصرّح له.</p>
+
+        <button id="admin-login-btn" type="button" onclick="submitAdminLogin()" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#060d1a] font-extrabold text-sm hover:bg-amber-300 transition">دخول</button>
+
     </div>
+
+</div>
 
     <!-- Admin Studio Modal -->
     <div id="admin-studio-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
