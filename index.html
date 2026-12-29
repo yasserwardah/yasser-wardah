@@ -34,17 +34,17 @@
         }
         .marquee-track:hover {
             animation-play-state: paused;
+        .marquee-row {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            cursor: grab;
         }
-        @keyframes marqueeScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+        .marquee-row:active {
+            cursor: grabbing;
         }
-        html[dir="rtl"] .marquee-track {
-            animation-name: marqueeScrollRTL;
-        }
-        @keyframes marqueeScrollRTL {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(50%); }
+        .marquee-track {
+            display: flex;
+            width: max-content;
         }
         .glass-card {
             background: rgba(11, 19, 36, 0.78);
@@ -76,8 +76,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <!-- Brand -->
             <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-right shrink-0 group">
-                <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400 font-bold text-sm group-hover:bg-amber-400 group-hover:text-[#060d1a] transition">
-                    YW
+                <div id="brand-logo-box" class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-400 font-bold text-sm group-hover:bg-amber-400 group-hover:text-[#060d1a] transition overflow-hidden shrink-0">
+                    <img id="brand-logo-img" src="" alt="YW" class="hidden w-full h-full object-cover">
+                    <span id="brand-logo-text">YW</span>
                 </div>
                 <div class="leading-tight">
                     <div id="brand-name" class="font-bold text-sm sm:text-base text-white tracking-wide">ياسر وردة</div>
@@ -261,10 +262,10 @@
     <!-- Footer -->
     <footer class="border-t border-white/10 bg-[#040914] py-6 px-4 sm:px-6 text-xs text-gray-400">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div>© Yasser Wardah Archive</div>
-            <div class="flex items-center gap-3">
+            <div ondblclick="promptAdminAccess()" class="select-none cursor-default">© Yasser Wardah Archive</div>
+            <div id="footer-admin-meta" class="hidden items-center gap-3">
                 <span id="storage-status" class="text-amber-400/90">محفوظ محلياً فقط</span>
-                <button onclick="promptAdminAccess()" class="text-gray-500 hover:text-amber-300 transition">دخول الإدارة</button>
+                <button onclick="openAdminStudio()" class="text-gray-400 hover:text-amber-300 transition">الاستوديو</button>
             </div>
         </div>
     </footer>
@@ -312,19 +313,53 @@
                 <!-- SECTION: IDENTITY & PROFILE -->
                 <div id="studio-sec-identity" class="space-y-4">
                     <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-3">
-                        <div class="text-xs font-bold text-amber-400">إعدادات الهوية والسيرة الذاتية</div>
+                        <div class="text-xs font-bold text-amber-400">إعدادات الهوية والصورة الشخصية والشعار</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <input id="site-name-input" type="text" placeholder="الاسم (ياسر وردة)" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                             <input id="site-sub-input" type="text" placeholder="الوصف المختصر" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                             <input id="site-quote-input" type="text" placeholder="العبارة الافتتاحية" class="sm:col-span-2 px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                             <div class="sm:col-span-1 space-y-1">
-                                <label for="site-featured-input" class="block text-[10px] text-gray-400">عنوان المشروع المميز (اتركه فارغاً لإخفائه)</label>
-                                <input id="site-featured-input" type="text" placeholder="اتركه فارغاً لإخفاء العنوان فوق الشريط" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                                <label for="site-featured-input" class="block text-[10px] text-gray-400">عنوان المشروع المميز (عدّله أو اتركه فارغاً لإخفائه)</label>
+                                <input id="site-featured-input" type="text" placeholder="مثال: الحكاية السورية 2011-2019 (أو فارغ للإخفاء)" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                             </div>
                             <div class="sm:col-span-1 space-y-1">
                                 <label for="site-email-input" class="block text-[10px] text-gray-400">البريد الإلكتروني</label>
                                 <input id="site-email-input" type="email" placeholder="البريد الإلكتروني" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                             </div>
+                            <div class="sm:col-span-2 space-y-1">
+                                <label for="site-logo-url-input" class="block text-[10px] text-amber-300">رابط صورة الشعار الصغيرة (مكان YW بجانب اسمك — رابط واحد فقط)</label>
+                                <input id="site-logo-url-input" type="url" placeholder="https://raw.githubusercontent.com/... أو ./images/logo.png" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-amber-400/30 text-white text-xs">
+                            </div>
+                            <div class="sm:col-span-1 space-y-1">
+                                <label for="profile-avatar-url-input" class="block text-[10px] text-emerald-300">رابط الصورة الشخصية</label>
+                                <input id="profile-avatar-url-input" type="url" placeholder="https://raw.githubusercontent.com/... أو ./images/me.jpg" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-emerald-400/30 text-white text-xs">
+                            </div>
+                            <div class="sm:col-span-1 space-y-1">
+                                <label for="profile-pos-select" class="block text-[10px] text-gray-400">موضع الصورة الشخصية داخل الإطار</label>
+                                <select id="profile-pos-select" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                                    <option value="center center">وسط</option>
+                                    <option value="center top">أعلى</option>
+                                    <option value="center bottom">أسفل</option>
+                                    <option value="left center">يسار</option>
+                                    <option value="right center">يمين</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2 space-y-1">
+                                <label for="site-bio-input" class="block text-[10px] text-gray-400">السيرة الذاتية (العربية)</label>
+                                <textarea id="site-bio-input" rows="3" placeholder="اكتب سيرتك الذاتية بالعربية..." class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
+                            </div>
+                        </div>
+                        <button onclick="saveSiteIdentity()" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#060d1a] text-xs font-bold transition">
+                            حفظ الهوية والصورة الشخصية والشعار
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SECTION: WORK (SINGLE / STORY / VIDEO) -->
+                <div id="studio-sec-work" class="hidden space-y-4">
+                    <div class="p-4 rounded-xl bg-black/30 border border-white/10 space-y-3">
+                        <div id="studio-form-heading" class="text-xs font-bold text-amber-400">إضافة صورة مفردة</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div id="single-url-wrap">
                                 <label class="block text-[11px] text-gray-300 mb-1">رابط الصورة المباشر (موصى به)</label>
                                 <input id="studio-image-url" type="url" placeholder="https://raw.githubusercontent.com/... أو ./images/1.jpg" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
@@ -901,6 +936,22 @@
             setTxt('brand-name', tr.name);
             setTxt('brand-sub', tr.sub);
             setTxt('home-quote', tr.quote);
+
+            // Brand small logo (replaces YW when a URL is provided)
+            const logoUrl = (site.logoUrl || '').trim();
+            const logoImg = document.getElementById('brand-logo-img');
+            const logoTxt = document.getElementById('brand-logo-text');
+            if (logoImg && logoTxt) {
+                if (logoUrl) {
+                    logoImg.src = logoUrl;
+                    logoImg.classList.remove('hidden');
+                    logoTxt.classList.add('hidden');
+                } else {
+                    logoImg.classList.add('hidden');
+                    logoTxt.classList.remove('hidden');
+                }
+            }
+
             const featEl = document.getElementById('featured-project-title');
             if (featEl) {
                 featEl.textContent = tr.featuredTitle;
@@ -1025,21 +1076,61 @@
             for (let i = 0; i < items.length; i += CHUNK) {
                 rows.push(items.slice(i, i + CHUNK));
             }
-            // إذا كانت الصور قليلة (سطر واحد أو أقل من 4)، نكتفي بسطر واحد، وإلا أسطر متعاكسة ديناميكية
             container.innerHTML = rows.map((rowItems, idx) => {
                 const loop = [...rowItems, ...rowItems, ...rowItems];
-                const reverseClass = idx % 2 === 1 ? 'marquee-reverse' : '';
-                const duration = Math.max(24, rowItems.length * 6);
+                const dir = idx % 2 === 1 ? -1 : 1;
                 const cards = loop.map(it => {
                     const coverSrc = (it.type === 'story' && it.storyCover) ? it.storyCover : it.image;
                     return `
-                        <div onclick="openItemLightbox('${it.id}')" class="shrink-0 w-60 sm:w-68 h-40 sm:h-44 rounded-xl overflow-hidden border border-white/10 cursor-pointer hover:border-amber-400/60 transition group">
-                            <img src="${coverSrc}" alt="${getItemTitle(it)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div onclick="if(!window._marqueeMoved) openItemLightbox('${it.id}')" class="shrink-0 w-48 h-32 sm:w-64 sm:h-44 rounded-xl overflow-hidden border border-white/10 cursor-pointer hover:border-amber-400/60 transition group select-none">
+                            <img src="${coverSrc}" alt="${getItemTitle(it)}" draggable="false" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         </div>
                     `;
                 }).join('');
-                return `<div class="overflow-hidden"><div class="marquee-track ${reverseClass} gap-4" style="animation-duration: ${duration}s;">${cards}</div></div>`;
+                return `<div class="marquee-row no-scrollbar" data-dir="${dir}"><div class="marquee-track gap-3 sm:gap-4">${cards}</div></div>`;
             }).join('');
+
+            // Enable mouse drag & touch swipe with gentle auto-scroll
+            if (window._marqueeTimer) clearInterval(window._marqueeTimer);
+            const rowEls = Array.from(container.querySelectorAll('.marquee-row'));
+            rowEls.forEach(row => {
+                let isDown = false, startX = 0, scrollStart = 0;
+                row.dataset.paused = '0';
+                const startDrag = (pageX) => {
+                    isDown = true;
+                    window._marqueeMoved = false;
+                    row.dataset.paused = '1';
+                    startX = pageX;
+                    scrollStart = row.scrollLeft;
+                };
+                const moveDrag = (pageX) => {
+                    if (!isDown) return;
+                    const dx = pageX - startX;
+                    if (Math.abs(dx) > 6) window._marqueeMoved = true;
+                    row.scrollLeft = scrollStart - dx;
+                };
+                const endDrag = () => {
+                    isDown = false;
+                    setTimeout(() => { row.dataset.paused = '0'; window._marqueeMoved = false; }, 1200);
+                };
+                row.addEventListener('mousedown', e => startDrag(e.pageX));
+                row.addEventListener('mousemove', e => moveDrag(e.pageX));
+                row.addEventListener('mouseup', endDrag);
+                row.addEventListener('mouseleave', endDrag);
+                row.addEventListener('touchstart', e => { row.dataset.paused = '1'; window._marqueeMoved = false; }, { passive: true });
+                row.addEventListener('touchend', () => setTimeout(() => { row.dataset.paused = '0'; }, 1500), { passive: true });
+            });
+            window._marqueeTimer = setInterval(() => {
+                rowEls.forEach(row => {
+                    if (row.dataset.paused === '1') return;
+                    const dir = Number(row.dataset.dir || 1);
+                    const maxScroll = row.scrollWidth / 3;
+                    row.scrollLeft += dir * 0.7;
+                    if (maxScroll > 0 && Math.abs(row.scrollLeft) > maxScroll * 2) {
+                        row.scrollLeft = 0;
+                    }
+                });
+            }, 20);
         }
 
         function renderCategoryUI() {
@@ -1155,6 +1246,7 @@
             };
             toggle('admin-toggle-btn', isAdmin, 'inline-flex');
             toggle('admin-hero-bar', isAdmin, 'flex');
+            toggle('footer-admin-meta', isAdmin, 'flex');
             toggle('portrait-upload-label', isAdmin, 'block');
             toggle('lb-edit-btn', isAdmin, 'inline-flex');
             toggle('lb-delete-btn', isAdmin, 'inline-flex');
@@ -1245,6 +1337,7 @@
             setVal('site-quote-input', site.quote || '');
             setVal('site-featured-input', site.featuredTitle || '');
             setVal('site-email-input', site.contactEmail || '');
+            setVal('site-logo-url-input', site.logoUrl || '');
             setVal('site-bio-input', profile.bio || '');
             setVal('site-bio-en-input', profile.bioEn || '');
             setVal('site-bio-fr-input', profile.bioFr || '');
@@ -1322,6 +1415,7 @@
                 quote: document.getElementById('site-quote-input').value.trim() || DEFAULT_DATA.site.quote,
                 featuredTitle: document.getElementById('site-featured-input').value.trim(),
                 contactEmail: document.getElementById('site-email-input').value.trim() || DEFAULT_DATA.site.contactEmail,
+                logoUrl: (document.getElementById('site-logo-url-input')?.value || '').trim(),
                 contactDesc: appData.site?.contactDesc || ''
             };
             const avatarUrl = (document.getElementById('profile-avatar-url-input')?.value || '').trim();
