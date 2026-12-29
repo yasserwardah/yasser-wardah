@@ -85,7 +85,7 @@
                 <button type="button" data-tab="contact" onclick="switchTab('contact')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-bold transition"></button>
             </nav>
 
-            <!-- Language Switcher & Admin Button (Admin button only visible when logged in) -->
+            <!-- Language Switcher & Admin Button -->
             <div class="flex items-center gap-2">
                 <div class="flex items-center bg-black/40 rounded-lg p-0.5 border border-white/10">
                     <button type="button" onclick="setLanguage('ar')" data-lang="ar" class="lang-btn px-2 py-1 rounded text-[10px] font-bold transition">AR</button>
@@ -112,7 +112,7 @@
         </div>
     </header>
 
-    <!-- Admin Hero Bar (Only visible when logged in as Admin) -->
+    <!-- Admin Hero Bar -->
     <div id="admin-hero-bar" class="hidden bg-amber-400/10 border-b border-amber-400/25">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2 text-amber-300 font-bold">
@@ -120,8 +120,20 @@
                 <span>وضع الإدارة نشط</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-                <input id="hero-url-input" type="text" placeholder="رابط صورة غلاف هذا التبويب (https://... أو ./images/...)" class="w-56 sm:w-80 px-2.5 py-1 rounded-lg bg-black/50 border border-white/15 text-white text-[11px]">
-                <button type="button" onclick="saveHeroUrl()" class="px-3 py-1 rounded-lg bg-amber-400 text-[#060d1a] font-extrabold text-[11px] hover:bg-amber-300 transition">تطبيق الرابط</button>
+                <input id="hero-url-input" type="text" placeholder="رابط صورة غلاف هذا التبويب" class="w-44 sm:w-64 px-2.5 py-1 rounded-lg bg-black/50 border border-white/15 text-white text-[11px]">
+                <select id="hero-pos-input" class="px-2 py-1 rounded-lg bg-black/50 border border-white/15 text-white text-[11px]" title="موضع الصورة">
+                    <option value="center">موضع: وسط</option>
+                    <option value="top">موضع: أعلى</option>
+                    <option value="bottom">موضع: أسفل</option>
+                </select>
+                <select id="hero-height-input" class="px-2 py-1 rounded-lg bg-black/50 border border-white/15 text-white text-[11px]" title="ارتفاع الغلاف">
+                    <option value="">ارتفاع: افتراضي</option>
+                    <option value="220px">صغير (220px)</option>
+                    <option value="320px">متوسط (320px)</option>
+                    <option value="440px">كبير (440px)</option>
+                    <option value="560px">سينمائي (560px)</option>
+                </select>
+                <button type="button" onclick="saveHeroUrl()" class="px-3 py-1 rounded-lg bg-amber-400 text-[#060d1a] font-extrabold text-[11px] hover:bg-amber-300 transition">تطبيق</button>
                 <button type="button" onclick="openAdminStudio()" class="px-3 py-1 rounded-lg bg-white/10 text-white font-bold text-[11px] hover:bg-white/20 transition">فتح الاستوديو</button>
             </div>
         </div>
@@ -131,8 +143,7 @@
     <main class="flex-1">
         <!-- HOME TAB -->
         <section id="tab-home" class="tab-section">
-            <!-- Hero -->
-            <div class="relative min-h-[380px] sm:min-h-[460px] flex items-end overflow-hidden border-b border-white/10">
+            <div id="hero-wrap-home" class="relative min-h-[380px] sm:min-h-[460px] flex items-end overflow-hidden border-b border-white/10">
                 <img id="hero-bg-home" src="" alt="Hero" class="absolute inset-0 w-full h-full object-cover opacity-50 hidden">
                 <div class="hero-overlay absolute inset-0"></div>
                 <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-12 sm:py-16">
@@ -179,7 +190,7 @@
 
         <!-- FILMS TAB -->
         <section id="tab-films" class="tab-section hidden">
-            <div class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
+            <div id="hero-wrap-films" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-films" src="" alt="Films" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
                 <div class="hero-overlay absolute inset-0"></div>
                 <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10">
@@ -193,7 +204,7 @@
 
         <!-- ABOUT / MOMENTS TAB -->
         <section id="tab-about" class="tab-section hidden">
-            <div class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
+            <div id="hero-wrap-about" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-about" src="" alt="Moments" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
                 <div class="hero-overlay absolute inset-0"></div>
                 <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10">
@@ -208,7 +219,7 @@
 
         <!-- PORTFOLIO TAB -->
         <section id="tab-portfolio" class="tab-section hidden">
-            <div class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
+            <div id="hero-wrap-portfolio" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-portfolio" src="" alt="Portfolio" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
                 <div class="hero-overlay absolute inset-0"></div>
                 <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10">
@@ -224,7 +235,7 @@
 
         <!-- CONTACT TAB -->
         <section id="tab-contact" class="tab-section hidden">
-            <div class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
+            <div id="hero-wrap-contact" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-contact" src="" alt="Contact" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
                 <div class="hero-overlay absolute inset-0"></div>
                 <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10">
@@ -314,14 +325,33 @@
                 <!-- SECTION 1: IDENTITY ONLY -->
                 <div id="studio-sec-identity" class="space-y-4">
                     <h4 class="text-sm font-extrabold text-amber-300">إعدادات الهوية والشعار والصورة الشخصية</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="space-y-1">
-                            <label class="block text-[10px] text-gray-400">الاسم</label>
+                            <label class="block text-[10px] text-gray-400">الاسم (العربية)</label>
                             <input id="site-name-input" type="text" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                         </div>
                         <div class="space-y-1">
-                            <label class="block text-[10px] text-gray-400">الصفة / الدور</label>
+                            <label class="block text-[10px] text-gray-400">Name (English)</label>
+                            <input id="site-name-en-input" type="text" placeholder="Yasser Wardah" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-[10px] text-gray-400">Nom (Français)</label>
+                            <input id="site-name-fr-input" type="text" placeholder="Yasser Wardah" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="space-y-1">
+                            <label class="block text-[10px] text-gray-400">الصفة / الدور (العربية)</label>
                             <input id="site-role-input" type="text" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-[10px] text-gray-400">Role (English)</label>
+                            <input id="site-role-en-input" type="text" placeholder="Documentary Photographer & Filmmaker" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-[10px] text-gray-400">Rôle (Français)</label>
+                            <input id="site-role-fr-input" type="text" placeholder="Photographe & Réalisateur Documentaire" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                         </div>
                     </div>
 
@@ -424,6 +454,13 @@
                         <input id="work-story-group" type="text" placeholder="مثال: قصة الحولة" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                     </div>
 
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-gray-300">العنوان والكابشن باللغات الثلاث</span>
+                        <button type="button" id="auto-translate-btn" onclick="autoTranslateWorkFields()" class="px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-[#060d1a] text-[11px] font-bold transition">
+                            ترجمة تلقائية من العربية (EN / FR)
+                        </button>
+                    </div>
+
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <input id="work-title-ar" type="text" placeholder="العنوان بالعربية" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
                         <input id="work-title-en" type="text" placeholder="English Title" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
@@ -467,7 +504,11 @@
         const DEFAULT_DATA = {
             site: {
                 name: 'ياسر وردة',
+                nameEn: 'Yasser Wardah',
+                nameFr: 'Yasser Wardah',
                 role: 'مصور ومخرج وثائقي',
+                roleEn: 'Documentary Photographer & Filmmaker',
+                roleFr: 'Photographe & Réalisateur Documentaire',
                 quote: '«الصورة لا تحفظ الماضي فحسب، بل تحرس الحقيقة من التزوير.»',
                 featuredTitle: 'الحكاية السورية 2011-2019',
                 email: 'contact@example.com',
@@ -479,13 +520,9 @@
                     en: 'Documentary photographer and filmmaker dedicated to capturing human memory and visual stories with honesty and depth.',
                     fr: 'Photographe et réalisateur documentaire dédié à la mémoire humaine et aux récits visuels.'
                 },
-                heroes: {
-                    home: '',
-                    films: '',
-                    about: '',
-                    portfolio: '',
-                    contact: ''
-                }
+                heroes: { home: '', films: '', about: '', portfolio: '', contact: '' },
+                heroPos: { home: 'center', films: 'center', about: 'center', portfolio: 'center', contact: 'center' },
+                heroHeight: { home: '', films: '', about: '', portfolio: '', contact: '' }
             },
             items: []
         };
@@ -545,7 +582,9 @@
                     return {
                         site: Object.assign({}, DEFAULT_DATA.site, parsed.site || {}, {
                             bio: Object.assign({}, DEFAULT_DATA.site.bio, parsed.site?.bio || {}),
-                            heroes: Object.assign({}, DEFAULT_DATA.site.heroes, parsed.site?.heroes || {})
+                            heroes: Object.assign({}, DEFAULT_DATA.site.heroes, parsed.site?.heroes || {}),
+                            heroPos: Object.assign({}, DEFAULT_DATA.site.heroPos, parsed.site?.heroPos || {}),
+                            heroHeight: Object.assign({}, DEFAULT_DATA.site.heroHeight, parsed.site?.heroHeight || {})
                         }),
                         items: Array.isArray(parsed.items) ? parsed.items : DEFAULT_DATA.items
                     };
@@ -567,6 +606,20 @@
             t.classList.remove('hidden');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+        }
+
+        function normalizeItemKind(item) {
+            if (!item || typeof item !== 'object') return 'single';
+            if (item.kind === 'film' || item.kind === 'story' || item.kind === 'single') return item.kind;
+            const url = getItemUrl(item);
+            if (/vimeo\.com/i.test(url)) return 'film';
+            if (item.storyGroup && String(item.storyGroup).trim()) return 'story';
+            return 'single';
+        }
+
+        function getItemUrl(item) {
+            if (!item || typeof item !== 'object') return '';
+            return String(item.url || item.src || item.image || item.img || item.photo || '').trim();
         }
 
         function setLanguage(lang) {
@@ -593,7 +646,11 @@
             });
 
             const heroInput = document.getElementById('hero-url-input');
+            const heroPosInput = document.getElementById('hero-pos-input');
+            const heroHeightInput = document.getElementById('hero-height-input');
             if (heroInput) heroInput.value = appData.site.heroes[tab] || '';
+            if (heroPosInput) heroPosInput.value = appData.site.heroPos?.[tab] || 'center';
+            if (heroHeightInput) heroHeightInput.value = appData.site.heroHeight?.[tab] || '';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -605,10 +662,21 @@
             const t = UI_TEXT[currentLang];
             const s = appData.site;
 
-            document.getElementById('header-brand-name').textContent = s.name || 'ياسر وردة';
-            document.getElementById('header-brand-role').textContent = s.role || '';
-            document.getElementById('home-name-title').textContent = s.name || 'ياسر وردة';
-            document.getElementById('home-role-badge').textContent = s.role || '';
+            const displayName = currentLang === 'ar'
+                ? (s.name || 'ياسر وردة')
+                : currentLang === 'en'
+                    ? (s.nameEn || 'Yasser Wardah')
+                    : (s.nameFr || 'Yasser Wardah');
+            const displayRole = currentLang === 'ar'
+                ? (s.role || 'مصور ومخرج وثائقي')
+                : currentLang === 'en'
+                    ? (s.roleEn || 'Documentary Photographer & Filmmaker')
+                    : (s.roleFr || 'Photographe & Réalisateur Documentaire');
+
+            document.getElementById('header-brand-name').textContent = displayName;
+            document.getElementById('header-brand-role').textContent = displayRole;
+            document.getElementById('home-name-title').textContent = displayName;
+            document.getElementById('home-role-badge').textContent = displayRole;
             document.getElementById('home-quote').textContent = s.quote || '';
             document.getElementById('home-bio-text').textContent = s.bio[currentLang] || s.bio.ar || '';
             const footerTagline = document.getElementById('footer-tagline');
@@ -666,9 +734,14 @@
 
             ['home', 'films', 'about', 'portfolio', 'contact'].forEach(tab => {
                 const bg = document.getElementById('hero-bg-' + tab);
+                const wrap = document.getElementById('hero-wrap-' + tab);
+                if (wrap) {
+                    wrap.style.minHeight = s.heroHeight?.[tab] || '';
+                }
                 if (!bg) return;
                 if (s.heroes[tab] && s.heroes[tab].trim()) {
                     bg.src = s.heroes[tab].trim();
+                    bg.style.objectPosition = s.heroPos?.[tab] || 'center';
                     bg.classList.remove('hidden');
                 } else {
                     bg.removeAttribute('src');
@@ -681,10 +754,11 @@
             const seenStories = new Set();
             const result = [];
             for (const item of items) {
-                if (item.kind === 'story' && item.storyGroup) {
-                    const key = item.storyGroup.trim();
-                    if (seenStories.has(key)) continue;
-                    seenStories.add(key);
+                const kind = normalizeItemKind(item);
+                const group = (item.storyGroup || '').trim();
+                if (group && (kind === 'story' || items.filter(x => (x.storyGroup || '').trim() === group).length > 1)) {
+                    if (seenStories.has(group)) continue;
+                    seenStories.add(group);
                 }
                 result.push(item);
             }
@@ -698,11 +772,6 @@
             return (item.tab || 'portfolio') === tab;
         }
 
-        function getItemUrl(item) {
-            if (!item || typeof item !== 'object') return '';
-            return String(item.url || item.src || item.image || item.img || item.photo || '').trim();
-        }
-
         function renderMarquee() {
             const container = document.getElementById('marquee-container');
             if (!container) return;
@@ -712,7 +781,7 @@
             }
 
             const homeItems = appData.items.filter(i => {
-                if (i.kind === 'film') return false;
+                if (normalizeItemKind(i) === 'film') return false;
                 if (Array.isArray(i.tabs) && i.tabs.length) {
                     return i.tabs.includes('home');
                 }
@@ -821,7 +890,7 @@
             return `
                 <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
                     <div class="aspect-video bg-black">
-                        <iframe src="${toVimeoEmbed(f.url)}" class="w-full h-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                        <iframe src="${toVimeoEmbed(getItemUrl(f))}" class="w-full h-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
                     </div>
                     <div class="p-4 space-y-1">
                         <div class="flex items-center justify-between gap-2">
@@ -838,17 +907,17 @@
             const t = UI_TEXT[currentLang];
 
             const filmsGrid = document.getElementById('films-grid');
-            const allFilms = appData.items.filter(i => i.kind === 'film' && itemBelongsToTab(i, 'films'));
+            const allFilms = appData.items.filter(i => normalizeItemKind(i) === 'film' && itemBelongsToTab(i, 'films'));
             filmsGrid.innerHTML = allFilms.length
                 ? allFilms.map(renderVideoCard).join('')
                 : `<p class="text-xs text-gray-400 col-span-full text-center py-8">${t.emptyFilms}</p>`;
 
             const aboutVideosGrid = document.getElementById('about-videos-grid');
-            const aboutVideos = appData.items.filter(i => i.kind === 'film' && itemBelongsToTab(i, 'about'));
+            const aboutVideos = appData.items.filter(i => normalizeItemKind(i) === 'film' && itemBelongsToTab(i, 'about'));
             aboutVideosGrid.innerHTML = aboutVideos.map(renderVideoCard).join('');
 
             const portfolioMarquee = document.getElementById('portfolio-marquee');
-            const portfolioUnique = getDeduplicatedItems(appData.items.filter(i => itemBelongsToTab(i, 'portfolio') && i.kind !== 'film'));
+            const portfolioUnique = getDeduplicatedItems(appData.items.filter(i => itemBelongsToTab(i, 'portfolio') && normalizeItemKind(i) !== 'film'));
             if (portfolioMarquee) {
                 portfolioMarquee.innerHTML = portfolioUnique.length ? `
                     <div class="marquee-row" data-dir="1" data-paused="0">
@@ -870,16 +939,17 @@
             }
 
             const portfolioVideosGrid = document.getElementById('portfolio-videos-grid');
-            const portfolioVideos = appData.items.filter(i => i.kind === 'film' && itemBelongsToTab(i, 'portfolio'));
+            const portfolioVideos = appData.items.filter(i => normalizeItemKind(i) === 'film' && itemBelongsToTab(i, 'portfolio'));
             portfolioVideosGrid.innerHTML = portfolioVideos.map(renderVideoCard).join('');
 
             ['about', 'portfolio'].forEach(tab => {
                 const grid = document.getElementById(tab + '-grid');
-                const items = getDeduplicatedItems(appData.items.filter(i => itemBelongsToTab(i, tab) && i.kind !== 'film'));
+                const items = getDeduplicatedItems(appData.items.filter(i => itemBelongsToTab(i, tab) && normalizeItemKind(i) !== 'film'));
                 grid.innerHTML = items.length ? items.map(item => {
-                    const isStory = item.kind === 'story' && item.storyGroup;
-                    const count = isStory ? appData.items.filter(x => x.storyGroup === item.storyGroup).length : 0;
-                    const title = isStory ? item.storyGroup : (item.title?.[currentLang] || item.title?.ar || '');
+                    const group = (item.storyGroup || '').trim();
+                    const isStory = !!group;
+                    const count = isStory ? appData.items.filter(x => (x.storyGroup || '').trim() === group).length : 0;
+                    const title = isStory ? group : (item.title?.[currentLang] || item.title?.ar || '');
                     const cap = item.caption?.[currentLang] || item.caption?.ar || '';
                     return `
                         <article onclick="openItemLightbox('${item.id}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:border-amber-400/40 transition">
@@ -900,8 +970,9 @@
         function openItemLightbox(id) {
             const item = appData.items.find(x => x.id === id);
             if (!item) return;
-            if (item.kind === 'story' && item.storyGroup) {
-                lightboxItems = appData.items.filter(x => x.storyGroup === item.storyGroup);
+            const group = (item.storyGroup || '').trim();
+            if (group) {
+                lightboxItems = appData.items.filter(x => (x.storyGroup || '').trim() === group);
                 lightboxIndex = Math.max(0, lightboxItems.findIndex(x => x.id === id));
             } else {
                 lightboxItems = [item];
@@ -960,6 +1031,8 @@
                 document.getElementById('admin-hero-bar').classList.remove('hidden');
                 document.getElementById('header-studio-btn').classList.remove('hidden');
                 document.getElementById('hero-url-input').value = appData.site.heroes[currentTab] || '';
+                document.getElementById('hero-pos-input').value = appData.site.heroPos?.[currentTab] || 'center';
+                document.getElementById('hero-height-input').value = appData.site.heroHeight?.[currentTab] || '';
                 openAdminStudio();
                 showToast('تم تسجيل الدخول بنجاح');
             } else {
@@ -977,17 +1050,26 @@
 
         function saveHeroUrl() {
             const url = document.getElementById('hero-url-input').value.trim();
-            if (!url) return;
-            appData.site.heroes[currentTab] = url;
+            const pos = document.getElementById('hero-pos-input').value;
+            const height = document.getElementById('hero-height-input').value;
+            if (url) appData.site.heroes[currentTab] = url;
+            if (!appData.site.heroPos) appData.site.heroPos = {};
+            if (!appData.site.heroHeight) appData.site.heroHeight = {};
+            appData.site.heroPos[currentTab] = pos;
+            appData.site.heroHeight[currentTab] = height;
             persistData();
             renderSiteIdentity();
-            showToast('تم تحديث صورة غلاف هذا التبويب');
+            showToast('تم تحديث الغلاف والأبعاد');
         }
 
         function openAdminStudio() {
             const s = appData.site;
             document.getElementById('site-name-input').value = s.name || '';
+            document.getElementById('site-name-en-input').value = s.nameEn || 'Yasser Wardah';
+            document.getElementById('site-name-fr-input').value = s.nameFr || 'Yasser Wardah';
             document.getElementById('site-role-input').value = s.role || '';
+            document.getElementById('site-role-en-input').value = s.roleEn || 'Documentary Photographer & Filmmaker';
+            document.getElementById('site-role-fr-input').value = s.roleFr || 'Photographe & Réalisateur Documentaire';
             document.getElementById('site-quote-input').value = s.quote || '';
             document.getElementById('site-featured-input').value = s.featuredTitle || '';
             document.getElementById('site-email-input').value = s.email || '';
@@ -1043,7 +1125,11 @@
 
         function saveSiteIdentity() {
             appData.site.name = document.getElementById('site-name-input').value.trim();
+            appData.site.nameEn = document.getElementById('site-name-en-input').value.trim() || 'Yasser Wardah';
+            appData.site.nameFr = document.getElementById('site-name-fr-input').value.trim() || 'Yasser Wardah';
             appData.site.role = document.getElementById('site-role-input').value.trim();
+            appData.site.roleEn = document.getElementById('site-role-en-input').value.trim() || 'Documentary Photographer & Filmmaker';
+            appData.site.roleFr = document.getElementById('site-role-fr-input').value.trim() || 'Photographe & Réalisateur Documentaire';
             appData.site.quote = document.getElementById('site-quote-input').value.trim();
             appData.site.featuredTitle = document.getElementById('site-featured-input').value.trim();
             appData.site.email = document.getElementById('site-email-input').value.trim();
@@ -1058,6 +1144,41 @@
             persistData();
             renderSiteIdentity();
             showToast('تم حفظ الهوية والصورة الشخصية والشعار');
+        }
+
+        async function translateText(text, targetLang) {
+            if (!text || !text.trim()) return '';
+            const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=ar|${targetLang}`);
+            const data = await res.json();
+            return data?.responseData?.translatedText || text;
+        }
+
+        async function autoTranslateWorkFields() {
+            const titleAr = document.getElementById('work-title-ar').value.trim();
+            const capAr = document.getElementById('work-cap-ar').value.trim();
+            if (!titleAr && !capAr) {
+                showToast('اكتب العنوان أو الكابشن بالعربية أولاً');
+                return;
+            }
+            const btn = document.getElementById('auto-translate-btn');
+            if (btn) { btn.disabled = true; btn.textContent = 'جاري الترجمة...'; }
+            try {
+                if (titleAr) {
+                    const [tEn, tFr] = await Promise.all([translateText(titleAr, 'en'), translateText(titleAr, 'fr')]);
+                    document.getElementById('work-title-en').value = tEn;
+                    document.getElementById('work-title-fr').value = tFr;
+                }
+                if (capAr) {
+                    const [cEn, cFr] = await Promise.all([translateText(capAr, 'en'), translateText(capAr, 'fr')]);
+                    document.getElementById('work-cap-en').value = cEn;
+                    document.getElementById('work-cap-fr').value = cFr;
+                }
+                showToast('تمت الترجمة التلقائية بنجاح');
+            } catch (e) {
+                showToast('تعذّرت الترجمة التلقائية حالياً');
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'ترجمة تلقائية من العربية (EN / FR)'; }
+            }
         }
 
         function resetWorkForm() {
@@ -1119,7 +1240,7 @@
             document.querySelectorAll('input[name="studio-tab-check"]').forEach(cb => {
                 cb.checked = tabs.includes(cb.value);
             });
-            document.getElementById('work-url-input').value = item.url || '';
+            document.getElementById('work-url-input').value = getItemUrl(item);
             document.getElementById('work-story-group').value = item.storyGroup || '';
             document.getElementById('work-title-ar').value = item.title?.ar || '';
             document.getElementById('work-title-en').value = item.title?.en || '';
@@ -1140,14 +1261,14 @@
         function renderStudioItemsList() {
             const list = document.getElementById('studio-items-list');
             if (!list) return;
-            const filtered = appData.items.filter(i => i.kind === currentStudioSection);
+            const filtered = appData.items.filter(i => normalizeItemKind(i) === currentStudioSection);
             list.innerHTML = filtered.length ? filtered.map(item => {
                 const title = item.title?.ar || item.storyGroup || getItemUrl(item);
                 const tabs = Array.isArray(item.tabs) && item.tabs.length ? item.tabs.join(', ') : (item.tab || 'portfolio');
                 return `
                     <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-black/40 border border-white/10">
                         <div class="flex items-center gap-3 min-w-0">
-                            <img src="${item.kind === 'film' ? '' : getItemUrl(item)}" onerror="this.style.display='none'" class="w-12 h-9 rounded object-cover bg-white/10 shrink-0">
+                            <img src="${normalizeItemKind(item) === 'film' ? '' : getItemUrl(item)}" onerror="this.style.display='none'" class="w-12 h-9 rounded object-cover bg-white/10 shrink-0">
                             <div class="min-w-0">
                                 <div class="text-xs font-bold text-white truncate">${title}</div>
                                 <div class="text-[10px] text-amber-300/80 truncate">${tabs}</div>
@@ -1202,7 +1323,9 @@
                     appData = {
                         site: Object.assign({}, DEFAULT_DATA.site, normalized.site || {}, {
                             bio: Object.assign({}, DEFAULT_DATA.site.bio, normalized.site?.bio || {}),
-                            heroes: Object.assign({}, DEFAULT_DATA.site.heroes, normalized.site?.heroes || {})
+                            heroes: Object.assign({}, DEFAULT_DATA.site.heroes, normalized.site?.heroes || {}),
+                            heroPos: Object.assign({}, DEFAULT_DATA.site.heroPos, normalized.site?.heroPos || {}),
+                            heroHeight: Object.assign({}, DEFAULT_DATA.site.heroHeight, normalized.site?.heroHeight || {})
                         }),
                         items: normalized.items
                     };
