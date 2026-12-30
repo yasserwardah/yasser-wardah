@@ -57,6 +57,18 @@
         .scrollbar-thin::-webkit-scrollbar-track {
             background: rgba(255, 255, 255, 0.03);
         }
+        /* توافق أبعاد الأغلفة على الهاتف تلقائياً */
+        @media (max-width: 640px) {
+            #hero-wrap-home {
+                min-height: 230px !important;
+            }
+            #hero-wrap-films,
+            #hero-wrap-about,
+            #hero-wrap-portfolio,
+            #hero-wrap-contact {
+                min-height: 150px !important;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -138,16 +150,16 @@
     <!-- Main Content -->
     <main class="flex-1">
         <section id="tab-home" class="tab-section">
-            <div id="hero-wrap-home" class="relative min-h-[380px] sm:min-h-[460px] flex items-end overflow-hidden border-b border-white/10">
+            <div id="hero-wrap-home" class="relative min-h-[240px] sm:min-h-[420px] md:min-h-[460px] flex items-end overflow-hidden border-b border-white/10">
                 <img id="hero-bg-home" src="" alt="Hero" class="absolute inset-0 w-full h-full object-cover opacity-50 hidden">
                 <div class="hero-overlay absolute inset-0"></div>
-                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-12 sm:py-16">
-                    <p id="home-quote" class="text-lg sm:text-2xl md:text-3xl font-extrabold text-white max-w-3xl leading-relaxed mb-6">
+                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-16">
+                    <p id="home-quote" class="text-base sm:text-2xl md:text-3xl font-extrabold text-white max-w-3xl leading-relaxed mb-5 sm:mb-6">
                         «الصورة لا تحفظ الماضي فحسب، بل تحرس الحقيقة من التزوير.»
                     </p>
                     <div class="flex flex-wrap items-center gap-3">
-                        <button type="button" onclick="switchTab('portfolio')" id="home-cta-archive" class="px-5 py-2.5 rounded-xl bg-amber-400 text-[#060d1a] font-extrabold text-xs sm:text-sm hover:bg-amber-300 transition"></button>
-                        <button type="button" onclick="switchTab('contact')" id="home-cta-contact" class="px-5 py-2.5 rounded-xl bg-white/10 text-white font-bold text-xs sm:text-sm border border-white/15 hover:bg-white/20 transition"></button>
+                        <button type="button" onclick="switchTab('portfolio')" id="home-cta-archive" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-amber-400 text-[#060d1a] font-extrabold text-xs sm:text-sm hover:bg-amber-300 transition"></button>
+                        <button type="button" onclick="switchTab('contact')" id="home-cta-contact" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-white/10 text-white font-bold text-xs sm:text-sm border border-white/15 hover:bg-white/20 transition"></button>
                     </div>
                 </div>
             </div>
@@ -182,11 +194,11 @@
         </section>
 
         <section id="tab-films" class="tab-section hidden">
-            <div id="hero-wrap-films" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
+            <div id="hero-wrap-films" class="relative min-h-[150px] sm:min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-films" src="" alt="Films" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
                 <div class="hero-overlay absolute inset-0"></div>
-                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10">
-                    <h2 id="title-films" class="text-2xl sm:text-3xl font-extrabold text-white"></h2>
+                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-7 sm:py-10">
+                    <h2 id="title-films" class="text-xl sm:text-3xl font-extrabold text-white"></h2>
                 </div>
             </div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
@@ -195,11 +207,11 @@
         </section>
 
         <section id="tab-about" class="tab-section hidden">
-            <div id="hero-wrap-about" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
+            <div id="hero-wrap-about" class="relative min-h-[150px] sm:min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-about" src="" alt="Moments" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
                 <div class="hero-overlay absolute inset-0"></div>
-                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10">
-                    <h2 id="title-about" class="text-2xl sm:text-3xl font-extrabold text-white"></h2>
+                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-7 sm:py-10">
+                    <h2 id="title-about" class="text-xl sm:text-3xl font-extrabold text-white"></h2>
                 </div>
             </div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
@@ -209,11 +221,11 @@
         </section>
 
         <section id="tab-portfolio" class="tab-section hidden">
-            <div id="hero-wrap-portfolio" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
+            <div id="hero-wrap-portfolio" class="relative min-h-[150px] sm:min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-portfolio" src="" alt="Portfolio" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
                 <div class="hero-overlay absolute inset-0"></div>
-                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10">
-                    <h2 id="title-portfolio" class="text-2xl sm:text-3xl font-extrabold text-white"></h2>
+                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-7 sm:py-10">
+                    <h2 id="title-portfolio" class="text-xl sm:text-3xl font-extrabold text-white"></h2>
                 </div>
             </div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
@@ -224,11 +236,11 @@
         </section>
 
         <section id="tab-contact" class="tab-section hidden">
-            <div id="hero-wrap-contact" class="relative min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
+            <div id="hero-wrap-contact" class="relative min-h-[150px] sm:min-h-[220px] flex items-end border-b border-white/10 overflow-hidden">
                 <img id="hero-bg-contact" src="" alt="Contact" class="absolute inset-0 w-full h-full object-cover opacity-40 hidden">
                 <div class="hero-overlay absolute inset-0"></div>
-                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-10">
-                    <h2 id="title-contact" class="text-2xl sm:text-3xl font-extrabold text-white"></h2>
+                <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-7 sm:py-10">
+                    <h2 id="title-contact" class="text-xl sm:text-3xl font-extrabold text-white"></h2>
                 </div>
             </div>
             <div class="max-w-2xl mx-auto px-4 sm:px-6 py-14">
@@ -281,7 +293,10 @@
                 <button type="button" onclick="toggleAdminPassVisibility()" class="absolute left-2.5 text-[11px] font-bold text-amber-300 hover:text-amber-200">إظهار</button>
             </div>
             <p id="admin-login-err" class="text-xs text-red-400 hidden">بيانات الدخول غير صحيحة أو الحساب غير مصرّح له.</p>
-            <button id="admin-login-btn" type="button" onclick="submitAdminLogin()" class="w-full py-2.5 rounded-xl bg-amber-400 text-[#060d1a] font-extrabold text-sm hover:bg-amber-300 transition">دخول</button>
+            <div class="flex items-center gap-2">
+                <button id="admin-login-btn" type="button" onclick="submitAdminLogin()" class="flex-1 py-2.5 rounded-xl bg-amber-400 text-[#060d1a] font-extrabold text-sm hover:bg-amber-300 transition">دخول</button>
+                <button type="button" onclick="sendAdminResetEmail()" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 text-xs font-bold transition shrink-0">نسيت كلمة السر</button>
+            </div>
         </div>
     </div>
 
@@ -309,6 +324,7 @@
             </div>
 
             <div class="p-4 sm:p-6 overflow-y-auto scrollbar-thin flex-1 space-y-6">
+                <!-- SECTION 1: IDENTITY -->
                 <div id="studio-sec-identity" class="space-y-4">
                     <h4 class="text-sm font-extrabold text-amber-300">إعدادات الهوية والشعار والصورة الشخصية</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -402,6 +418,7 @@
                     </div>
                 </div>
 
+                <!-- SECTION 2: ADD/EDIT WORK -->
                 <div id="studio-sec-work" class="hidden space-y-5">
                     <h4 id="studio-work-heading" class="text-sm font-extrabold text-amber-300">إضافة عمل جديد</h4>
                     <input type="hidden" id="work-edit-id" value="">
@@ -435,17 +452,22 @@
                     </div>
 
                     <div id="story-group-wrap" class="hidden space-y-1">
-                        <label class="block text-[10px] text-amber-300 font-bold">اسم القصة / الألبوم</label>
+                        <label class="block text-[10px] text-amber-300 font-bold">اسم القصة / الألبوم (ضع نفس الاسم لكل صور القصة لتُجمع معاً)</label>
                         <input id="work-story-group" type="text" placeholder="مثال: قصة الحولة" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs">
-                        <label class="block text-[10px] text-amber-300 font-bold pt-2">روابط صور القصة (رابط واحد في كل سطر)</label>
-                        <textarea id="work-story-urls" rows="4" placeholder="https://.../1.jpg&#10;https://.../2.jpg" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
+                        <label class="block text-[10px] text-amber-300 font-bold pt-2">روابط صور القصة (يمكنك وضع عدة روابط — رابط واحد في كل سطر)</label>
+                        <textarea id="work-story-urls" rows="4" placeholder="https://.../1.jpg&#10;https://.../2.jpg&#10;https://.../3.jpg" class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-white text-xs"></textarea>
                     </div>
 
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-[11px] font-bold text-gray-300">العنوان والكابشن باللغات الثلاث</span>
-                        <button type="button" id="auto-translate-btn" onclick="autoTranslateWorkFields()" class="px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-[#060d1a] text-[11px] font-bold transition">
-                            ترجمة تلقائية من العربية (EN / FR)
-                        </button>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="smart-caption-btn" onclick="enhanceAndTranslateCaption()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-[#060d1a] text-[11px] font-bold transition">
+                                تحسين الكابشن + ترجمة تلقائية
+                            </button>
+                            <button type="button" id="auto-translate-btn" onclick="autoTranslateWorkFields()" class="px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-[#060d1a] text-[11px] font-bold transition">
+                                ترجمة تلقائية من العربية (EN / FR)
+                            </button>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -605,6 +627,16 @@
         function getItemUrl(item) {
             if (!item || typeof item !== 'object') return '';
             return String(item.url || item.src || item.image || item.img || item.photo || '').trim();
+        }
+
+        function getLocalizedItemTitle(item) {
+            if (!item) return '';
+            const isStory = !!(item.storyGroup && String(item.storyGroup).trim());
+            if (isStory) {
+                if (currentLang === 'ar') return item.storyGroup || item.title?.ar || '';
+                return item.title?.[currentLang] || item.title?.ar || item.storyGroup || '';
+            }
+            return item.title?.[currentLang] || item.title?.ar || '';
         }
 
         function setLanguage(lang) {
@@ -774,7 +806,7 @@
                 const dir = idx % 2 === 0 ? 1 : -1;
                 const tripled = [...rowItems, ...rowItems, ...rowItems];
                 const cards = tripled.map(item => {
-                    const title = item.storyGroup || item.title?.[currentLang] || item.title?.ar || '';
+                    const title = getLocalizedItemTitle(item);
                     return `
                         <div onclick="openItemLightbox('${item.id}')" class="w-48 h-32 sm:w-64 sm:h-40 rounded-xl overflow-hidden border border-white/10 bg-black/40 relative group shrink-0 cursor-pointer">
                             <img src="${getItemUrl(item)}" alt="${title}" draggable="false" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -874,7 +906,7 @@
                     <div class="marquee-row" data-dir="1" data-paused="0">
                         <div class="marquee-track">
                             ${[...portfolioUnique, ...portfolioUnique].map(item => {
-                                const title = item.storyGroup || item.title?.[currentLang] || item.title?.ar || '';
+                                const title = getLocalizedItemTitle(item);
                                 return `
                                     <div onclick="openItemLightbox('${item.id}')" class="w-52 h-36 rounded-xl overflow-hidden border border-amber-400/20 bg-black/40 relative shrink-0 cursor-pointer">
                                         <img src="${getItemUrl(item)}" alt="${title}" draggable="false" class="w-full h-full object-cover">
@@ -900,13 +932,19 @@
                     const group = (item.storyGroup || '').trim();
                     const isStory = !!group;
                     const count = isStory ? appData.items.filter(x => (x.storyGroup || '').trim() === group).length : 0;
-                    const title = isStory ? group : (item.title?.[currentLang] || item.title?.ar || '');
+                    const title = getLocalizedItemTitle(item);
                     const cap = item.caption?.[currentLang] || item.caption?.ar || '';
+                    const cardBorder = isStory ? 'border-amber-400/35 ring-1 ring-amber-400/15' : '';
                     return `
-                        <article onclick="openItemLightbox('${item.id}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:border-amber-400/40 transition">
+                        <article onclick="openItemLightbox('${item.id}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:border-amber-400/60 transition ${cardBorder}">
                             <div class="aspect-[16/10] bg-black/50 relative overflow-hidden">
                                 <img src="${getItemUrl(item)}" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                                ${isStory ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-[#060d1a] text-[10px] font-extrabold">${t.storyBadge} (${count})</span>` : ''}
+                                ${isStory ? `
+                                    <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400 text-[#060d1a] text-[10px] font-extrabold shadow-lg">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h12v12H4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 3h12v12"/></svg>
+                                        <span>${t.storyBadge} (${count})</span>
+                                    </span>
+                                ` : ''}
                             </div>
                             <div class="p-4 space-y-1">
                                 <h3 class="text-sm font-extrabold text-white">${title}</h3>
@@ -937,7 +975,7 @@
             const item = lightboxItems[lightboxIndex];
             if (!item) return;
             document.getElementById('lb-image').src = getItemUrl(item);
-            document.getElementById('lb-title').textContent = item.title?.[currentLang] || item.title?.ar || item.storyGroup || '';
+            document.getElementById('lb-title').textContent = getLocalizedItemTitle(item);
             document.getElementById('lb-caption').textContent = item.caption?.[currentLang] || item.caption?.ar || '';
             const multi = lightboxItems.length > 1;
             document.getElementById('lb-prev').classList.toggle('hidden', !multi);
@@ -1067,6 +1105,42 @@
             const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=ar|${targetLang}`);
             const data = await res.json();
             return data?.responseData?.translatedText || text;
+        }
+
+        function polishDocumentaryCaptionAr(raw, kind) {
+            const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+            if (!clean) return '';
+            const hasDot = /[.!؟…]$/.test(clean);
+            const body = hasDot ? clean : clean + '.';
+            if (kind === 'film') {
+                return `لقطات وثائقية ترصد ${body} في شهادة بصرية حيّة تحفظ التفاصيل الإنسانية للمشهد.`;
+            }
+            if (kind === 'story') {
+                return `ضمن هذه القصة المصوّرة: ${body} سلسلة من اللحظات التي توثّق الذاكرة والمكان بصدق بصري.`;
+            }
+            return `${body} لحظة وثائقية تختزل القصة في إطار واحد وتحفظ أثرها في الذاكرة.`;
+        }
+
+        async function enhanceAndTranslateCaption() {
+            const capEl = document.getElementById('work-cap-ar');
+            const titleEl = document.getElementById('work-title-ar');
+            const rawCap = (capEl?.value || '').trim();
+            const rawTitle = (titleEl?.value || '').trim();
+            if (!rawCap && !rawTitle) {
+                showToast('اكتب فكرة الكابشن أو العنوان بالعربية أولاً');
+                return;
+            }
+            const btn = document.getElementById('smart-caption-btn');
+            if (btn) { btn.disabled = true; btn.textContent = 'جاري الصياغة والترجمة...'; }
+            try {
+                const sourceIdea = rawCap || rawTitle;
+                const polished = polishDocumentaryCaptionAr(sourceIdea, currentStudioSection);
+                if (capEl) capEl.value = polished;
+                await autoTranslateWorkFields();
+                showToast('تم تحسين الكابشن وترجمته تلقائياً');
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'تحسين الكابشن + ترجمة تلقائية'; }
+            }
         }
 
         async function autoTranslateWorkFields() {
@@ -1278,7 +1352,7 @@
 
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js';
-        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
+        import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js';
         import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js';
 
         const firebaseConfig = {
@@ -1396,6 +1470,30 @@
             document.getElementById('header-studio-btn')?.classList.add('hidden');
             closeAdminStudio();
             showToast('تم تسجيل الخروج');
+        };
+
+        window.sendAdminResetEmail = async function() {
+            const emailEl = document.getElementById('admin-email-input');
+            const errEl = document.getElementById('admin-login-err');
+            const email = (emailEl?.value || '').trim();
+            if (!email) {
+                if (errEl) {
+                    errEl.textContent = 'اكتب البريد الإلكتروني الإداري أولاً ثم اضغط نسيت كلمة السر.';
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(fbAuth, email);
+                if (errEl) errEl.classList.add('hidden');
+                showToast('تم إرسال رابط إعادة التعيين (تحقق من Spam أيضاً)');
+            } catch (e) {
+                console.error('Reset email error:', e);
+                if (errEl) {
+                    errEl.textContent = `تعذّر إرسال الرابط (${e?.code || 'auth-error'}).`;
+                    errEl.classList.remove('hidden');
+                }
+            }
         };
 
         onAuthStateChanged(fbAuth, async (user) => {
