@@ -772,6 +772,27 @@
             return result;
         }
 
+        function buildNonAdjacentLoop(items, repeats = 3) {
+            if (!Array.isArray(items) || items.length === 0) return [];
+            if (items.length === 1) return Array(repeats).fill(items[0]);
+            const out = [];
+            for (let r = 0; r < repeats; r++) {
+                const pass = r % 2 === 1 ? [...items].reverse() : [...items];
+                for (const item of pass) {
+                    const prev = out[out.length - 1];
+                    if (prev && getItemUrl(prev) === getItemUrl(item)) {
+                        const alt = pass.find(x => getItemUrl(x) !== getItemUrl(prev));
+                        if (alt) {
+                            out.push(alt);
+                            continue;
+                        }
+                    }
+                    out.push(item);
+                }
+            }
+            return out;
+        }
+
         function itemBelongsToTab(item, tab) {
             if (Array.isArray(item.tabs) && item.tabs.length) return item.tabs.includes(tab);
             return (item.tab || 'portfolio') === tab;
@@ -804,8 +825,9 @@
             }
             container.innerHTML = rows.map((rowItems, idx) => {
                 const dir = idx % 2 === 0 ? 1 : -1;
-                const tripled = [...rowItems, ...rowItems, ...rowItems];
-                const cards = tripled.map(item => {
+                const repeats = rowItems.length >= 8 ? 2 : 3;
+                const trackItems = buildNonAdjacentLoop(rowItems, repeats);
+                const cards = trackItems.map(item => {
                     const title = getLocalizedItemTitle(item);
                     return `
                         <div onclick="openItemLightbox('${item.id}')" class="w-48 h-32 sm:w-64 sm:h-40 rounded-xl overflow-hidden border border-white/10 bg-black/40 relative group shrink-0 cursor-pointer">
@@ -816,14 +838,15 @@
                         </div>
                     `;
                 }).join('');
-                return `<div class="marquee-row" data-dir="${dir}" data-paused="0"><div class="marquee-track">${cards}</div></div>`;
+                return `<div class="marquee-row" data-dir="${dir}" data-repeats="${repeats}" data-paused="0"><div class="marquee-track">${cards}</div></div>`;
             }).join('');
 
             const rowEls = Array.from(container.querySelectorAll('.marquee-row'));
             const positions = rowEls.map(row => {
-                const third = row.scrollWidth / 3;
-                row.scrollLeft = third || 0;
-                return third || 0;
+                const repeats = Number(row.dataset.repeats || 3);
+                const seg = repeats > 1 ? row.scrollWidth / repeats : 0;
+                row.scrollLeft = seg;
+                return seg;
             });
 
             rowEls.forEach((row, idx) => {
@@ -833,8 +856,6 @@
                     if (resumeTimer) clearTimeout(resumeTimer);
                     resumeTimer = setTimeout(() => { positions[idx] = row.scrollLeft; row.dataset.paused = '0'; }, delay);
                 };
-                row.addEventListener('mouseenter', pause);
-                row.addEventListener('mouseleave', () => { isDown = false; resume(0); });
                 row.addEventListener('mousedown', e => { isDown = true; pause(); startX = e.pageX - row.offsetLeft; scrollStart = row.scrollLeft; });
                 row.addEventListener('mousemove', e => {
                     if (!isDown) return;
@@ -842,7 +863,8 @@
                     row.scrollLeft = scrollStart - (e.pageX - row.offsetLeft - startX) * 1.3;
                     positions[idx] = row.scrollLeft;
                 });
-                row.addEventListener('mouseup', () => { isDown = false; resume(300); });
+                window.addEventListener('mouseup', () => { if (isDown) { isDown = false; resume(250); } });
+                row.addEventListener('wheel', () => { pause(); resume(600); }, { passive: true });
                 row.addEventListener('touchstart', pause, { passive: true });
                 row.addEventListener('touchmove', () => { positions[idx] = row.scrollLeft; }, { passive: true });
                 row.addEventListener('touchend', () => resume(1200), { passive: true });
@@ -851,12 +873,14 @@
             const step = () => {
                 rowEls.forEach((row, idx) => {
                     if (row.dataset.paused === '1') return;
-                    const third = row.scrollWidth / 3;
-                    if (third <= 0) return;
+                    const repeats = Number(row.dataset.repeats || 3);
+                    if (repeats <= 1) return;
+                    const seg = row.scrollWidth / repeats;
+                    if (seg <= 0) return;
                     const dir = Number(row.dataset.dir || 1);
                     positions[idx] += dir * 0.55;
-                    if (dir > 0 && positions[idx] >= third * 2) positions[idx] = third;
-                    else if (dir < 0 && positions[idx] <= 0) positions[idx] = third;
+                    if (dir > 0 && positions[idx] >= seg * (repeats - 1)) positions[idx] = seg;
+                    else if (dir < 0 && positions[idx] <= 0) positions[idx] = seg;
                     row.scrollLeft = positions[idx];
                 });
                 window._marqueeRaf = requestAnimationFrame(step);
@@ -902,10 +926,11 @@
             const portfolioMarquee = document.getElementById('portfolio-marquee');
             const portfolioUnique = getDeduplicatedItems(appData.items.filter(i => itemBelongsToTab(i, 'portfolio') && normalizeItemKind(i) !== 'film'));
             if (portfolioMarquee) {
+                const loopItems = portfolioUnique.length >= 8 ? portfolioUnique : buildNonAdjacentLoop(portfolioUnique, 2);
                 portfolioMarquee.innerHTML = portfolioUnique.length ? `
-                    <div class="marquee-row" data-dir="1" data-paused="0">
+                    <div class="marquee-row" data-dir="1" data-repeats="${portfolioUnique.length >= 8 ? 1 : 2}" data-paused="0">
                         <div class="marquee-track">
-                            ${[...portfolioUnique, ...portfolioUnique].map(item => {
+                            ${loopItems.map(item => {
                                 const title = getLocalizedItemTitle(item);
                                 return `
                                     <div onclick="openItemLightbox('${item.id}')" class="w-52 h-36 rounded-xl overflow-hidden border border-amber-400/20 bg-black/40 relative shrink-0 cursor-pointer">
