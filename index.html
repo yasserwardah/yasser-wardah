@@ -461,9 +461,6 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-[11px] font-bold text-gray-300">العنوان والكابشن باللغات الثلاث</span>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" id="smart-caption-btn" onclick="enhanceAndTranslateCaption()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-[#060d1a] text-[11px] font-bold transition">
-                                تحسين الكابشن + ترجمة تلقائية
-                            </button>
                             <button type="button" id="auto-translate-btn" onclick="autoTranslateWorkFields()" class="px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-[#060d1a] text-[11px] font-bold transition">
                                 ترجمة تلقائية من العربية (EN / FR)
                             </button>
@@ -817,11 +814,12 @@
             }
             const rows = [];
             const chunkSize = 8;
-            for (let i = 0; i < unique.length; i += chunkSize) rows.push(unique.slice(i, i + chunkSize));
-            if (rows.length === 1 && unique.length >= 2) {
-                const half = Math.ceil(unique.length / 2);
-                rows.length = 0;
-                rows.push(unique.slice(0, half), unique.slice(half));
+            if (unique.length >= 2 && unique.length <= chunkSize) {
+                const offset = Math.ceil(unique.length / 2);
+                const row2 = [...unique.slice(offset), ...unique.slice(0, offset)];
+                rows.push(unique, row2);
+            } else {
+                for (let i = 0; i < unique.length; i += chunkSize) rows.push(unique.slice(i, i + chunkSize));
             }
             container.innerHTML = rows.map((rowItems, idx) => {
                 const dir = idx % 2 === 0 ? 1 : -1;
@@ -830,7 +828,7 @@
                 const cards = trackItems.map(item => {
                     const title = getLocalizedItemTitle(item);
                     return `
-                        <div onclick="openItemLightbox('${item.id}')" class="w-48 h-32 sm:w-64 sm:h-40 rounded-xl overflow-hidden border border-white/10 bg-black/40 relative group shrink-0 cursor-pointer">
+                        <div onclick="openItemLightbox('${item.id}')" class="w-56 h-36 sm:w-72 sm:h-44 rounded-xl overflow-hidden border border-white/10 bg-black/40 relative group shrink-0 cursor-pointer">
                             <img src="${getItemUrl(item)}" alt="${title}" draggable="false" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/85 to-transparent">
                                 <div class="text-[11px] font-bold text-white truncate">${title}</div>
@@ -1130,42 +1128,6 @@
             const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=ar|${targetLang}`);
             const data = await res.json();
             return data?.responseData?.translatedText || text;
-        }
-
-        function polishDocumentaryCaptionAr(raw, kind) {
-            const clean = String(raw || '').replace(/\s+/g, ' ').trim();
-            if (!clean) return '';
-            const hasDot = /[.!؟…]$/.test(clean);
-            const body = hasDot ? clean : clean + '.';
-            if (kind === 'film') {
-                return `لقطات وثائقية ترصد ${body} في شهادة بصرية حيّة تحفظ التفاصيل الإنسانية للمشهد.`;
-            }
-            if (kind === 'story') {
-                return `ضمن هذه القصة المصوّرة: ${body} سلسلة من اللحظات التي توثّق الذاكرة والمكان بصدق بصري.`;
-            }
-            return `${body} لحظة وثائقية تختزل القصة في إطار واحد وتحفظ أثرها في الذاكرة.`;
-        }
-
-        async function enhanceAndTranslateCaption() {
-            const capEl = document.getElementById('work-cap-ar');
-            const titleEl = document.getElementById('work-title-ar');
-            const rawCap = (capEl?.value || '').trim();
-            const rawTitle = (titleEl?.value || '').trim();
-            if (!rawCap && !rawTitle) {
-                showToast('اكتب فكرة الكابشن أو العنوان بالعربية أولاً');
-                return;
-            }
-            const btn = document.getElementById('smart-caption-btn');
-            if (btn) { btn.disabled = true; btn.textContent = 'جاري الصياغة والترجمة...'; }
-            try {
-                const sourceIdea = rawCap || rawTitle;
-                const polished = polishDocumentaryCaptionAr(sourceIdea, currentStudioSection);
-                if (capEl) capEl.value = polished;
-                await autoTranslateWorkFields();
-                showToast('تم تحسين الكابشن وترجمته تلقائياً');
-            } finally {
-                if (btn) { btn.disabled = false; btn.textContent = 'تحسين الكابشن + ترجمة تلقائية'; }
-            }
         }
 
         async function autoTranslateWorkFields() {
